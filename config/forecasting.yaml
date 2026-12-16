@@ -1,0 +1,20 @@
+# Phase 4 forecasting settings. No secrets here.
+#
+# Rolling-origin backtest inside the supplied history. Each origin trains on every month up to
+# `train_end` and is scored on the next `holdout_months` months. Holdout windows are contiguous and
+# disjoint, so one backtest version holds all of them without overwriting another origin.
+# Origins: 2021-12, 2022-12, 2023-12 give training windows of 36, 48 and 60 months and holdouts
+# of 2022, 2023 and 2024.
+
+seasonal_period: 12
+holdout_months: 12
+origins:
+  - "2021-12"
+  - "2022-12"
+  - "2023-12"
+
+# Baseline forecast assets are created by hand in Planning Analytics Workspace (no creation API
+# was found). Put the asset id of each one here after creating it, then use
+# scripts/forecast_api.py to run or monitor it. Ids are not secrets. Leave empty until created.
+#   <name>: <baseline id>
+baselines: {}

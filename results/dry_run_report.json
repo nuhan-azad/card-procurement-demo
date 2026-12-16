@@ -1,0 +1,152 @@
+{
+  "actions": [
+    {
+      "detail": "add 16 element(s) and 0 attribute(s); nothing is removed",
+      "kind": "extend_dimension",
+      "name": "CO_Summary_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "detail": "rules differ",
+      "kind": "set_rules",
+      "name": "CO_Scenario_Summary",
+      "object_type": "rule"
+    }
+  ],
+  "mode": "dry_run",
+  "target_database": "PA101",
+  "unchanged": [
+    {
+      "name": "CO_Version",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Card_Type",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Demand_Driver",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Supplier",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Price_Tier",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Procurement_Strategy",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Demand_Scenario",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Allocation_Scenario",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Demand_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Pricing_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Supply_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Inv_Param_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Strategy_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Scenario_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Allocation_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Order_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Inventory_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Cost_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Validation_Measure",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Time",
+      "object_type": "dimension"
+    },
+    {
+      "name": "CO_Card_Demand",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Demand_Drivers",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Supplier_Pricing",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Supply_Parameters",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Inventory_Parameters",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Strategy_Parameters",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Scenario_Assumptions",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Supplier_Allocation",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Procurement_Orders",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Inventory_Planning",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Procurement_Cost",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Forecast_Validation",
+      "object_type": "cube"
+    },
+    {
+      "name": "CO_Clear_Order_Slice",
+      "object_type": "process"
+    }
+  ]
+}

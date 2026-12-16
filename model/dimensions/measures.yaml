@@ -1,0 +1,112 @@
+# One measure dimension per cube. Element type: n = numeric, s = string.
+
+measure_dimensions:
+  CO_Demand_Measure:
+    Demand Volume: n
+    Forecast Lower Bound: n
+    Forecast Upper Bound: n
+    Provenance Code: n   # 1 user supplied, 2 synthetic overlay, 3 native PA forecast, 4 test fixture, 5 manual, 6 external Python benchmark
+
+  CO_Pricing_Measure:
+    Order Threshold: n
+    Unit Cost: n
+
+  CO_Supply_Measure:
+    Lead Time Months: n
+    Monthly Capacity: n
+    MOQ: n
+    Min Share: n
+    Max Share: n
+
+  CO_Inv_Param_Measure:
+    Initial Inventory: n
+    Reference Unit Value: n
+    Capital Cost Annual Rate: n
+    Obsolescence Monthly Rate: n
+    Shortage Penalty Per Card Month: n
+    Service Level Target: n
+
+  CO_Strategy_Measure:
+    Allocation Rule: s
+    Demand Basis: s
+    Safety Stock Method: s
+    Allocation Share Supplier A: n
+    Safety Buffer Months: n
+
+  CO_Scenario_Measure:
+    Demand Multiplier: n
+
+  CO_Allocation_Measure:
+    Allocation Share: n
+    Within Share Bounds Flag: n
+
+  CO_Order_Measure:
+    Order Quantity: n
+    Scheduled Receipt Quantity: n
+    Order Receipt Quantity: n
+    Receipt Quantity: n
+    Annual Ordered Volume: n
+    Unit Price: n
+    Purchase Cost: n
+    Capacity Breach Flag: n
+    MOQ Breach Flag: n
+
+  CO_Inventory_Measure:
+    Realized Demand: n
+    Receipts: n
+    Beginning Inventory: n
+    Demand Fulfilled: n
+    Obsolescence Quantity: n
+    Ending Inventory: n
+    Beginning Backorder: n
+    Ending Backorder: n
+    Inventory Month Total: n
+    Average Inventory: n
+
+  CO_Cost_Measure:
+    Purchase Cost: n
+    Holding Cost: n
+    Obsolescence Cost: n
+    Shortage Cost: n
+    Total Relevant Cost: n
+
+  CO_Summary_Measure:
+    Purchase Cost: n
+    Holding Cost: n
+    Obsolescence Cost: n
+    Shortage Cost: n
+    Total Relevant Cost: n
+    Realized Demand: n
+    Demand Fulfilled: n
+    Ending Inventory: n
+    Average Inventory: n
+    Service Level: n
+    Baseline Total Relevant Cost: n
+    Savings vs Baseline: n
+    Savings Percent vs Baseline: n
+    Purchase Savings: n
+    Holding Savings: n
+    Obsolescence Savings: n
+    Shortage Savings: n
+    Cumulative Baseline Cost: n
+    Cumulative Savings vs Baseline: n
+    Cumulative Savings Percent: n
+    Opening Inventory Value: n
+    Ending Inventory Value: n
+    Inventory Value Month Total: n
+    Average Inventory Value: n
+    Inventory Build Value: n
+    Total Cost Net of Inventory Build: n
+    Net Savings vs Baseline: n
+    Working Capital Released: n
+    Closing Working Capital Released: n
+    Cost per Card Fulfilled: n
+
+  CO_Validation_Measure:
+    MAE: n
+    RMSE: n
+    sMAPE: n
+    MASE: n
+    Bias: n
+    Training Months: n
+    Holdout Months: n

@@ -1,0 +1,16 @@
+# Non-secret settings. Copy to config/environment.yaml (git-ignored) to override defaults.
+# Precedence: process environment > .env > this file. Secrets never go in this file.
+
+# Region host and tenant id come from the Planning Analytics browser URL.
+host: "<region>.planninganalytics.saas.ibm.com"
+tenant_id: "<tenant-id>"
+
+# Target database named by the user. Read-only use until deployment is explicitly approved.
+database: "PA101"
+
+timeout_seconds: 120
+session_context: "CO_card_optimization"
+
+# Remote writes stay blocked unless this equals `database` AND a later phase enables writes.
+# Leave null until the user explicitly approves deployment to the target database.
+approved_target_database: null

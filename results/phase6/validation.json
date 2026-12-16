@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "name": "All Phase 6 measures equal Python (8910 cells)",
+      "ok": true,
+      "detail": "0 mismatches, max abs diff 0.000001"
+    },
+    {
+      "name": "Cumulative savings and baseline cost equal Python (96 months, All Cards)",
+      "ok": true,
+      "detail": "0 mismatches, max abs diff 0.000000"
+    },
+    {
+      "name": "Category savings add up to Savings vs Baseline",
+      "ok": true,
+      "detail": "max abs gap 0.000001"
+    },
+    {
+      "name": "Net Savings = Savings - (baseline build - strategy build)",
+      "ok": true,
+      "detail": "max abs gap 0.000000"
+    },
+    {
+      "name": "Traditional Purchasing saves 0 against itself",
+      "ok": true,
+      "detail": "max abs value 0.000000"
+    },
+    {
+      "name": "Total Relevant Cost (All Periods) equals the Phase 5 plan",
+      "ok": true,
+      "detail": "max abs diff 0.0049 (plan_summary.csv is rounded to 2 decimals)"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+---
+title: "Results"
+subtitle: "All cards, 2025 to 2032. Charts are drawn from the committed files in results/phase6."
+---
+
+```{python}
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+R = Path("results/phase6")
+BLUE, RED, GREY, TEAL = "#0f62fe", "#da1e28", "#8d8d8d", "#009d9a"
+STRATS = ["Traditional Purchasing", "Lowest Unit Price", "AI-Informed Purchasing"]
+SCENS = ["Base", "Upside", "Downside"]
+
+
+def clean(ax):
+    for side in ("top", "right"):
+        ax.spines[side].set_visible(False)
+
+
+summary = pd.read_csv(R / "summary.csv")
+summary_all_cards = summary[summary.card == "All Cards"]
+yearly = pd.read_csv(R / "yearly_savings.csv")
+decomp = pd.read_csv(R / "decomposition.csv")
+sens = pd.read_csv(R / "sensitivity.csv")
+```
+
+## Total relevant cost by strategy
+
+```{python}
+#| fig-alt: "Grouped bars of total relevant cost for three strategies in three scenarios."
+tot = (
+    summary_all_cards.groupby(["scenario", "strategy"])["total"].sum().div(1e6).unstack("strategy")
+)[STRATS].loc[SCENS]
+fig, ax = plt.subplots(figsize=(8, 3.6))
+tot.plot.bar(ax=ax, color=[GREY, TEAL, BLUE], width=0.75, rot=0)
+ax.set_ylabel("Total relevant cost, $ million")
+ax.set_xlabel("")
+ax.set_ylim(tot.min().min() * 0.9, tot.max().max() * 1.03)
+ax.legend(frameon=False, loc="upper left")
+clean(ax)
+plt.tight_layout()
+plt.show()
+```
+
+The y-axis starts above zero because the differences are 1 to 3% of cost. Read the bars as relative
+sizes within a scenario, not as proportions.
+
+```{python}
+summary_all = summary_all_cards.groupby(["scenario", "strategy"])[["total"]].sum()
+base = summary_all.xs("Traditional Purchasing", level="strategy")["total"]
+out = (
+    summary_all.reset_index()
+    .assign(
+        total_m=lambda d: d.total / 1e6,
+        saving_m=lambda d: d.apply(
+            lambda r: base[r.scenario] / 1e6 - r.total / 1e6, axis=1
+        ),
+    )
+)
+out["saving_pct"] = out.saving_m / (out.scenario.map(base) / 1e6) * 100
+out["scenario"] = pd.Categorical(out.scenario, SCENS, ordered=True)
+out["strategy"] = pd.Categorical(out.strategy, STRATS, ordered=True)
+out = out.sort_values(["scenario", "strategy"])
+tbl = pd.DataFrame(
+    {
+        "Scenario": out.scenario.astype(str),
+        "Strategy": out.strategy.astype(str),
+        "Total cost ($M)": out.total_m.map("{:,.1f}".format),
+        "Saving ($M)": [
+            "" if s == "Traditional Purchasing" else f"{v:,.1f}"
+            for s, v in zip(out.strategy, out.saving_m)
+        ],
+        "Saving (%)": [
+            "" if s == "Traditional Purchasing" else f"{v:.2f}%"
+            for s, v in zip(out.strategy, out.saving_pct)
+        ],
+    }
+)
+tbl.style.hide(axis="index")
+```
+
+## Cumulative saving over time (Base, AI-Informed)
+
+```{python}
+#| fig-alt: "Line chart of cumulative AI-Informed saving by year in the Base scenario, rising to about 41.8 million by 2032 with a dip in 2028."
+y = yearly[
+    (yearly.scenario == "Base") & (yearly.strategy == "AI-Informed Purchasing")
+].sort_values("year")
+fig, ax = plt.subplots(figsize=(8, 3.4))
+ax.plot(y.year, y.cumulative_savings / 1e6, marker="o", color=BLUE)
+ax.bar(y.year, y.savings / 1e6, color=TEAL, alpha=0.35, width=0.5, label="Saving in the year")
+ax.axhline(0, color="#525252", lw=0.8)
+ax.set_ylabel("$ million")
+ax.set_title("Cumulative saving (line) and yearly saving (bars)", loc="left")
+ax.legend(frameon=False, loc="upper left")
+clean(ax)
+plt.tight_layout()
+plt.show()
+```
+
+The path is not smooth. 2028 is a loss for the year, so do not read the Base saving as a steady
+stream.
+
+## Forecast benefit versus supplier-split benefit
+
+```{python}
+#| fig-alt: "Stacked bars splitting AI-Informed saving into a quantity policy effect and a supplier allocation effect for each scenario."
+d = decomp[decomp.card != "All Cards"].groupby("scenario")[["quantity_policy_effect", "allocation_effect"]].sum().div(1e6).loc[SCENS]
+fig, ax = plt.subplots(figsize=(8, 3.4))
+x = range(len(d))
+ax.bar(x, d.quantity_policy_effect, color=BLUE, width=0.55, label="Quantity policy (forecast + safety stock)")
+ax.bar(
+    x,
+    d.allocation_effect,
+    bottom=d.quantity_policy_effect.where(d.quantity_policy_effect > 0, 0),
+    color=TEAL,
+    width=0.55,
+    label="Supplier allocation",
+)
+ax.set_xticks(list(x), d.index)
+ax.axhline(0, color="#525252", lw=0.8)
+ax.set_ylabel("Saving, $ million")
+ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2)
+clean(ax)
+plt.tight_layout()
+plt.show()
+```
+
+In Base, about **87% of the saving is the supplier split** and 13% is the quantity policy. Forecast-led
+ordering earns its keep when demand rises and costs money when it falls. This is cost accounting, not a
+causal experiment. Details are in the [Financial analysis report](docs/phase6_report.md).
+
+## Saving by card (Base, AI-Informed)
+
+```{python}
+card = summary[
+    (summary.scenario == "Base")
+    & (summary.strategy == "AI-Informed Purchasing")
+    & (summary.card != "All Cards")
+].copy()
+card["Saving ($M)"] = (card.savings_total / 1e6).map("{:,.2f}".format)
+card["Saving (%)"] = (card.savings_percent * 100).map("{:.1f}%".format)
+card["Share of saving"] = (card.savings_total / card.savings_total.sum() * 100).map("{:.0f}%".format)
+card.rename(columns={"card": "Card"})[["Card", "Saving ($M)", "Saving (%)", "Share of saving"]].style.hide(axis="index")
+```
+
+## Sensitivity
+
+```{python}
+#| fig-alt: "Line chart of AI-Informed saving percent when realised demand is scaled from 70 to 130 percent of the forecast; positive near 100 percent and negative far from it."
+dem = sens[sens.group.str.startswith("Demand level")].copy()
+dem["mult"] = dem.setting.str.replace("x", "", regex=False).astype(float)
+dem = dem.sort_values("mult")
+fig, ax = plt.subplots(figsize=(8, 3.4))
+ax.plot(dem.mult, dem.ai_saving_percent * 100, marker="o", color=BLUE)
+ax.axhline(0, color="#525252", lw=0.8)
+ax.set_xlabel("Realised demand as a multiple of the forecast")
+ax.set_ylabel("AI saving vs Traditional, %")
+ax.set_title("The saving depends on demand landing near the forecast", loc="left")
+clean(ax)
+plt.tight_layout()
+plt.show()
+```
+
+Cost assumptions barely matter. Capital cost, shortage penalty, stock valuation and a storage cost that
+the model does not include all move the Base saving by under 0.2 percentage points. **Demand is what
+matters.** The saving turns negative when demand is 15% or 30% below the forecast, and also at 30%
+above. Treat Base as a best case.
+
+## Forecast accuracy
+
+Over 36 holdout months, no native Planning Analytics method clearly beats a seasonal naive benchmark.
+Only Univariate on 18g Titanium does, modestly. Multivariate accuracy is largely an identity because
+the drivers decompose demand. The details are in the
+[Phase 4 validation report](docs/phase4_final_validation_report.md).
+
+## Source files
+
+The charts above come from `results/phase6/summary.csv`, `yearly_savings.csv`, `decomposition.csv` and
+`sensitivity.csv`, written by `scripts/analyze_phase6.py` and checked by `scripts/validate_phase6.py`
+against the live Planning Analytics cubes.

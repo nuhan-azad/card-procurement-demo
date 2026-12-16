@@ -1,0 +1,98 @@
+---
+title: "Card Optimization on IBM Planning Analytics as a Service"
+subtitle: "Native AI forecast, feasible supplier purchasing, lower inventory, lower total relevant cost"
+---
+
+```{python}
+import json
+from pathlib import Path
+
+import matplotlib.pyplot as plt
+import pandas as pd
+
+kn = pd.DataFrame(json.loads(Path("results/phase6/key_numbers.json").read_text()))
+ai = kn[kn.strategy == "AI-Informed Purchasing"].set_index("scenario")
+```
+
+## What this is
+
+A proof of concept that builds a card purchasing model in **IBM Planning Analytics as a Service**
+and asks one question: *does purchasing from a native Planning Analytics forecast lower the total
+relevant cost of buying payment cards?*
+
+- **Four card types:** PVC Plastic, 13g Metal, 18g Metal, 18g Titanium.
+- **Eight years planned:** January 2025 to December 2032 (96 months).
+- **Three strategies compared:** Traditional Purchasing, Lowest Unit Price, and AI-Informed Purchasing.
+- **Three scenarios:** Base, Upside and Downside demand.
+- **Total relevant cost** is purchase cost plus holding cost, obsolescence and shortage penalties.
+
+All of it lives in the Planning Analytics database: 21 dimensions, 13 cubes, 5 rule sets and a
+seven-page Workspace book. Python only prepares data, deploys objects, and checks the results.
+
+## Headline result
+
+```{python}
+rows = []
+for s in ["Base", "Upside", "Downside"]:
+    r = ai.loc[s]
+    rows.append(
+        {
+            "Scenario": s,
+            "Saving vs Traditional ($M)": f"{r.savings_total / 1e6:,.1f}",
+            "Saving (%)": f"{r.savings_percent * 100:.2f}%",
+            "Cost per card ($)": f"{r.cost_per_card_fulfilled:.3f}",
+        }
+    )
+pd.DataFrame(rows).style.hide(axis="index")
+```
+
+```{python}
+#| fig-alt: "Bar chart of AI-Informed saving against Traditional Purchasing: positive in Base and Upside, negative in Downside."
+fig, ax = plt.subplots(figsize=(7, 3.2))
+vals = [ai.loc[s].savings_total / 1e6 for s in ["Base", "Upside", "Downside"]]
+colors = ["#0f62fe" if v >= 0 else "#da1e28" for v in vals]
+bars = ax.bar(["Base", "Upside", "Downside"], vals, color=colors, width=0.55)
+ax.bar_label(bars, fmt="%.1f", padding=3)
+ax.axhline(0, color="#525252", lw=0.8)
+ax.set_ylabel("Saving, $ million (2025 to 2032)")
+ax.set_title("AI-Informed saving against Traditional Purchasing", loc="left")
+for side in ("top", "right"):
+    ax.spines[side].set_visible(False)
+plt.tight_layout()
+plt.show()
+```
+
+::: {.callout-warning}
+## Read the number honestly
+
+- **Base is a best case.** It is the scenario where realised demand equals the forecast.
+- **AI-Informed loses in Downside (-0.76%).** It orders from the forecast and does not know that demand fell.
+- **87% of the Base saving is the supplier split**, not the forecast. A buyer who simply moved the split would capture most of it without any forecast.
+- **The data is synthetic.** Card demand history comes from supplied files; suppliers, inventory and scenario assumptions are generated and labelled as such.
+:::
+
+See [Results](results.qmd) for the full picture.
+
+## How it was built
+
+| Phase | What | Outcome |
+|---|---|---|
+| 1 | Environment and read-only connectivity | Live run against PA101 |
+| 2 | Synthetic data | Labelled by origin, SHA-256 checked |
+| 3 | Core TM1 model | 21 dimensions, 13 cubes, 2,004 input cells |
+| 4 | Native AI forecasting | 2,592 predictions; benchmarked against seasonal naive |
+| 5 | Inventory planning and supplier optimisation | 9 of 9 checks pass |
+| 6 | Financial analysis | 6 of 6 checks pass; reconciled to Python |
+| 7 | Dashboard | 24 views, 57 of 57 checks pass |
+| 8 | Testing, documentation, packaging | 227 tests pass; lint clean |
+
+Every script that writes to the server is **dry-run by default**, needs `--apply` and an approved
+target database, and nothing is ever deleted. All project objects carry the `CO_` prefix.
+
+## Where to go next
+
+- **See the numbers:** [Results](results.qmd)
+- **Understand the design:** [Architecture](docs/architecture.md) and the [Financial analysis report](docs/phase6_report.md)
+- **Rebuild it yourself:** [Deployment guide](docs/deployment_guide.md) and [TechZone lab](docs/techzone_lab.md)
+- **Present it:** [Demo script](docs/demo_script.md)
+- **Does it work?** [Validation report](docs/validation_report.md)

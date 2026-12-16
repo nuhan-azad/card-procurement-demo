@@ -1,0 +1,325 @@
+{
+  "checks": [
+    {
+      "check": "Univariate Forecast: demand cells = 384",
+      "pass": true,
+      "detail": "found 384"
+    },
+    {
+      "check": "Univariate Forecast: provenance cells = 384",
+      "pass": true,
+      "detail": "found 384"
+    },
+    {
+      "check": "Univariate Forecast: provenance coordinates match demand coordinates",
+      "pass": true,
+      "detail": "0 labels without a prediction, 0 predictions without a label"
+    },
+    {
+      "check": "Univariate Forecast: provenance code is 3",
+      "pass": true,
+      "detail": "codes [3.0]"
+    },
+    {
+      "check": "Univariate Forecast: no zero or negative demand",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Univariate Outlier Adjusted: demand cells = 384",
+      "pass": true,
+      "detail": "found 384"
+    },
+    {
+      "check": "Univariate Outlier Adjusted: provenance cells = 384",
+      "pass": true,
+      "detail": "found 384"
+    },
+    {
+      "check": "Univariate Outlier Adjusted: provenance coordinates match demand coordinates",
+      "pass": true,
+      "detail": "0 labels without a prediction, 0 predictions without a label"
+    },
+    {
+      "check": "Univariate Outlier Adjusted: provenance code is 3",
+      "pass": true,
+      "detail": "codes [3.0]"
+    },
+    {
+      "check": "Univariate Outlier Adjusted: no zero or negative demand",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Multivariate Forecast: demand cells = 384",
+      "pass": true,
+      "detail": "found 384"
+    },
+    {
+      "check": "Multivariate Forecast: provenance cells = 384",
+      "pass": true,
+      "detail": "found 384"
+    },
+    {
+      "check": "Multivariate Forecast: provenance coordinates match demand coordinates",
+      "pass": true,
+      "detail": "0 labels without a prediction, 0 predictions without a label"
+    },
+    {
+      "check": "Multivariate Forecast: provenance code is 3",
+      "pass": true,
+      "detail": "codes [3.0]"
+    },
+    {
+      "check": "Multivariate Forecast: no zero or negative demand",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Backtest Univariate: demand cells = 144",
+      "pass": true,
+      "detail": "found 144"
+    },
+    {
+      "check": "Backtest Univariate: provenance cells = 144",
+      "pass": true,
+      "detail": "found 144"
+    },
+    {
+      "check": "Backtest Univariate: provenance coordinates match demand coordinates",
+      "pass": true,
+      "detail": "0 labels without a prediction, 0 predictions without a label"
+    },
+    {
+      "check": "Backtest Univariate: provenance code is 3",
+      "pass": true,
+      "detail": "codes [3.0]"
+    },
+    {
+      "check": "Backtest Univariate: no zero or negative demand",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Backtest Multivariate: demand cells = 144",
+      "pass": true,
+      "detail": "found 144"
+    },
+    {
+      "check": "Backtest Multivariate: provenance cells = 144",
+      "pass": true,
+      "detail": "found 144"
+    },
+    {
+      "check": "Backtest Multivariate: provenance coordinates match demand coordinates",
+      "pass": true,
+      "detail": "0 labels without a prediction, 0 predictions without a label"
+    },
+    {
+      "check": "Backtest Multivariate: provenance code is 3",
+      "pass": true,
+      "detail": "codes [3.0]"
+    },
+    {
+      "check": "Backtest Multivariate: no zero or negative demand",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Drivers Univariate Forecast = 1,152",
+      "pass": true,
+      "detail": "found 1152"
+    },
+    {
+      "check": "Total predictions = 2,592",
+      "pass": true,
+      "detail": "found 2592"
+    },
+    {
+      "check": "Total provenance = 1,440",
+      "pass": true,
+      "detail": "found 1440"
+    },
+    {
+      "check": "Driver forecasts non-negative",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Historical Actual demand equals source CSV",
+      "pass": true,
+      "detail": "max abs diff 0.000000"
+    },
+    {
+      "check": "Approved Forecast holds only the Phase 5 copy (768 cells)",
+      "pass": true,
+      "detail": "found 768"
+    },
+    {
+      "check": "No cells in unexpected versions",
+      "pass": true,
+      "detail": "unexpected []"
+    },
+    {
+      "check": "Univariate Forecast: only 2025-01..2032-12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Univariate Outlier Adjusted: only 2025-01..2032-12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Multivariate Forecast: only 2025-01..2032-12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Backtest Univariate: only 2022-01..2024-12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Backtest Multivariate: only 2022-01..2024-12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "Seasonal Naive Benchmark: only 2022-01..2024-12",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "check": "CO_Driver_Combined = history + univariate driver forecast",
+      "pass": true,
+      "detail": "max diff 5.82e-11"
+    },
+    {
+      "check": "Backtest Univariate: no leakage (holdout predictions are not the actuals)",
+      "pass": true,
+      "detail": "0 of 144 within 0.5 cards of the actual []"
+    },
+    {
+      "check": "Backtest Multivariate: no leakage (holdout predictions are not the actuals)",
+      "pass": true,
+      "detail": "1 of 144 within 0.5 cards of the actual ['18g Titanium 2022-05']"
+    }
+  ],
+  "inventory": {
+    "Univariate Forecast": {
+      "demand": 384,
+      "provenance": 384,
+      "expected_demand": 384,
+      "expected_provenance": 384
+    },
+    "Univariate Outlier Adjusted": {
+      "demand": 384,
+      "provenance": 384,
+      "expected_demand": 384,
+      "expected_provenance": 384
+    },
+    "Multivariate Forecast": {
+      "demand": 384,
+      "provenance": 384,
+      "expected_demand": 384,
+      "expected_provenance": 384
+    },
+    "Backtest Univariate": {
+      "demand": 144,
+      "provenance": 144,
+      "expected_demand": 144,
+      "expected_provenance": 144
+    },
+    "Backtest Multivariate": {
+      "demand": 144,
+      "provenance": 144,
+      "expected_demand": 144,
+      "expected_provenance": 144
+    },
+    "Drivers / Univariate Forecast": {
+      "demand": 1152,
+      "expected_demand": 1152
+    }
+  },
+  "fingerprints": {
+    "CO_Card_Demand / Approved Forecast / Demand Volume": {
+      "cells": 384,
+      "sha256": "75ff0637699ab3aae9f871212d05c54e244eba02451c649683bf6f11f98ff3ae"
+    },
+    "CO_Card_Demand / Approved Forecast / Provenance Code": {
+      "cells": 384,
+      "sha256": "deaa948de35dc9fd9b00716e4a8d8dfad0acc3da06cf056fc1ce13a490fd9236"
+    },
+    "CO_Card_Demand / Backtest Multivariate / Demand Volume": {
+      "cells": 144,
+      "sha256": "a1c1ecc7c6a0f21a690161e4d4d60e4e55c03ed6300fcfed24a0c4c61ae320d8"
+    },
+    "CO_Card_Demand / Backtest Multivariate / Provenance Code": {
+      "cells": 144,
+      "sha256": "28947807b3e38785aed217c603db30cdcd88a960c625fd764e23b23cf918a03d"
+    },
+    "CO_Card_Demand / Backtest Univariate / Demand Volume": {
+      "cells": 144,
+      "sha256": "5d3e6c9d15ad920ea72fffa73c100aedbb4cfe0fc162b2b5d6ab5c2ca70e7e18"
+    },
+    "CO_Card_Demand / Backtest Univariate / Provenance Code": {
+      "cells": 144,
+      "sha256": "8b7c09e097d90f18f661618b8e242d0483d7e4b9256840af0ced64b6a877621b"
+    },
+    "CO_Card_Demand / Historical Actual / Demand Volume": {
+      "cells": 288,
+      "sha256": "c8a22484d3be888b390d9b6e8cf4e62254ce41d8f1e956fd88ab766264bfc451"
+    },
+    "CO_Card_Demand / Historical Actual / Provenance Code": {
+      "cells": 288,
+      "sha256": "83ac448d77ff0706d9b6c847a6dd1f8452070ee02e80dcef0ac11590f6caa62e"
+    },
+    "CO_Card_Demand / Multivariate Forecast / Demand Volume": {
+      "cells": 384,
+      "sha256": "947e36b0e85b773433171eeaa57b60164be8660b98829cb1fd65adcf7df22d04"
+    },
+    "CO_Card_Demand / Multivariate Forecast / Provenance Code": {
+      "cells": 384,
+      "sha256": "f2182000fed0bbc1b453b05130589d05b4e89f37d20adf5a5aa8a4c68721a28a"
+    },
+    "CO_Card_Demand / Seasonal Naive Benchmark / Demand Volume": {
+      "cells": 144,
+      "sha256": "6ad733262e76b66dab486ca5fda44c7e072efd06d04d9802f957318fe132c4ff"
+    },
+    "CO_Card_Demand / Seasonal Naive Benchmark / Provenance Code": {
+      "cells": 144,
+      "sha256": "78de16249aac76dc6ad5a2649b6863a147caccf5736f88dbe7b00d80791cbce4"
+    },
+    "CO_Card_Demand / Univariate Forecast / Demand Volume": {
+      "cells": 384,
+      "sha256": "6829060ac61818ef80d1c888893a1123424afce2cd12060ab5f525121cc66f92"
+    },
+    "CO_Card_Demand / Univariate Forecast / Provenance Code": {
+      "cells": 384,
+      "sha256": "8b9fe011b2925257eadb0922aaa882a4a3b98e2f13dfb7c28930558af24dda4c"
+    },
+    "CO_Card_Demand / Univariate Outlier Adjusted / Demand Volume": {
+      "cells": 384,
+      "sha256": "7ad08418e29123c9bfa57e85bb433084288bedcf4435f81f7737f1f9ecc667fd"
+    },
+    "CO_Card_Demand / Univariate Outlier Adjusted / Provenance Code": {
+      "cells": 384,
+      "sha256": "ec7e59ee9f6199f1e720acf716acdb676d09f5bb3486e8cd74da726721305fe8"
+    },
+    "CO_Demand_Drivers / CO_Driver_Combined": {
+      "cells": 2016,
+      "sha256": "1bce10595eb117a7ae4f2d63a9df9cbdbd126c5308afd9f395b3573052f02744"
+    },
+    "CO_Demand_Drivers / Historical Actual": {
+      "cells": 864,
+      "sha256": "6a157a7c570af58ffb6002c4f8a7a1945cd44857b28bf7c818d266da64a5e259"
+    },
+    "CO_Demand_Drivers / Univariate Forecast": {
+      "cells": 1152,
+      "sha256": "cca25d0671653f8ad2e3e05369431d00d92a501e2ca4c7e084ab7057227f63b9"
+    }
+  },
+  "total_predictions": 2592,
+  "total_provenance": 1440
+}

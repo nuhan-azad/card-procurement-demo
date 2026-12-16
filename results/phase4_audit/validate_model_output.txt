@@ -1,0 +1,11 @@
+structure and rules checked for 13 cubes
+  CO_Card_Demand             expected    576 non-empty, found    576
+  CO_Demand_Drivers          expected    864 non-empty, found    864
+  CO_Supplier_Pricing        expected    100 non-empty, found    100
+  CO_Supply_Parameters       expected     40 non-empty, found     40
+  CO_Inventory_Parameters    expected     24 non-empty, found     24
+  CO_Strategy_Parameters     expected     10 non-empty, found     10
+  CO_Scenario_Assumptions    expected     12 non-empty, found     12
+  CO_Procurement_Orders      expected    378 non-empty, found    378
+unit price at zero annual volume compared with Tier 1
+All checks passed.

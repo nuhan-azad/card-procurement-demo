@@ -1,0 +1,541 @@
+strategy,scenario,card,measure,value
+Traditional Purchasing,Base,PVC Plastic,Total Relevant Cost,41540424.84200366
+Traditional Purchasing,Base,PVC Plastic,Purchase Cost,40987239.81288118
+Traditional Purchasing,Base,PVC Plastic,Holding Cost,406692.26240107504
+Traditional Purchasing,Base,PVC Plastic,Obsolescence Cost,146492.76672140503
+Traditional Purchasing,Base,PVC Plastic,Shortage Cost,0.0
+Traditional Purchasing,Base,PVC Plastic,Savings vs Baseline,0.0
+Traditional Purchasing,Base,PVC Plastic,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Base,PVC Plastic,Service Level,1.0
+Traditional Purchasing,Base,PVC Plastic,Realized Demand,39836208.37652379
+Traditional Purchasing,Base,PVC Plastic,Demand Fulfilled,39836208.37652379
+Traditional Purchasing,Base,PVC Plastic,Average Inventory,532319.7151846534
+Traditional Purchasing,Base,PVC Plastic,Ending Inventory,356895.0484145759
+Traditional Purchasing,Base,13g Metal,Total Relevant Cost,405672084.8699125
+Traditional Purchasing,Base,13g Metal,Purchase Cost,400954661.43503374
+Traditional Purchasing,Base,13g Metal,Holding Cost,4212031.543425431
+Traditional Purchasing,Base,13g Metal,Obsolescence Cost,505391.8914533081
+Traditional Purchasing,Base,13g Metal,Shortage Cost,0.0
+Traditional Purchasing,Base,13g Metal,Savings vs Baseline,0.0
+Traditional Purchasing,Base,13g Metal,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Base,13g Metal,Service Level,1.0
+Traditional Purchasing,Base,13g Metal,Realized Demand,41247840.79999999
+Traditional Purchasing,Base,13g Metal,Demand Fulfilled,41247840.79999999
+Traditional Purchasing,Base,13g Metal,Average Inventory,523233.73210253805
+Traditional Purchasing,Base,13g Metal,Ending Inventory,433125.15047015325
+Traditional Purchasing,Base,18g Metal,Total Relevant Cost,775796813.5520551
+Traditional Purchasing,Base,18g Metal,Purchase Cost,766853727.9330477
+Traditional Purchasing,Base,18g Metal,Holding Cost,7985489.596390127
+Traditional Purchasing,Base,18g Metal,Obsolescence Cost,957596.0226178619
+Traditional Purchasing,Base,18g Metal,Shortage Cost,0.0
+Traditional Purchasing,Base,18g Metal,Savings vs Baseline,0.0
+Traditional Purchasing,Base,18g Metal,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Base,18g Metal,Service Level,1.0
+Traditional Purchasing,Base,18g Metal,Realized Demand,61027785.65565491
+Traditional Purchasing,Base,18g Metal,Demand Fulfilled,61027785.65565491
+Traditional Purchasing,Base,18g Metal,Average Inventory,774538.2731707213
+Traditional Purchasing,Base,18g Metal,Ending Inventory,577023.1663904836
+Traditional Purchasing,Base,18g Titanium,Total Relevant Cost,2794057.636248593
+Traditional Purchasing,Base,18g Titanium,Purchase Cost,2759271.6015983345
+Traditional Purchasing,Base,18g Titanium,Holding Cost,28048.341799256887
+Traditional Purchasing,Base,18g Titanium,Obsolescence Cost,6737.69285100157
+Traditional Purchasing,Base,18g Titanium,Shortage Cost,0.0
+Traditional Purchasing,Base,18g Titanium,Savings vs Baseline,0.0
+Traditional Purchasing,Base,18g Titanium,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Base,18g Titanium,Service Level,1.0
+Traditional Purchasing,Base,18g Titanium,Realized Demand,142094.4
+Traditional Purchasing,Base,18g Titanium,Demand Fulfilled,142094.4
+Traditional Purchasing,Base,18g Titanium,Average Inventory,1729.2442539615834
+Traditional Purchasing,Base,18g Titanium,Ending Inventory,1435.7797029797803
+Traditional Purchasing,Base,All Cards,Total Relevant Cost,1225803380.90022
+Traditional Purchasing,Base,All Cards,Purchase Cost,1211554900.7825608
+Traditional Purchasing,Base,All Cards,Holding Cost,12632261.74401589
+Traditional Purchasing,Base,All Cards,Obsolescence Cost,1616218.3736435766
+Traditional Purchasing,Base,All Cards,Shortage Cost,0.0
+Traditional Purchasing,Base,All Cards,Savings vs Baseline,0.0
+Traditional Purchasing,Base,All Cards,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Base,All Cards,Service Level,1.0
+Traditional Purchasing,Base,All Cards,Realized Demand,142253929.2321787
+Traditional Purchasing,Base,All Cards,Demand Fulfilled,142253929.2321787
+Traditional Purchasing,Base,All Cards,Average Inventory,1831820.9647118745
+Traditional Purchasing,Base,All Cards,Ending Inventory,1368479.1449781926
+Traditional Purchasing,Upside,PVC Plastic,Total Relevant Cost,45520448.918224536
+Traditional Purchasing,Upside,PVC Plastic,Purchase Cost,44905083.14661921
+Traditional Purchasing,Upside,PVC Plastic,Holding Cost,452393.6692893174
+Traditional Purchasing,Upside,PVC Plastic,Obsolescence Cost,162972.10231597323
+Traditional Purchasing,Upside,PVC Plastic,Shortage Cost,0.0
+Traditional Purchasing,Upside,PVC Plastic,Savings vs Baseline,0.0
+Traditional Purchasing,Upside,PVC Plastic,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Upside,PVC Plastic,Service Level,1.0
+Traditional Purchasing,Upside,PVC Plastic,Realized Demand,45811639.633002385
+Traditional Purchasing,Upside,PVC Plastic,Demand Fulfilled,45811639.633002385
+Traditional Purchasing,Upside,PVC Plastic,Average Inventory,592138.3105881122
+Traditional Purchasing,Upside,PVC Plastic,Ending Inventory,341112.22678604705
+Traditional Purchasing,Upside,13g Metal,Total Relevant Cost,461050739.39489865
+Traditional Purchasing,Upside,13g Metal,Purchase Cost,455792386.5366892
+Traditional Purchasing,Upside,13g Metal,Holding Cost,4694997.562151376
+Traditional Purchasing,Upside,13g Metal,Obsolescence Cost,563355.2960575696
+Traditional Purchasing,Upside,13g Metal,Shortage Cost,0.0
+Traditional Purchasing,Upside,13g Metal,Savings vs Baseline,0.0
+Traditional Purchasing,Upside,13g Metal,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Upside,13g Metal,Service Level,1.0
+Traditional Purchasing,Upside,13g Metal,Realized Demand,47435016.92000002
+Traditional Purchasing,Upside,13g Metal,Demand Fulfilled,47435016.92000002
+Traditional Purchasing,Upside,13g Metal,Average Inventory,583229.5108262578
+Traditional Purchasing,Upside,13g Metal,Ending Inventory,423091.65035471367
+Traditional Purchasing,Upside,18g Metal,Total Relevant Cost,876048899.7729168
+Traditional Purchasing,Upside,18g Metal,Purchase Cost,866089615.2462759
+Traditional Purchasing,Upside,18g Metal,Holding Cost,8892877.377034988
+Traditional Purchasing,Upside,18g Metal,Obsolescence Cost,1066407.149605875
+Traditional Purchasing,Upside,18g Metal,Shortage Cost,0.0
+Traditional Purchasing,Upside,18g Metal,Savings vs Baseline,0.0
+Traditional Purchasing,Upside,18g Metal,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Upside,18g Metal,Service Level,1.0
+Traditional Purchasing,Upside,18g Metal,Realized Demand,70181953.50400314
+Traditional Purchasing,Upside,18g Metal,Demand Fulfilled,70181953.50400314
+Traditional Purchasing,Upside,18g Metal,Average Inventory,862548.7271614928
+Traditional Purchasing,Upside,18g Metal,Ending Inventory,548434.5624939541
+Traditional Purchasing,Upside,18g Titanium,Total Relevant Cost,3217817.4114409606
+Traditional Purchasing,Upside,18g Titanium,Purchase Cost,3179462.3336048233
+Traditional Purchasing,Upside,18g Titanium,Holding Cost,30926.148215645222
+Traditional Purchasing,Upside,18g Titanium,Obsolescence Cost,7428.929620490852
+Traditional Purchasing,Upside,18g Titanium,Shortage Cost,0.0
+Traditional Purchasing,Upside,18g Titanium,Savings vs Baseline,0.0
+Traditional Purchasing,Upside,18g Titanium,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Upside,18g Titanium,Service Level,1.0
+Traditional Purchasing,Upside,18g Titanium,Realized Demand,163408.56000000008
+Traditional Purchasing,Upside,18g Titanium,Demand Fulfilled,163408.56000000008
+Traditional Purchasing,Upside,18g Titanium,Average Inventory,1906.6675841951437
+Traditional Purchasing,Upside,18g Titanium,Ending Inventory,1395.3730946987544
+Traditional Purchasing,Upside,All Cards,Total Relevant Cost,1385837905.4974809
+Traditional Purchasing,Upside,All Cards,Purchase Cost,1369966547.263189
+Traditional Purchasing,Upside,All Cards,Holding Cost,14071194.756691327
+Traditional Purchasing,Upside,All Cards,Obsolescence Cost,1800163.4775999086
+Traditional Purchasing,Upside,All Cards,Shortage Cost,0.0
+Traditional Purchasing,Upside,All Cards,Savings vs Baseline,0.0
+Traditional Purchasing,Upside,All Cards,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Upside,All Cards,Service Level,1.0
+Traditional Purchasing,Upside,All Cards,Realized Demand,163592018.61700553
+Traditional Purchasing,Upside,All Cards,Demand Fulfilled,163592018.61700553
+Traditional Purchasing,Upside,All Cards,Average Inventory,2039823.2161600578
+Traditional Purchasing,Upside,All Cards,Ending Inventory,1314033.8127294134
+Traditional Purchasing,Downside,PVC Plastic,Total Relevant Cost,35314691.670833714
+Traditional Purchasing,Downside,PVC Plastic,Purchase Cost,34787361.38226143
+Traditional Purchasing,Downside,PVC Plastic,Holding Cost,387680.2578885975
+Traditional Purchasing,Downside,PVC Plastic,Obsolescence Cost,139650.03068367866
+Traditional Purchasing,Downside,PVC Plastic,Shortage Cost,0.0
+Traditional Purchasing,Downside,PVC Plastic,Savings vs Baseline,0.0
+Traditional Purchasing,Downside,PVC Plastic,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Downside,PVC Plastic,Service Level,1.0
+Traditional Purchasing,Downside,PVC Plastic,Realized Demand,33860777.12004524
+Traditional Purchasing,Downside,PVC Plastic,Demand Fulfilled,33860777.12004524
+Traditional Purchasing,Downside,PVC Plastic,Average Inventory,507434.8925243421
+Traditional Purchasing,Downside,PVC Plastic,Ending Inventory,372332.25251833134
+Traditional Purchasing,Downside,13g Metal,Total Relevant Cost,349209330.9624857
+Traditional Purchasing,Downside,13g Metal,Purchase Cost,345014958.4718653
+Traditional Purchasing,Downside,13g Metal,Holding Cost,3745026.7406000253
+Traditional Purchasing,Downside,13g Metal,Obsolescence Cost,449345.7500202821
+Traditional Purchasing,Downside,13g Metal,Shortage Cost,0.0
+Traditional Purchasing,Downside,13g Metal,Savings vs Baseline,0.0
+Traditional Purchasing,Downside,13g Metal,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Downside,13g Metal,Service Level,1.0
+Traditional Purchasing,Downside,13g Metal,Realized Demand,35060664.679999985
+Traditional Purchasing,Downside,13g Metal,Demand Fulfilled,35060664.679999985
+Traditional Purchasing,Downside,13g Metal,Average Inventory,465220.7131180156
+Traditional Purchasing,Downside,13g Metal,Ending Inventory,443158.65058559424
+Traditional Purchasing,Downside,18g Metal,Total Relevant Cost,664718801.6918529
+Traditional Purchasing,Downside,18g Metal,Purchase Cost,656361356.4192199
+Traditional Purchasing,Downside,18g Metal,Holding Cost,7462487.877136577
+Traditional Purchasing,Downside,18g Metal,Obsolescence Cost,894957.3954966731
+Traditional Purchasing,Downside,18g Metal,Shortage Cost,0.0
+Traditional Purchasing,Downside,18g Metal,Savings vs Baseline,0.0
+Traditional Purchasing,Downside,18g Metal,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Downside,18g Metal,Service Level,1.0
+Traditional Purchasing,Downside,18g Metal,Realized Demand,51873617.80730668
+Traditional Purchasing,Downside,18g Metal,Demand Fulfilled,51873617.80730668
+Traditional Purchasing,Downside,18g Metal,Average Inventory,723810.6573362345
+Traditional Purchasing,Downside,18g Metal,Ending Inventory,605611.7702870185
+Traditional Purchasing,Downside,18g Titanium,Total Relevant Cost,2410035.4798090477
+Traditional Purchasing,Downside,18g Titanium,Purchase Cost,2378796.0269625015
+Traditional Purchasing,Downside,18g Titanium,Holding Cost,25188.642377538923
+Traditional Purchasing,Downside,18g Titanium,Obsolescence Cost,6050.810469008167
+Traditional Purchasing,Downside,18g Titanium,Shortage Cost,0.0
+Traditional Purchasing,Downside,18g Titanium,Savings vs Baseline,0.0
+Traditional Purchasing,Downside,18g Titanium,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Downside,18g Titanium,Service Level,1.0
+Traditional Purchasing,Downside,18g Titanium,Realized Demand,120780.24000000002
+Traditional Purchasing,Downside,18g Titanium,Demand Fulfilled,120780.24000000002
+Traditional Purchasing,Downside,18g Titanium,Average Inventory,1552.93726125394
+Traditional Purchasing,Downside,18g Titanium,Ending Inventory,1476.186311260814
+Traditional Purchasing,Downside,All Cards,Total Relevant Cost,1051652859.8049814
+Traditional Purchasing,Downside,All Cards,Purchase Cost,1038542472.3003092
+Traditional Purchasing,Downside,All Cards,Holding Cost,11620383.51800274
+Traditional Purchasing,Downside,All Cards,Obsolescence Cost,1490003.986669642
+Traditional Purchasing,Downside,All Cards,Shortage Cost,0.0
+Traditional Purchasing,Downside,All Cards,Savings vs Baseline,0.0
+Traditional Purchasing,Downside,All Cards,Savings Percent vs Baseline,0.0
+Traditional Purchasing,Downside,All Cards,Service Level,1.0
+Traditional Purchasing,Downside,All Cards,Realized Demand,120915839.8473519
+Traditional Purchasing,Downside,All Cards,Demand Fulfilled,120915839.8473519
+Traditional Purchasing,Downside,All Cards,Average Inventory,1698019.2002398463
+Traditional Purchasing,Downside,All Cards,Ending Inventory,1422578.8597022048
+Lowest Unit Price,Base,PVC Plastic,Total Relevant Cost,39972061.92131206
+Lowest Unit Price,Base,PVC Plastic,Purchase Cost,39377084.44903821
+Lowest Unit Price,Base,PVC Plastic,Holding Cost,437397.94423958886
+Lowest Unit Price,Base,PVC Plastic,Obsolescence Cost,157579.52803425098
+Lowest Unit Price,Base,PVC Plastic,Shortage Cost,0.0
+Lowest Unit Price,Base,PVC Plastic,Savings vs Baseline,1568362.920691602
+Lowest Unit Price,Base,PVC Plastic,Savings Percent vs Baseline,0.03775510064369273
+Lowest Unit Price,Base,PVC Plastic,Service Level,1.0
+Lowest Unit Price,Base,PVC Plastic,Realized Demand,39836208.37652379
+Lowest Unit Price,Base,PVC Plastic,Demand Fulfilled,39836208.37652379
+Lowest Unit Price,Base,PVC Plastic,Average Inventory,572510.3982193571
+Lowest Unit Price,Base,PVC Plastic,Ending Inventory,356514.9905035753
+Lowest Unit Price,Base,13g Metal,Total Relevant Cost,401034920.0375753
+Lowest Unit Price,Base,13g Metal,Purchase Cost,396225985.7035101
+Lowest Unit Price,Base,13g Metal,Holding Cost,4293729.159784454
+Lowest Unit Price,Base,13g Metal,Obsolescence Cost,515205.1742804599
+Lowest Unit Price,Base,13g Metal,Shortage Cost,0.0
+Lowest Unit Price,Base,13g Metal,Savings vs Baseline,4637164.832337201
+Lowest Unit Price,Base,13g Metal,Savings Percent vs Baseline,0.011430820619131848
+Lowest Unit Price,Base,13g Metal,Service Level,1.0
+Lowest Unit Price,Base,13g Metal,Realized Demand,41247840.79999999
+Lowest Unit Price,Base,13g Metal,Demand Fulfilled,41247840.79999999
+Lowest Unit Price,Base,13g Metal,Average Inventory,533382.5043210502
+Lowest Unit Price,Base,13g Metal,Ending Inventory,433076.5703443001
+Lowest Unit Price,Base,18g Metal,Total Relevant Cost,758086543.7444584
+Lowest Unit Price,Base,18g Metal,Purchase Cost,748994342.5164896
+Lowest Unit Price,Base,18g Metal,Holding Cost,8118615.13444181
+Lowest Unit Price,Base,18g Metal,Obsolescence Cost,973586.0935268787
+Lowest Unit Price,Base,18g Metal,Shortage Cost,0.0
+Lowest Unit Price,Base,18g Metal,Savings vs Baseline,17710269.807596684
+Lowest Unit Price,Base,18g Metal,Savings Percent vs Baseline,0.02282849000952792
+Lowest Unit Price,Base,18g Metal,Service Level,1.0
+Lowest Unit Price,Base,18g Metal,Realized Demand,61027785.65565491
+Lowest Unit Price,Base,18g Metal,Demand Fulfilled,61027785.65565491
+Lowest Unit Price,Base,18g Metal,Average Inventory,787450.5465026003
+Lowest Unit Price,Base,18g Metal,Ending Inventory,576870.5024766758
+Lowest Unit Price,Base,18g Titanium,Total Relevant Cost,2777530.826132731
+Lowest Unit Price,Base,18g Titanium,Purchase Cost,2744043.61857208
+Lowest Unit Price,Base,18g Titanium,Holding Cost,27001.306714097605
+Lowest Unit Price,Base,18g Titanium,Obsolescence Cost,6485.900846554248
+Lowest Unit Price,Base,18g Titanium,Shortage Cost,0.0
+Lowest Unit Price,Base,18g Titanium,Savings vs Baseline,16526.810115862172
+Lowest Unit Price,Base,18g Titanium,Savings Percent vs Baseline,0.005914985396669085
+Lowest Unit Price,Base,18g Titanium,Service Level,1.0
+Lowest Unit Price,Base,18g Titanium,Realized Demand,142094.4
+Lowest Unit Price,Base,18g Titanium,Demand Fulfilled,142094.4
+Lowest Unit Price,Base,18g Titanium,Average Inventory,1664.6921525337605
+Lowest Unit Price,Base,18g Titanium,Ending Inventory,1435.7797029698277
+Lowest Unit Price,Base,All Cards,Total Relevant Cost,1201871056.5294785
+Lowest Unit Price,Base,All Cards,Purchase Cost,1187341456.2876098
+Lowest Unit Price,Base,All Cards,Holding Cost,12876743.54517995
+Lowest Unit Price,Base,All Cards,Obsolescence Cost,1652856.6966881438
+Lowest Unit Price,Base,All Cards,Shortage Cost,0.0
+Lowest Unit Price,Base,All Cards,Savings vs Baseline,23932324.370741367
+Lowest Unit Price,Base,All Cards,Savings Percent vs Baseline,0.019523787210609312
+Lowest Unit Price,Base,All Cards,Service Level,1.0
+Lowest Unit Price,Base,All Cards,Realized Demand,142253929.2321787
+Lowest Unit Price,Base,All Cards,Demand Fulfilled,142253929.2321787
+Lowest Unit Price,Base,All Cards,Average Inventory,1895008.1411955412
+Lowest Unit Price,Base,All Cards,Ending Inventory,1367897.843027521
+Lowest Unit Price,Upside,PVC Plastic,Total Relevant Cost,45724014.29774117
+Lowest Unit Price,Upside,PVC Plastic,Purchase Cost,45060618.04899269
+Lowest Unit Price,Upside,PVC Plastic,Holding Cost,487682.51754717604
+Lowest Unit Price,Upside,PVC Plastic,Obsolescence Cost,175713.73120133075
+Lowest Unit Price,Upside,PVC Plastic,Shortage Cost,0.0
+Lowest Unit Price,Upside,PVC Plastic,Savings vs Baseline,-203565.37951663136
+Lowest Unit Price,Upside,PVC Plastic,Savings Percent vs Baseline,-0.004471954568864809
+Lowest Unit Price,Upside,PVC Plastic,Service Level,1.0
+Lowest Unit Price,Upside,PVC Plastic,Realized Demand,45811639.633002385
+Lowest Unit Price,Upside,PVC Plastic,Demand Fulfilled,45811639.633002385
+Lowest Unit Price,Upside,PVC Plastic,Average Inventory,638327.9025486597
+Lowest Unit Price,Upside,PVC Plastic,Ending Inventory,340706.38097260677
+Lowest Unit Price,Upside,13g Metal,Total Relevant Cost,461447949.5964092
+Lowest Unit Price,Upside,13g Metal,Purchase Cost,456084154.4820256
+Lowest Unit Price,Upside,13g Metal,Holding Cost,4789132.572094308
+Lowest Unit Price,Upside,13g Metal,Obsolescence Cost,574662.542288802
+Lowest Unit Price,Upside,13g Metal,Shortage Cost,0.0
+Lowest Unit Price,Upside,13g Metal,Savings vs Baseline,-397210.2015105486
+Lowest Unit Price,Upside,13g Metal,Savings Percent vs Baseline,-0.0008615325116534095
+Lowest Unit Price,Upside,13g Metal,Service Level,1.0
+Lowest Unit Price,Upside,13g Metal,Realized Demand,47435016.92000002
+Lowest Unit Price,Upside,13g Metal,Demand Fulfilled,47435016.92000002
+Lowest Unit Price,Upside,13g Metal,Average Inventory,594923.3008812803
+Lowest Unit Price,Upside,13g Metal,Ending Inventory,423039.53444899013
+Lowest Unit Price,Upside,18g Metal,Total Relevant Cost,872302414.05014
+Lowest Unit Price,Upside,18g Metal,Purchase Cost,862171758.4515706
+Lowest Unit Price,Upside,18g Metal,Holding Cost,9045871.79877499
+Lowest Unit Price,Upside,18g Metal,Obsolescence Cost,1084783.7997944972
+Lowest Unit Price,Upside,18g Metal,Shortage Cost,0.0
+Lowest Unit Price,Upside,18g Metal,Savings vs Baseline,3746485.7227767706
+Lowest Unit Price,Upside,18g Metal,Savings Percent vs Baseline,0.004276571460506267
+Lowest Unit Price,Upside,18g Metal,Service Level,1.0
+Lowest Unit Price,Upside,18g Metal,Realized Demand,70181953.50400314
+Lowest Unit Price,Upside,18g Metal,Demand Fulfilled,70181953.50400314
+Lowest Unit Price,Upside,18g Metal,Average Inventory,877388.1473108628
+Lowest Unit Price,Upside,18g Metal,Ending Inventory,548270.516656256
+Lowest Unit Price,Upside,18g Titanium,Total Relevant Cost,3166440.4589677453
+Lowest Unit Price,Upside,18g Titanium,Purchase Cost,3128673.1342875347
+Lowest Unit Price,Upside,18g Titanium,Holding Cost,29732.010351732715
+Lowest Unit Price,Upside,18g Titanium,Obsolescence Cost,7141.7621983072495
+Lowest Unit Price,Upside,18g Titanium,Shortage Cost,893.5521301702508
+Lowest Unit Price,Upside,18g Titanium,Savings vs Baseline,51376.95247321529
+Lowest Unit Price,Upside,18g Titanium,Savings Percent vs Baseline,0.015966397686377223
+Lowest Unit Price,Upside,18g Titanium,Service Level,1.0
+Lowest Unit Price,Upside,18g Titanium,Realized Demand,163408.56000000008
+Lowest Unit Price,Upside,18g Titanium,Demand Fulfilled,163408.56000000008
+Lowest Unit Price,Upside,18g Titanium,Average Inventory,1833.0462608959751
+Lowest Unit Price,Upside,18g Titanium,Ending Inventory,1395.3730946873022
+Lowest Unit Price,Upside,All Cards,Total Relevant Cost,1382640818.403258
+Lowest Unit Price,Upside,All Cards,Purchase Cost,1366445204.1168766
+Lowest Unit Price,Upside,All Cards,Holding Cost,14352418.898768205
+Lowest Unit Price,Upside,All Cards,Obsolescence Cost,1842301.8354829373
+Lowest Unit Price,Upside,All Cards,Shortage Cost,893.5521301702508
+Lowest Unit Price,Upside,All Cards,Savings vs Baseline,3197087.094222784
+Lowest Unit Price,Upside,All Cards,Savings Percent vs Baseline,0.00230697044837658
+Lowest Unit Price,Upside,All Cards,Service Level,1.0
+Lowest Unit Price,Upside,All Cards,Realized Demand,163592018.61700553
+Lowest Unit Price,Upside,All Cards,Demand Fulfilled,163592018.61700553
+Lowest Unit Price,Upside,All Cards,Average Inventory,2112472.3970016986
+Lowest Unit Price,Upside,All Cards,Ending Inventory,1313411.8051725402
+Lowest Unit Price,Downside,PVC Plastic,Total Relevant Cost,36275757.063293025
+Lowest Unit Price,Downside,PVC Plastic,Purchase Cost,35716391.49458893
+Lowest Unit Price,Downside,PVC Plastic,Holding Cost,411061.1553321222
+Lowest Unit Price,Downside,PVC Plastic,Obsolescence Cost,148304.41337198255
+Lowest Unit Price,Downside,PVC Plastic,Shortage Cost,0.0
+Lowest Unit Price,Downside,PVC Plastic,Savings vs Baseline,-961065.3924593106
+Lowest Unit Price,Downside,PVC Plastic,Savings Percent vs Baseline,-0.027214322056591855
+Lowest Unit Price,Downside,PVC Plastic,Service Level,1.0
+Lowest Unit Price,Downside,PVC Plastic,Realized Demand,33860777.12004524
+Lowest Unit Price,Downside,PVC Plastic,Demand Fulfilled,33860777.12004524
+Lowest Unit Price,Downside,PVC Plastic,Average Inventory,538038.1614294795
+Lowest Unit Price,Downside,PVC Plastic,Ending Inventory,519834.1447138333
+Lowest Unit Price,Downside,13g Metal,Total Relevant Cost,350185876.2295118
+Lowest Unit Price,Downside,13g Metal,Purchase Cost,345931802.6757649
+Lowest Unit Price,Downside,13g Metal,Holding Cost,3798325.747474624
+Lowest Unit Price,Downside,13g Metal,Obsolescence Cost,455747.80627212
+Lowest Unit Price,Downside,13g Metal,Shortage Cost,0.0
+Lowest Unit Price,Downside,13g Metal,Savings vs Baseline,-976545.2670261264
+Lowest Unit Price,Downside,13g Metal,Savings Percent vs Baseline,-0.002796446659470944
+Lowest Unit Price,Downside,13g Metal,Service Level,1.0
+Lowest Unit Price,Downside,13g Metal,Realized Demand,35060664.679999985
+Lowest Unit Price,Downside,13g Metal,Demand Fulfilled,35060664.679999985
+Lowest Unit Price,Downside,13g Metal,Average Inventory,471841.7077608229
+Lowest Unit Price,Downside,13g Metal,Ending Inventory,443113.60623961524
+Lowest Unit Price,Downside,18g Metal,Total Relevant Cost,665855224.6607977
+Lowest Unit Price,Downside,18g Metal,Purchase Cost,657711312.7246014
+Lowest Unit Price,Downside,18g Metal,Holding Cost,7271854.371582814
+Lowest Unit Price,Downside,18g Metal,Obsolescence Cost,872057.5646135157
+Lowest Unit Price,Downside,18g Metal,Shortage Cost,0.0
+Lowest Unit Price,Downside,18g Metal,Savings vs Baseline,-1136422.968944788
+Lowest Unit Price,Downside,18g Metal,Savings Percent vs Baseline,-0.0017096296449752076
+Lowest Unit Price,Downside,18g Metal,Service Level,1.0
+Lowest Unit Price,Downside,18g Metal,Realized Demand,51873617.80730668
+Lowest Unit Price,Downside,18g Metal,Demand Fulfilled,51873617.80730668
+Lowest Unit Price,Downside,18g Metal,Average Inventory,705320.5016084206
+Lowest Unit Price,Downside,18g Metal,Ending Inventory,605470.4882970938
+Lowest Unit Price,Downside,18g Titanium,Total Relevant Cost,2406362.895220095
+Lowest Unit Price,Downside,18g Titanium,Purchase Cost,2369437.3670077045
+Lowest Unit Price,Downside,18g Titanium,Holding Cost,29772.409110262935
+Lowest Unit Price,Downside,18g Titanium,Obsolescence Cost,7153.119102128001
+Lowest Unit Price,Downside,18g Titanium,Shortage Cost,0.0
+Lowest Unit Price,Downside,18g Titanium,Savings vs Baseline,3672.584588952828
+Lowest Unit Price,Downside,18g Titanium,Savings Percent vs Baseline,0.0015238715860082753
+Lowest Unit Price,Downside,18g Titanium,Service Level,1.0
+Lowest Unit Price,Downside,18g Titanium,Realized Demand,120780.24000000002
+Lowest Unit Price,Downside,18g Titanium,Demand Fulfilled,120780.24000000002
+Lowest Unit Price,Downside,18g Titanium,Average Inventory,1835.5369365143597
+Lowest Unit Price,Downside,18g Titanium,Ending Inventory,1476.1863112523497
+Lowest Unit Price,Downside,All Cards,Total Relevant Cost,1054723220.8488226
+Lowest Unit Price,Downside,All Cards,Purchase Cost,1041728944.2619629
+Lowest Unit Price,Downside,All Cards,Holding Cost,11511013.683499822
+Lowest Unit Price,Downside,All Cards,Obsolescence Cost,1483262.9033597463
+Lowest Unit Price,Downside,All Cards,Shortage Cost,0.0
+Lowest Unit Price,Downside,All Cards,Savings vs Baseline,-3070361.043841243
+Lowest Unit Price,Downside,All Cards,Savings Percent vs Baseline,-0.0029195575471649563
+Lowest Unit Price,Downside,All Cards,Service Level,1.0
+Lowest Unit Price,Downside,All Cards,Realized Demand,120915839.8473519
+Lowest Unit Price,Downside,All Cards,Demand Fulfilled,120915839.8473519
+Lowest Unit Price,Downside,All Cards,Average Inventory,1717035.9077352376
+Lowest Unit Price,Downside,All Cards,Ending Inventory,1569894.4255617945
+AI-Informed Purchasing,Base,PVC Plastic,Total Relevant Cost,38492992.502167165
+AI-Informed Purchasing,Base,PVC Plastic,Purchase Cost,37924243.855458744
+AI-Informed Purchasing,Base,PVC Plastic,Holding Cost,418018.5299368896
+AI-Informed Purchasing,Base,PVC Plastic,Obsolescence Cost,150730.11677153417
+AI-Informed Purchasing,Base,PVC Plastic,Shortage Cost,0.0
+AI-Informed Purchasing,Base,PVC Plastic,Savings vs Baseline,3047432.339836493
+AI-Informed Purchasing,Base,PVC Plastic,Savings Percent vs Baseline,0.07336064451500451
+AI-Informed Purchasing,Base,PVC Plastic,Service Level,1.0
+AI-Informed Purchasing,Base,PVC Plastic,Realized Demand,39836208.37652379
+AI-Informed Purchasing,Base,PVC Plastic,Demand Fulfilled,39836208.37652379
+AI-Informed Purchasing,Base,PVC Plastic,Average Inventory,547144.672692264
+AI-Informed Purchasing,Base,PVC Plastic,Ending Inventory,459639.6816330367
+AI-Informed Purchasing,Base,13g Metal,Total Relevant Cost,396346445.47776246
+AI-Informed Purchasing,Base,13g Metal,Purchase Cost,392547213.0174499
+AI-Informed Purchasing,Base,13g Metal,Holding Cost,3392008.3782781977
+AI-Informed Purchasing,Base,13g Metal,Obsolescence Cost,407224.08203410753
+AI-Informed Purchasing,Base,13g Metal,Shortage Cost,0.0
+AI-Informed Purchasing,Base,13g Metal,Savings vs Baseline,9325639.392150044
+AI-Informed Purchasing,Base,13g Metal,Savings Percent vs Baseline,0.022988122032455132
+AI-Informed Purchasing,Base,13g Metal,Service Level,1.0
+AI-Informed Purchasing,Base,13g Metal,Realized Demand,41247840.79999999
+AI-Informed Purchasing,Base,13g Metal,Demand Fulfilled,41247840.79999999
+AI-Informed Purchasing,Base,13g Metal,Average Inventory,421367.50040722947
+AI-Informed Purchasing,Base,13g Metal,Ending Inventory,499338.9557644114
+AI-Informed Purchasing,Base,18g Metal,Total Relevant Cost,746417000.1811969
+AI-Informed Purchasing,Base,18g Metal,Purchase Cost,735926066.0175033
+AI-Informed Purchasing,Base,18g Metal,Holding Cost,9366257.165198572
+AI-Informed Purchasing,Base,18g Metal,Obsolescence Cost,1124676.9984947671
+AI-Informed Purchasing,Base,18g Metal,Shortage Cost,0.0
+AI-Informed Purchasing,Base,18g Metal,Savings vs Baseline,29379813.370858192
+AI-Informed Purchasing,Base,18g Metal,Savings Percent vs Baseline,0.037870500184629646
+AI-Informed Purchasing,Base,18g Metal,Service Level,1.0
+AI-Informed Purchasing,Base,18g Metal,Realized Demand,61027785.65565491
+AI-Informed Purchasing,Base,18g Metal,Demand Fulfilled,61027785.65565491
+AI-Informed Purchasing,Base,18g Metal,Average Inventory,908463.3525895802
+AI-Informed Purchasing,Base,18g Metal,Ending Inventory,766631.1809805924
+AI-Informed Purchasing,Base,18g Titanium,Total Relevant Cost,2737181.7332485043
+AI-Informed Purchasing,Base,18g Titanium,Purchase Cost,2712414.3983235103
+AI-Informed Purchasing,Base,18g Titanium,Holding Cost,19967.57242214834
+AI-Informed Purchasing,Base,18g Titanium,Obsolescence Cost,4799.762502846163
+AI-Informed Purchasing,Base,18g Titanium,Shortage Cost,0.0
+AI-Informed Purchasing,Base,18g Titanium,Savings vs Baseline,56875.903000088874
+AI-Informed Purchasing,Base,18g Titanium,Savings Percent vs Baseline,0.02035602353445099
+AI-Informed Purchasing,Base,18g Titanium,Service Level,1.0
+AI-Informed Purchasing,Base,18g Titanium,Realized Demand,142094.4
+AI-Informed Purchasing,Base,18g Titanium,Demand Fulfilled,142094.4
+AI-Informed Purchasing,Base,18g Titanium,Average Inventory,1231.0463885418217
+AI-Informed Purchasing,Base,18g Titanium,Ending Inventory,1698.6730715101376
+AI-Informed Purchasing,Base,All Cards,Total Relevant Cost,1183993619.894375
+AI-Informed Purchasing,Base,All Cards,Purchase Cost,1169109937.2887354
+AI-Informed Purchasing,Base,All Cards,Holding Cost,13196251.645835808
+AI-Informed Purchasing,Base,All Cards,Obsolescence Cost,1687430.959803255
+AI-Informed Purchasing,Base,All Cards,Shortage Cost,0.0
+AI-Informed Purchasing,Base,All Cards,Savings vs Baseline,41809761.00584483
+AI-Informed Purchasing,Base,All Cards,Savings Percent vs Baseline,0.03410804836836075
+AI-Informed Purchasing,Base,All Cards,Service Level,1.0
+AI-Informed Purchasing,Base,All Cards,Realized Demand,142253929.2321787
+AI-Informed Purchasing,Base,All Cards,Demand Fulfilled,142253929.2321787
+AI-Informed Purchasing,Base,All Cards,Average Inventory,1878206.5720776154
+AI-Informed Purchasing,Base,All Cards,Ending Inventory,1727308.4914495507
+AI-Informed Purchasing,Upside,PVC Plastic,Total Relevant Cost,43832788.46960753
+AI-Informed Purchasing,Upside,PVC Plastic,Purchase Cost,43390863.6671236
+AI-Informed Purchasing,Upside,PVC Plastic,Holding Cost,312476.1157448414
+AI-Informed Purchasing,Upside,PVC Plastic,Obsolescence Cost,112332.32061858378
+AI-Informed Purchasing,Upside,PVC Plastic,Shortage Cost,17116.3661204955
+AI-Informed Purchasing,Upside,PVC Plastic,Savings vs Baseline,1687660.4486170039
+AI-Informed Purchasing,Upside,PVC Plastic,Savings Percent vs Baseline,0.037074776034147
+AI-Informed Purchasing,Upside,PVC Plastic,Service Level,1.0
+AI-Informed Purchasing,Upside,PVC Plastic,Realized Demand,45811639.633002385
+AI-Informed Purchasing,Upside,PVC Plastic,Demand Fulfilled,45811639.633002385
+AI-Informed Purchasing,Upside,PVC Plastic,Average Inventory,409000.15149848367
+AI-Informed Purchasing,Upside,PVC Plastic,Ending Inventory,259057.72327059443
+AI-Informed Purchasing,Upside,13g Metal,Total Relevant Cost,451883905.8294138
+AI-Informed Purchasing,Upside,13g Metal,Purchase Cost,449681096.9187362
+AI-Informed Purchasing,Upside,13g Metal,Holding Cost,1967775.3589431148
+AI-Informed Purchasing,Upside,13g Metal,Obsolescence Cost,235033.55173395146
+AI-Informed Purchasing,Upside,13g Metal,Shortage Cost,0.0
+AI-Informed Purchasing,Upside,13g Metal,Savings vs Baseline,9166833.565484881
+AI-Informed Purchasing,Upside,13g Metal,Savings Percent vs Baseline,0.019882483167722058
+AI-Informed Purchasing,Upside,13g Metal,Service Level,1.0
+AI-Informed Purchasing,Upside,13g Metal,Realized Demand,47435016.92000002
+AI-Informed Purchasing,Upside,13g Metal,Demand Fulfilled,47435016.92000002
+AI-Informed Purchasing,Upside,13g Metal,Average Inventory,244444.14396808867
+AI-Informed Purchasing,Upside,13g Metal,Ending Inventory,278642.8167043537
+AI-Informed Purchasing,Upside,18g Metal,Total Relevant Cost,848544790.2009889
+AI-Informed Purchasing,Upside,18g Metal,Purchase Cost,840591484.1071142
+AI-Informed Purchasing,Upside,18g Metal,Holding Cost,7039556.19600782
+AI-Informed Purchasing,Upside,18g Metal,Obsolescence Cost,842973.4941923117
+AI-Informed Purchasing,Upside,18g Metal,Shortage Cost,70776.40367445273
+AI-Informed Purchasing,Upside,18g Metal,Savings vs Baseline,27504109.571927905
+AI-Informed Purchasing,Upside,18g Metal,Savings Percent vs Baseline,0.03139563279978701
+AI-Informed Purchasing,Upside,18g Metal,Service Level,1.0
+AI-Informed Purchasing,Upside,18g Metal,Realized Demand,70181953.50400314
+AI-Informed Purchasing,Upside,18g Metal,Demand Fulfilled,70181953.50400315
+AI-Informed Purchasing,Upside,18g Metal,Average Inventory,682789.1557718546
+AI-Informed Purchasing,Upside,18g Metal,Ending Inventory,422470.63855373615
+AI-Informed Purchasing,Upside,18g Titanium,Total Relevant Cost,3113029.192088304
+AI-Informed Purchasing,Upside,18g Titanium,Purchase Cost,3102041.988343194
+AI-Informed Purchasing,Upside,18g Titanium,Holding Cost,7005.383021416548
+AI-Informed Purchasing,Upside,18g Titanium,Obsolescence Cost,1661.9297195184106
+AI-Informed Purchasing,Upside,18g Titanium,Shortage Cost,2319.891004172959
+AI-Informed Purchasing,Upside,18g Titanium,Savings vs Baseline,104788.21935265651
+AI-Informed Purchasing,Upside,18g Titanium,Savings Percent vs Baseline,0.03256499855463571
+AI-Informed Purchasing,Upside,18g Titanium,Service Level,1.0
+AI-Informed Purchasing,Upside,18g Titanium,Realized Demand,163408.56000000008
+AI-Informed Purchasing,Upside,18g Titanium,Demand Fulfilled,163408.56000000008
+AI-Informed Purchasing,Upside,18g Titanium,Average Inventory,431.8978434905395
+AI-Informed Purchasing,Upside,18g Titanium,Ending Inventory,681.0818712405172
+AI-Informed Purchasing,Upside,All Cards,Total Relevant Cost,1347374513.6920986
+AI-Informed Purchasing,Upside,All Cards,Purchase Cost,1336765486.6813173
+AI-Informed Purchasing,Upside,All Cards,Holding Cost,9326813.053717192
+AI-Informed Purchasing,Upside,All Cards,Obsolescence Cost,1192001.2962643653
+AI-Informed Purchasing,Upside,All Cards,Shortage Cost,90212.66079912118
+AI-Informed Purchasing,Upside,All Cards,Savings vs Baseline,38463391.80538225
+AI-Informed Purchasing,Upside,All Cards,Savings Percent vs Baseline,0.027754610876785667
+AI-Informed Purchasing,Upside,All Cards,Service Level,1.0
+AI-Informed Purchasing,Upside,All Cards,Realized Demand,163592018.61700553
+AI-Informed Purchasing,Upside,All Cards,Demand Fulfilled,163592018.61700556
+AI-Informed Purchasing,Upside,All Cards,Average Inventory,1336665.3490819174
+AI-Informed Purchasing,Upside,All Cards,Ending Inventory,960852.2603999248
+AI-Informed Purchasing,Downside,PVC Plastic,Total Relevant Cost,34519347.4992646
+AI-Informed Purchasing,Downside,PVC Plastic,Purchase Cost,33749040.876211405
+AI-Informed Purchasing,Downside,PVC Plastic,Holding Cost,565893.2551226442
+AI-Informed Purchasing,Downside,PVC Plastic,Obsolescence Cost,204413.3679305537
+AI-Informed Purchasing,Downside,PVC Plastic,Shortage Cost,0.0
+AI-Informed Purchasing,Downside,PVC Plastic,Savings vs Baseline,795344.1715691164
+AI-Informed Purchasing,Downside,PVC Plastic,Savings Percent vs Baseline,0.02252162298293513
+AI-Informed Purchasing,Downside,PVC Plastic,Service Level,1.0
+AI-Informed Purchasing,Downside,PVC Plastic,Realized Demand,33860777.12004524
+AI-Informed Purchasing,Downside,PVC Plastic,Demand Fulfilled,33860777.12004524
+AI-Informed Purchasing,Downside,PVC Plastic,Average Inventory,740697.97790922
+AI-Informed Purchasing,Downside,PVC Plastic,Ending Inventory,660198.3822758462
+AI-Informed Purchasing,Downside,13g Metal,Total Relevant Cost,351691743.2662121
+AI-Informed Purchasing,Downside,13g Metal,Purchase Cost,346412135.29312634
+AI-Informed Purchasing,Downside,13g Metal,Holding Cost,4712638.190441827
+AI-Informed Purchasing,Downside,13g Metal,Obsolescence Cost,566969.7826439989
+AI-Informed Purchasing,Downside,13g Metal,Shortage Cost,0.0
+AI-Informed Purchasing,Downside,13g Metal,Savings vs Baseline,-2482412.3037264347
+AI-Informed Purchasing,Downside,13g Metal,Savings Percent vs Baseline,-0.007108665443974381
+AI-Informed Purchasing,Downside,13g Metal,Service Level,1.0
+AI-Informed Purchasing,Downside,13g Metal,Realized Demand,35060664.679999985
+AI-Informed Purchasing,Downside,13g Metal,Demand Fulfilled,35060664.679999985
+AI-Informed Purchasing,Downside,13g Metal,Average Inventory,585420.8932225873
+AI-Informed Purchasing,Downside,13g Metal,Ending Inventory,720035.0948244727
+AI-Informed Purchasing,Downside,18g Metal,Total Relevant Cost,671020741.0497487
+AI-Informed Purchasing,Downside,18g Metal,Purchase Cost,657172210.0000001
+AI-Informed Purchasing,Downside,18g Metal,Holding Cost,12360083.558034612
+AI-Informed Purchasing,Downside,18g Metal,Obsolescence Cost,1488447.4917141786
+AI-Informed Purchasing,Downside,18g Metal,Shortage Cost,0.0
+AI-Informed Purchasing,Downside,18g Metal,Savings vs Baseline,-6301939.357895732
+AI-Informed Purchasing,Downside,18g Metal,Savings Percent vs Baseline,-0.009480609457496817
+AI-Informed Purchasing,Downside,18g Metal,Service Level,1.0
+AI-Informed Purchasing,Downside,18g Metal,Realized Demand,51873617.80730668
+AI-Informed Purchasing,Downside,18g Metal,Demand Fulfilled,51873617.80730668
+AI-Informed Purchasing,Downside,18g Metal,Average Inventory,1198844.186036335
+AI-Informed Purchasing,Downside,18g Metal,Ending Inventory,1410286.752017152
+AI-Informed Purchasing,Downside,18g Titanium,Total Relevant Cost,2449220.5919984975
+AI-Informed Purchasing,Downside,18g Titanium,Purchase Cost,2405312.501052123
+AI-Informed Purchasing,Downside,18g Titanium,Holding Cost,35381.0157566033
+AI-Informed Purchasing,Downside,18g Titanium,Obsolescence Cost,8527.075189771873
+AI-Informed Purchasing,Downside,18g Titanium,Shortage Cost,0.0
+AI-Informed Purchasing,Downside,18g Titanium,Savings vs Baseline,-39185.112189449836
+AI-Informed Purchasing,Downside,18g Titanium,Savings Percent vs Baseline,-0.016259143285539745
+AI-Informed Purchasing,Downside,18g Titanium,Service Level,1.0
+AI-Informed Purchasing,Downside,18g Titanium,Realized Demand,120780.24000000002
+AI-Informed Purchasing,Downside,18g Titanium,Demand Fulfilled,120780.24000000002
+AI-Informed Purchasing,Downside,18g Titanium,Average Inventory,2181.3203302468114
+AI-Informed Purchasing,Downside,18g Titanium,Ending Inventory,2716.2642568454685
+AI-Informed Purchasing,Downside,All Cards,Total Relevant Cost,1059681052.4072238
+AI-Informed Purchasing,Downside,All Cards,Purchase Cost,1039738698.67039
+AI-Informed Purchasing,Downside,All Cards,Holding Cost,17673996.01935569
+AI-Informed Purchasing,Downside,All Cards,Obsolescence Cost,2268357.7174785035
+AI-Informed Purchasing,Downside,All Cards,Shortage Cost,0.0
+AI-Informed Purchasing,Downside,All Cards,Savings vs Baseline,-8028192.60224247
+AI-Informed Purchasing,Downside,All Cards,Savings Percent vs Baseline,-0.007633880826160848
+AI-Informed Purchasing,Downside,All Cards,Service Level,1.0
+AI-Informed Purchasing,Downside,All Cards,Realized Demand,120915839.8473519
+AI-Informed Purchasing,Downside,All Cards,Demand Fulfilled,120915839.8473519
+AI-Informed Purchasing,Downside,All Cards,Average Inventory,2527144.3774983888
+AI-Informed Purchasing,Downside,All Cards,Ending Inventory,2793236.4933743165

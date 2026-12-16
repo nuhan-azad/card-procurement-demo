@@ -1,0 +1,82 @@
+snapshot CO_Card_Demand: 3360 non-empty leaf cells
+snapshot CO_Demand_Drivers: 4032 non-empty leaf cells
+
+== Integrity audit ==
+  Univariate Forecast                {'demand': 384, 'provenance': 384, 'expected_demand': 384, 'expected_provenance': 384}
+  Univariate Outlier Adjusted        {'demand': 384, 'provenance': 384, 'expected_demand': 384, 'expected_provenance': 384}
+  Multivariate Forecast              {'demand': 384, 'provenance': 0, 'expected_demand': 384, 'expected_provenance': 384}
+  Backtest Univariate                {'demand': 144, 'provenance': 144, 'expected_demand': 144, 'expected_provenance': 144}
+  Backtest Multivariate              {'demand': 144, 'provenance': 144, 'expected_demand': 144, 'expected_provenance': 144}
+  Drivers / Univariate Forecast      {'demand': 1152, 'expected_demand': 1152}
+  [PASS] Univariate Forecast: demand cells = 384  found 384
+  [PASS] Univariate Forecast: provenance cells = 384  found 384
+  [PASS] Univariate Forecast: provenance coordinates match demand coordinates  0 labels without a prediction, 0 predictions without a label
+  [PASS] Univariate Forecast: provenance code is 3  codes [3.0]
+  [PASS] Univariate Forecast: no zero or negative demand  
+  [PASS] Univariate Outlier Adjusted: demand cells = 384  found 384
+  [PASS] Univariate Outlier Adjusted: provenance cells = 384  found 384
+  [PASS] Univariate Outlier Adjusted: provenance coordinates match demand coordinates  0 labels without a prediction, 0 predictions without a label
+  [PASS] Univariate Outlier Adjusted: provenance code is 3  codes [3.0]
+  [PASS] Univariate Outlier Adjusted: no zero or negative demand  
+  [PASS] Multivariate Forecast: demand cells = 384  found 384
+  [FAIL] Multivariate Forecast: provenance cells = 384  found 0
+  [FAIL] Multivariate Forecast: provenance coordinates match demand coordinates  0 labels without a prediction, 384 predictions without a label
+  [PASS] Multivariate Forecast: no zero or negative demand  
+  [PASS] Backtest Univariate: demand cells = 144  found 144
+  [PASS] Backtest Univariate: provenance cells = 144  found 144
+  [PASS] Backtest Univariate: provenance coordinates match demand coordinates  0 labels without a prediction, 0 predictions without a label
+  [PASS] Backtest Univariate: provenance code is 3  codes [3.0]
+  [PASS] Backtest Univariate: no zero or negative demand  
+  [PASS] Backtest Multivariate: demand cells = 144  found 144
+  [PASS] Backtest Multivariate: provenance cells = 144  found 144
+  [PASS] Backtest Multivariate: provenance coordinates match demand coordinates  0 labels without a prediction, 0 predictions without a label
+  [PASS] Backtest Multivariate: provenance code is 3  codes [3.0]
+  [PASS] Backtest Multivariate: no zero or negative demand  
+  [PASS] Drivers Univariate Forecast = 1,152  found 1152
+  [PASS] Total predictions = 2,592  found 2592
+  [FAIL] Total provenance = 1,440  found 1056
+  [PASS] Driver forecasts non-negative  
+  [PASS] Historical Actual demand equals source CSV  max abs diff 0.000000
+  [PASS] Approved Forecast untouched (no cells)  
+  [PASS] No cells in unexpected versions  unexpected []
+  [PASS] Univariate Forecast: only 2025-01..2032-12  
+  [PASS] Univariate Outlier Adjusted: only 2025-01..2032-12  
+  [PASS] Multivariate Forecast: only 2025-01..2032-12  
+  [PASS] Backtest Univariate: only 2022-01..2024-12  
+  [PASS] Backtest Multivariate: only 2022-01..2024-12  
+  [PASS] Seasonal Naive Benchmark: only 2022-01..2024-12  
+  [PASS] CO_Driver_Combined = history + univariate driver forecast  max diff 5.82e-11
+  [PASS] Backtest Univariate: no leakage (holdout predictions are not the actuals)  0 of 144 within 0.5 cards of the actual []
+  [PASS] Backtest Multivariate: no leakage (holdout predictions are not the actuals)  1 of 144 within 0.5 cards of the actual ['18g Titanium 2022-05']
+
+  37 pass, 3 fail
+
+== Comparative backtest (pooled) ==
+        card                     method  n      MAE     RMSE  MAPE  sMAPE  MASE      Bias  BiasPct
+   13g Metal             Seasonal Naive 36 22705.42 28316.57  6.30   6.41  0.68 -10058.81    -2.82
+   13g Metal Univariate (Extended Auto) 36 40109.30 50854.51 11.47  11.10  1.18   8407.65     2.36
+   13g Metal         Multivariate (VAR) 36 29653.82 38708.64  8.03   8.44  0.88 -15610.26    -4.38
+   18g Metal             Seasonal Naive 36 32519.67 44821.81  6.21   6.48  0.60 -21034.00    -3.89
+   18g Metal Univariate (Extended Auto) 36 38798.32 47630.41  7.61   7.68  0.67  -9665.75    -1.79
+   18g Metal         Multivariate (VAR) 36 45256.72 59020.19  8.34   8.64  0.79 -24127.76    -4.47
+18g Titanium             Seasonal Naive 36   118.86   163.33 10.74  10.90  1.53    -62.97    -5.49
+18g Titanium Univariate (Extended Auto) 36   105.88   156.01  9.67   9.53  1.36    -18.57    -1.62
+18g Titanium         Multivariate (VAR) 36   161.22   200.17 13.59  14.84  2.07   -135.72   -11.83
+ PVC Plastic             Seasonal Naive 36 25116.03 28841.63  6.08   5.91  0.46  14044.53     3.34
+ PVC Plastic Univariate (Extended Auto) 36 49533.75 64482.40 11.89  10.98  0.89  31608.90     7.51
+ PVC Plastic         Multivariate (VAR) 36 42257.58 50185.02 10.59   9.86  0.79  36916.04     8.78
+
+== Horizon profiles ==
+        card                     version  hist_2024_total  hist_max_month  min_month  max_month  last_month  Y2025_total  Y2032_total  CAGR_2025_2032_pct  growth_2024_to_2025_pct  max_vs_hist_max_pct  months_above_hist_max  seasonal_amplitude_pct
+   13g Metal         Univariate Forecast          4489243          414895     362928     500666      500666      4637407      5674553                2.93                     3.30                 20.7                     62                    12.6
+   13g Metal Univariate Outlier Adjusted          4489243          414895     362928     500666      500666      4637407      5674553                2.93                     3.30                 20.7                     62                    12.6
+   13g Metal       Multivariate Forecast          4489243          414895     360658     500144      500144      4629237      5591896                2.74                     3.12                 20.5                     58                    15.3
+   18g Metal         Univariate Forecast          6778447          613359     516482     773740      768613      6782166      8513342                3.30                     0.05                 26.1                     59                    19.0
+   18g Metal Univariate Outlier Adjusted          6778447          613359     516482     773740      768613      6782166      8513342                3.30                     0.05                 26.1                     59                    19.0
+   18g Metal       Multivariate Forecast          6778447          613359     553948     898844      898844      7205398     10157977                5.03                     6.30                 46.5                     85                    14.6
+18g Titanium         Univariate Forecast            14970            1321       1205       1735        1710        15590        19933                3.57                     4.14                 31.3                     85                    12.1
+18g Titanium Univariate Outlier Adjusted            14970            1321       1205       1735        1710        15590        19933                3.57                     4.14                 31.3                     85                    12.1
+18g Titanium       Multivariate Forecast            14970            1321       1299       2026        2026        16735        22776                4.50                    11.79                 53.4                     93                    14.5
+ PVC Plastic         Univariate Forecast          4894572          531490     345681     463376      463376      4886081      4886081                0.00                    -0.17                -12.8                      0                    34.0
+ PVC Plastic Univariate Outlier Adjusted          4894572          531490     372211     463922      463922      4979526      4979526                0.00                     1.74                -12.7                      0                    24.6
+ PVC Plastic       Multivariate Forecast          4894572          531490     356468     465110      447601      5008891      4798791               -0.61                     2.34                -12.5                      0                    25.0

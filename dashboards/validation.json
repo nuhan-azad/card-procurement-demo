@@ -1,0 +1,289 @@
+{
+  "checks": [
+    {
+      "name": "CO_Dash_01_Headline_Saving returns values",
+      "ok": true,
+      "detail": "12 cells, 12 non-zero"
+    },
+    {
+      "name": "CO_Dash_01_Working_Capital returns values",
+      "ok": true,
+      "detail": "6 cells, 6 non-zero"
+    },
+    {
+      "name": "CO_Dash_02_Annual_By_Version returns values",
+      "ok": true,
+      "detail": "70 cells, 38 non-zero"
+    },
+    {
+      "name": "CO_Dash_02_History_And_Approved_By_Card returns values",
+      "ok": true,
+      "detail": "112 cells, 56 non-zero"
+    },
+    {
+      "name": "CO_Dash_02_Provenance_Check returns values",
+      "ok": true,
+      "detail": "12 cells, 12 non-zero"
+    },
+    {
+      "name": "CO_Dash_03_Backtest_Metrics returns values",
+      "ok": true,
+      "detail": "84 cells, 28 non-zero"
+    },
+    {
+      "name": "CO_Dash_03_MASE_By_Version returns values",
+      "ok": true,
+      "detail": "12 cells, 4 non-zero"
+    },
+    {
+      "name": "CO_Dash_04_Share_By_Month returns values",
+      "ok": true,
+      "detail": "576 cells, 576 non-zero"
+    },
+    {
+      "name": "CO_Dash_04_Purchase_Cost_By_Year returns values",
+      "ok": true,
+      "detail": "48 cells, 48 non-zero"
+    },
+    {
+      "name": "CO_Dash_04_Order_Quantity_By_Year returns values",
+      "ok": true,
+      "detail": "48 cells, 48 non-zero"
+    },
+    {
+      "name": "CO_Dash_04_Unit_Price_December returns values",
+      "ok": true,
+      "detail": "64 cells, 64 non-zero"
+    },
+    {
+      "name": "CO_Dash_05_Ending_Inventory_Monthly returns values",
+      "ok": true,
+      "detail": "288 cells, 288 non-zero"
+    },
+    {
+      "name": "CO_Dash_05_Ending_Backorder_Monthly returns values",
+      "ok": true,
+      "detail": "288 cells, 0 non-zero"
+    },
+    {
+      "name": "CO_Dash_05_Inventory_KPIs returns values",
+      "ok": true,
+      "detail": "15 cells, 15 non-zero"
+    },
+    {
+      "name": "CO_Dash_05_Inventory_By_Year returns values",
+      "ok": true,
+      "detail": "24 cells, 24 non-zero"
+    },
+    {
+      "name": "CO_Dash_06_Cost_Breakdown returns values",
+      "ok": true,
+      "detail": "18 cells, 15 non-zero"
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Category returns values",
+      "ok": true,
+      "detail": "18 cells, 10 non-zero"
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Year returns values",
+      "ok": true,
+      "detail": "24 cells, 24 non-zero"
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Card returns values",
+      "ok": true,
+      "detail": "8 cells, 8 non-zero"
+    },
+    {
+      "name": "CO_Dash_06_Cumulative_Savings_Monthly returns values",
+      "ok": true,
+      "detail": "288 cells, 288 non-zero"
+    },
+    {
+      "name": "CO_Dash_06_Cash_View returns values",
+      "ok": true,
+      "detail": "9 cells, 9 non-zero"
+    },
+    {
+      "name": "CO_Dash_07_Saving_Percent_Matrix returns values",
+      "ok": true,
+      "detail": "9 cells, 6 non-zero"
+    },
+    {
+      "name": "CO_Dash_07_Saving_Matrix returns values",
+      "ok": true,
+      "detail": "9 cells, 6 non-zero"
+    },
+    {
+      "name": "CO_Dash_07_Total_Cost_Matrix returns values",
+      "ok": true,
+      "detail": "9 cells, 9 non-zero"
+    },
+    {
+      "name": "KPI 'Cost saving, Base' equals Phase 6",
+      "ok": true,
+      "detail": "41,809,761.005845"
+    },
+    {
+      "name": "KPI 'Cost saving percent, Base' equals Phase 6",
+      "ok": true,
+      "detail": "0.034108"
+    },
+    {
+      "name": "KPI 'Working capital released, Base' equals Phase 6",
+      "ok": true,
+      "detail": "-704,987.377275"
+    },
+    {
+      "name": "KPI 'Cost saving, Upside' equals Phase 6",
+      "ok": true,
+      "detail": "38,463,391.805382"
+    },
+    {
+      "name": "KPI 'Cost saving percent, Upside' equals Phase 6",
+      "ok": true,
+      "detail": "0.027755"
+    },
+    {
+      "name": "KPI 'Working capital released, Upside' equals Phase 6",
+      "ok": true,
+      "detail": "5,930,477.128718"
+    },
+    {
+      "name": "KPI 'Cost saving, Downside' equals Phase 6",
+      "ok": true,
+      "detail": "-8,028,192.602242"
+    },
+    {
+      "name": "KPI 'Cost saving percent, Downside' equals Phase 6",
+      "ok": true,
+      "detail": "-0.007634"
+    },
+    {
+      "name": "KPI 'Working capital released, Downside' equals Phase 6",
+      "ok": true,
+      "detail": "-7,567,015.626691"
+    },
+    {
+      "name": "CO_Dash_01_Headline_Saving on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_01_Working_Capital on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_02_Annual_By_Version on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_02_History_And_Approved_By_Card on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_02_Provenance_Check on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_03_Backtest_Metrics on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_03_MASE_By_Version on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_04_Share_By_Month on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_04_Purchase_Cost_By_Year on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_04_Order_Quantity_By_Year on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_04_Unit_Price_December on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_05_Ending_Inventory_Monthly on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_05_Ending_Backorder_Monthly on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_05_Inventory_KPIs on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_05_Inventory_By_Year on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_06_Cost_Breakdown on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Category on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Year on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Card on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_06_Cumulative_Savings_Monthly on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_06_Cash_View on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_07_Saving_Percent_Matrix on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_07_Saving_Matrix on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "CO_Dash_07_Total_Cost_Matrix on the server equals its MDX",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "checks": [
+    {
+      "name": "Ending Inventory equals reference (36 series x 96 months)",
+      "ok": true,
+      "detail": "max abs diff 0.000000"
+    },
+    {
+      "name": "Ending Backorder equals reference",
+      "ok": true,
+      "detail": "max abs diff 0.000000"
+    },
+    {
+      "name": "Demand Fulfilled and Receipts equal reference",
+      "ok": true,
+      "detail": "max abs diff 0.000000"
+    },
+    {
+      "name": "Monthly balance identity holds in the cube",
+      "ok": true,
+      "detail": "max abs gap 0.000000"
+    },
+    {
+      "name": "Orders respect capacity, MOQ and share bounds",
+      "ok": true,
+      "detail": "0 violations"
+    },
+    {
+      "name": "Total Relevant Cost (All Periods) equals Python cost",
+      "ok": true,
+      "detail": "max relative diff 6.547e-16"
+    },
+    {
+      "name": "Yearly totals add up to All Periods",
+      "ok": true,
+      "detail": "max relative diff 7.757e-16"
+    },
+    {
+      "name": "Closing balances roll up over time (B1)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "Closing balances sum over cards",
+      "ok": true,
+      "detail": "1727308.49 vs 1727308.49"
+    }
+  ],
+  "cost_rows": [
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Base",
+      "card": "PVC Plastic",
+      "python": 41540424.842003666,
+      "cube": 41540424.84200366
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Base",
+      "card": "13g Metal",
+      "python": 405672084.8699125,
+      "cube": 405672084.8699125
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Base",
+      "card": "18g Metal",
+      "python": 775796813.5520554,
+      "cube": 775796813.5520551
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Base",
+      "card": "18g Titanium",
+      "python": 2794057.636248593,
+      "cube": 2794057.636248593
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Upside",
+      "card": "PVC Plastic",
+      "python": 45520448.918224506,
+      "cube": 45520448.918224536
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Upside",
+      "card": "13g Metal",
+      "python": 461050739.39489836,
+      "cube": 461050739.39489865
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Upside",
+      "card": "18g Metal",
+      "python": 876048899.7729167,
+      "cube": 876048899.7729168
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Upside",
+      "card": "18g Titanium",
+      "python": 3217817.4114409597,
+      "cube": 3217817.4114409606
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Downside",
+      "card": "PVC Plastic",
+      "python": 35314691.6708337,
+      "cube": 35314691.670833714
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Downside",
+      "card": "13g Metal",
+      "python": 349209330.9624857,
+      "cube": 349209330.9624857
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Downside",
+      "card": "18g Metal",
+      "python": 664718801.691853,
+      "cube": 664718801.6918529
+    },
+    {
+      "strategy": "Traditional Purchasing",
+      "scenario": "Downside",
+      "card": "18g Titanium",
+      "python": 2410035.479809049,
+      "cube": 2410035.4798090477
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Base",
+      "card": "PVC Plastic",
+      "python": 39972061.921312034,
+      "cube": 39972061.92131206
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Base",
+      "card": "13g Metal",
+      "python": 401034920.03757524,
+      "cube": 401034920.0375753
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Base",
+      "card": "18g Metal",
+      "python": 758086543.7444584,
+      "cube": 758086543.7444584
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Base",
+      "card": "18g Titanium",
+      "python": 2777530.8261327315,
+      "cube": 2777530.826132731
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Upside",
+      "card": "PVC Plastic",
+      "python": 45724014.29774116,
+      "cube": 45724014.29774117
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Upside",
+      "card": "13g Metal",
+      "python": 461447949.596409,
+      "cube": 461447949.5964092
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Upside",
+      "card": "18g Metal",
+      "python": 872302414.0501399,
+      "cube": 872302414.05014
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Upside",
+      "card": "18g Titanium",
+      "python": 3166440.4589677462,
+      "cube": 3166440.4589677453
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Downside",
+      "card": "PVC Plastic",
+      "python": 36275757.063293025,
+      "cube": 36275757.063293025
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Downside",
+      "card": "13g Metal",
+      "python": 350185876.22951186,
+      "cube": 350185876.2295118
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Downside",
+      "card": "18g Metal",
+      "python": 665855224.6607976,
+      "cube": 665855224.6607977
+    },
+    {
+      "strategy": "Lowest Unit Price",
+      "scenario": "Downside",
+      "card": "18g Titanium",
+      "python": 2406362.8952200953,
+      "cube": 2406362.895220095
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Base",
+      "card": "PVC Plastic",
+      "python": 38492992.50216718,
+      "cube": 38492992.502167165
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Base",
+      "card": "13g Metal",
+      "python": 396346445.4777624,
+      "cube": 396346445.47776246
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Base",
+      "card": "18g Metal",
+      "python": 746417000.1811967,
+      "cube": 746417000.1811969
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Base",
+      "card": "18g Titanium",
+      "python": 2737181.733248505,
+      "cube": 2737181.7332485043
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Upside",
+      "card": "PVC Plastic",
+      "python": 43832788.46960754,
+      "cube": 43832788.46960753
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Upside",
+      "card": "13g Metal",
+      "python": 451883905.8294136,
+      "cube": 451883905.8294138
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Upside",
+      "card": "18g Metal",
+      "python": 848544790.2009888,
+      "cube": 848544790.2009889
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Upside",
+      "card": "18g Titanium",
+      "python": 3113029.192088303,
+      "cube": 3113029.192088304
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Downside",
+      "card": "PVC Plastic",
+      "python": 34519347.49926462,
+      "cube": 34519347.4992646
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Downside",
+      "card": "13g Metal",
+      "python": 351691743.2662121,
+      "cube": 351691743.2662121
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Downside",
+      "card": "18g Metal",
+      "python": 671020741.0497488,
+      "cube": 671020741.0497487
+    },
+    {
+      "strategy": "AI-Informed Purchasing",
+      "scenario": "Downside",
+      "card": "18g Titanium",
+      "python": 2449220.5919984984,
+      "cube": 2449220.5919984975
+    }
+  ]
+}

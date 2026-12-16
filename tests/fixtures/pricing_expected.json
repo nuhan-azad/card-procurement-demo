@@ -1,0 +1,23 @@
+{
+  "_comment": "Hand-calculated expectations for all-units pricing, derived directly from Supplier_Pricing_Final.csv (not from code). Rules: tier reached sets the price of every unit; below the lowest threshold uses the lowest-tier price; a volume equal to a threshold reaches that tier.",
+  "cases": [
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 0, "tier": 0, "unit_price": 1.18, "annual_cost": 0.0},
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 99999, "tier": 0, "unit_price": 1.18, "annual_cost": 117998.82},
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 100000, "tier": 0, "unit_price": 1.18, "annual_cost": 118000.0},
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 749999, "tier": 0, "unit_price": 1.18, "annual_cost": 884998.82},
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 750000, "tier": 1, "unit_price": 1.08, "annual_cost": 810000.0},
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 5000000, "tier": 3, "unit_price": 0.90, "annual_cost": 4500000.0},
+    {"supplier": "Supplier A", "card": "PVC Plastic", "annual_volume": 20000000, "tier": 6, "unit_price": 0.78, "annual_cost": 15600000.0},
+    {"supplier": "Supplier B", "card": "13g Metal", "annual_volume": 5000, "tier": 0, "unit_price": 12.20, "annual_cost": 61000.0},
+    {"supplier": "Supplier B", "card": "13g Metal", "annual_volume": 4488786, "tier": 4, "unit_price": 9.70, "annual_cost": 43541224.2},
+    {"supplier": "Supplier A", "card": "18g Titanium", "annual_volume": 14962, "tier": 3, "unit_price": 19.00, "annual_cost": 284278.0},
+    {"supplier": "Supplier B", "card": "18g Titanium", "annual_volume": 199, "tier": 0, "unit_price": 24.50, "annual_cost": 4875.5}
+  ],
+  "all_units_vs_incremental": {
+    "_comment": "Supplier A PVC Plastic at 1,000,000 cards: all-units = 1,000,000 x 1.08 = 1,080,000. Incremental would be 100,000 x 1.18 + 650,000 x 1.08 + 250,000 x 0.97... and must NOT be used.",
+    "supplier": "Supplier A",
+    "card": "PVC Plastic",
+    "annual_volume": 1000000,
+    "all_units_cost": 1080000.0
+  }
+}

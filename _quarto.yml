@@ -1,0 +1,71 @@
+project:
+  type: website
+  output-dir: _site
+  # Explicit list so Quarto never renders data/, dashboards/, .venv or the raw CSV folders.
+  render:
+    - index.qmd
+    - results.qmd
+    - docs/phase5_report.md
+    - docs/phase6_report.md
+    - docs/architecture.md
+    - docs/data_dictionary.md
+    - docs/history_profile_findings.md
+    - docs/forecasting_guide.md
+    - docs/phase4_final_validation_report.md
+    - docs/dashboard_guide.md
+    - docs/deployment_guide.md
+    - docs/demo_script.md
+    - docs/techzone_lab.md
+    - docs/validation_report.md
+
+execute:
+  echo: false
+  warning: false
+  freeze: auto
+
+website:
+  title: "Card Optimization on Planning Analytics"
+  page-footer:
+    center: "Proof of concept on synthetic data. Made with IBM Bob."
+  navbar:
+    left:
+      - href: index.qmd
+        text: Overview
+      - href: results.qmd
+        text: Results
+      - text: Method
+        menu:
+          - text: Architecture
+            href: docs/architecture.md
+          - text: Data dictionary
+            href: docs/data_dictionary.md
+          - text: History profile
+            href: docs/history_profile_findings.md
+          - text: Forecasting guide
+            href: docs/forecasting_guide.md
+          - text: Forecast validation (Phase 4)
+            href: docs/phase4_final_validation_report.md
+          - text: Inventory and suppliers (Phase 5)
+            href: docs/phase5_report.md
+          - text: Financial analysis (Phase 6)
+            href: docs/phase6_report.md
+          - text: Dashboard guide
+            href: docs/dashboard_guide.md
+      - text: Run it
+        menu:
+          - text: Validation report
+            href: docs/validation_report.md
+          - text: Deployment guide
+            href: docs/deployment_guide.md
+          - text: Demo script
+            href: docs/demo_script.md
+          - text: TechZone lab
+            href: docs/techzone_lab.md
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    smooth-scroll: true
+    code-fold: false

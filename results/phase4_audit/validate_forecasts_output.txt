@@ -1,0 +1,30 @@
+Backtest scores (pooled over all held-back months)
+  version                   card                  MAE     RMSE  sMAPE %   MASE     Bias
+  Seasonal Naive Benchmark  13g Metal           22705    28317     6.41   0.68   -10059
+  Seasonal Naive Benchmark  18g Metal           32520    44822     6.48   0.60   -21034
+  Seasonal Naive Benchmark  18g Titanium          119      163    10.90   1.53      -63
+  Seasonal Naive Benchmark  PVC Plastic         25116    28842     5.91   0.46    14045
+  Backtest Univariate       13g Metal           40109    50855    11.10   1.18     8408
+  Backtest Univariate       18g Metal           38798    47630     7.68   0.67    -9666
+  Backtest Univariate       18g Titanium          106      156     9.53   1.36      -19
+  Backtest Univariate       PVC Plastic         49534    64482    10.98   0.89    31609
+  Backtest Multivariate     13g Metal           29654    38709     8.44   0.88   -15610
+  Backtest Multivariate     18g Metal           45257    59020     8.64   0.79   -24128
+  Backtest Multivariate     18g Titanium          161      200    14.84   2.07     -136
+  Backtest Multivariate     PVC Plastic         42258    50185     9.86   0.79    36916
+
+Horizon forecasts, Jan 2025 to Dec 2032
+  Univariate Forecast         13g Metal       96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Forecast         18g Metal       96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Forecast         18g Titanium    96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Forecast         PVC Plastic     96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Outlier Adjusted 13g Metal       96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Outlier Adjusted 18g Metal       96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Outlier Adjusted 18g Titanium    96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Univariate Outlier Adjusted PVC Plastic     96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code [3]
+  Multivariate Forecast       13g Metal       96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code []
+  Multivariate Forecast       18g Metal       96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code []
+  Multivariate Forecast       18g Titanium    96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code []
+  Multivariate Forecast       PVC Plastic     96/96 months, negative 0, outside bounds 0, width y1 nan -> y8 nan, Provenance Code []
+
+Report only. 84 metric cells would be written. Nothing was written.

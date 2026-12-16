@@ -1,0 +1,23 @@
+# CO_Procurement_Cost
+# Dimension order: CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Time, CO_Cost_Measure
+# Capital cost only (no storage cost). Stock is valued at Reference Unit Value for every strategy (settled in Phase 6, architecture section 11).
+# Consolidations are plain sums of these monthly flows.
+
+['Purchase Cost'] = N:
+    DB('CO_Procurement_Orders', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, 'All Suppliers', !CO_Time, 'Purchase Cost');
+
+['Holding Cost'] = N:
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, !CO_Time, 'Inventory Month Total')
+    * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Reference Unit Value')
+    * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Capital Cost Annual Rate') / 12;
+
+['Obsolescence Cost'] = N:
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, !CO_Time, 'Obsolescence Quantity')
+    * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Reference Unit Value');
+
+['Shortage Cost'] = N:
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, !CO_Time, 'Ending Backorder')
+    * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Shortage Penalty Per Card Month');
+
+['Total Relevant Cost'] = N:
+    ['Purchase Cost'] + ['Holding Cost'] + ['Obsolescence Cost'] + ['Shortage Cost'];

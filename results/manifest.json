@@ -1,0 +1,327 @@
+{
+  "created_utc": "2026-12-02T23:26:52.567194+00:00",
+  "entries": [
+    {
+      "name": "CO_Version",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Card_Type",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Demand_Driver",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Supplier",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Price_Tier",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Procurement_Strategy",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Demand_Scenario",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Allocation_Scenario",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Demand_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Pricing_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Supply_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Inv_Param_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Strategy_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Scenario_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Allocation_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Order_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Inventory_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Cost_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Summary_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Validation_Measure",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Time",
+      "object_type": "dimension",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Card_Demand",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Demand_Drivers",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Supplier_Pricing",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Supply_Parameters",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Inventory_Parameters",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Strategy_Parameters",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Scenario_Assumptions",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Supplier_Allocation",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Supplier_Allocation",
+      "object_type": "rule",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Procurement_Orders",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Procurement_Orders",
+      "object_type": "rule",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Inventory_Planning",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Inventory_Planning",
+      "object_type": "rule",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Procurement_Cost",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Procurement_Cost",
+      "object_type": "rule",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Scenario_Summary",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Scenario_Summary",
+      "object_type": "rule",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Forecast_Validation",
+      "object_type": "cube",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Clear_Order_Slice",
+      "object_type": "process",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_01_Headline_Saving",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_01_Working_Capital",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_02_Annual_By_Version",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_02_History_And_Approved_By_Card",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_02_Provenance_Check",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_03_Backtest_Metrics",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_03_MASE_By_Version",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_04_Share_By_Month",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_04_Purchase_Cost_By_Year",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_04_Order_Quantity_By_Year",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_04_Unit_Price_December",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_05_Ending_Inventory_Monthly",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_05_Ending_Backorder_Monthly",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_05_Inventory_KPIs",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_05_Inventory_By_Year",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_06_Cost_Breakdown",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Category",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Year",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_06_Savings_By_Card",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_06_Cumulative_Savings_Monthly",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_06_Cash_View",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_07_Saving_Percent_Matrix",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_07_Saving_Matrix",
+      "object_type": "view",
+      "status": "deployed"
+    },
+    {
+      "name": "CO_Dash_07_Total_Cost_Matrix",
+      "object_type": "view",
+      "status": "deployed"
+    }
+  ],
+  "target_database": "PA101",
+  "version": 1
+}

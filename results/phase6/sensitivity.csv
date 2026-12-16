@@ -1,0 +1,17 @@
+group,setting,total_Traditional Purchasing,total_Lowest Unit Price,total_AI-Informed Purchasing,ai_saving,ai_saving_percent,note
+Reference case,"Capital 10%, penalty x1, Reference Unit Value",1225803380.9,1201871056.53,1183993619.89,41809761.01,0.034108,
+Capital cost rate (replanned),5%,1219487250.03,1195432684.76,1178488250.36,40998999.66,0.03362,
+Capital cost rate (replanned),10%,1225803380.9,1201871056.53,1183993619.89,41809761.01,0.034108,
+Capital cost rate (replanned),15%,1232119511.77,1208309428.3,1189948196.86,42171314.91,0.034227,
+Shortage penalty (replanned),x0.5,1225803380.9,1201871056.53,1185845117.19,39958263.71,0.032598,
+Shortage penalty (replanned),x1,1225803380.9,1201871056.53,1183993619.89,41809761.01,0.034108,
+Shortage penalty (replanned),x2,1225803380.9,1201871056.53,1185970515.38,39832865.52,0.032495,
+Stock valuation (plan fixed),Average price paid per unit,1225586667.26,1201363605.35,1183198231.6,42388435.66,0.034586,Holding and obsolescence rescaled by price paid / Reference Unit Value
+Storage cost what-if (plan fixed),0% of stock value per year,1225803380.9,1201871056.53,1183993619.89,41809761.01,0.034108,Not in the model (decision 8); shown only to test whether the ranking holds
+Storage cost what-if (plan fixed),2% of stock value per year,1228329833.25,1204446405.24,1186632870.22,41696963.03,0.033946,Not in the model (decision 8); shown only to test whether the ranking holds
+Storage cost what-if (plan fixed),4% of stock value per year,1230856285.6,1207021753.95,1189272120.55,41584165.05,0.033785,Not in the model (decision 8); shown only to test whether the ranking holds
+"Demand level (shares fixed, realised demand scaled)",x0.70,868146479.76,878000066.99,902490790.62,-34344310.86,-0.039561,Quantity rules react to realised demand; the AI policy keeps its Approved Forecast
+"Demand level (shares fixed, realised demand scaled)",x0.85,1051652859.8,1054723220.85,1059681052.41,-8028192.6,-0.007634,Quantity rules react to realised demand; the AI policy keeps its Approved Forecast
+"Demand level (shares fixed, realised demand scaled)",x1.00,1225803380.9,1201871056.53,1183993619.89,41809761.01,0.034108,Quantity rules react to realised demand; the AI policy keeps its Approved Forecast
+"Demand level (shares fixed, realised demand scaled)",x1.15,1385837905.5,1382640818.4,1347374513.69,38463391.81,0.027755,Quantity rules react to realised demand; the AI policy keeps its Approved Forecast
+"Demand level (shares fixed, realised demand scaled)",x1.30,1523860871.39,1536541798.09,1530135708.7,-6274837.31,-0.004118,Quantity rules react to realised demand; the AI policy keeps its Approved Forecast

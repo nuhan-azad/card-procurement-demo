@@ -1,0 +1,129 @@
+Card Type,Issuance Reason,Month,Supplied Volume,Multiplier,Overlaid Volume,Delta,Data Origin
+13g Metal,New Account,2020-03,134426,0.883,118698,-15728,synthetic_overlay
+13g Metal,New Account,2020-04,122822,0.6724,82586,-40236,synthetic_overlay
+13g Metal,New Account,2020-05,116745,0.649,75768,-40977,synthetic_overlay
+13g Metal,New Account,2020-06,115087,0.7426,85464,-29623,synthetic_overlay
+13g Metal,New Account,2020-07,118085,0.8362,98743,-19342,synthetic_overlay
+13g Metal,New Account,2020-08,118403,0.9064,107320,-11083,synthetic_overlay
+13g Metal,New Account,2020-09,128530,0.9532,122515,-6015,synthetic_overlay
+13g Metal,New Account,2020-10,137233,0.9766,134022,-3211,synthetic_overlay
+13g Metal,Other,2020-03,10837,0.91,9862,-975,synthetic_overlay
+13g Metal,Other,2020-04,17064,0.748,12764,-4300,synthetic_overlay
+13g Metal,Other,2020-05,14485,0.73,10574,-3911,synthetic_overlay
+13g Metal,Other,2020-06,11398,0.802,9141,-2257,synthetic_overlay
+13g Metal,Other,2020-07,18978,0.874,16587,-2391,synthetic_overlay
+13g Metal,Other,2020-08,17815,0.928,16532,-1283,synthetic_overlay
+13g Metal,Other,2020-09,21760,0.964,20977,-783,synthetic_overlay
+13g Metal,Other,2020-10,21521,0.982,21134,-387,synthetic_overlay
+13g Metal,Renewal,2020-03,108642,0.937,101798,-6844,synthetic_overlay
+13g Metal,Renewal,2020-04,106860,0.8236,88010,-18850,synthetic_overlay
+13g Metal,Renewal,2020-05,100529,0.811,81529,-19000,synthetic_overlay
+13g Metal,Renewal,2020-06,99391,0.8614,85615,-13776,synthetic_overlay
+13g Metal,Renewal,2020-07,107089,0.9118,97644,-9445,synthetic_overlay
+13g Metal,Renewal,2020-08,114750,0.9496,108967,-5783,synthetic_overlay
+13g Metal,Renewal,2020-09,113246,0.9748,110392,-2854,synthetic_overlay
+13g Metal,Renewal,2020-10,127838,0.9874,126227,-1611,synthetic_overlay
+13g Metal,Replacement,2020-03,63697,0.91,57964,-5733,synthetic_overlay
+13g Metal,Replacement,2020-04,64294,0.748,48092,-16202,synthetic_overlay
+13g Metal,Replacement,2020-05,61516,0.73,44907,-16609,synthetic_overlay
+13g Metal,Replacement,2020-06,57313,0.802,45965,-11348,synthetic_overlay
+13g Metal,Replacement,2020-07,55956,0.874,48906,-7050,synthetic_overlay
+13g Metal,Replacement,2020-08,64603,0.928,59952,-4651,synthetic_overlay
+13g Metal,Replacement,2020-09,68181,0.964,65726,-2455,synthetic_overlay
+13g Metal,Replacement,2020-10,68603,0.982,67368,-1235,synthetic_overlay
+18g Metal,New Account,2020-03,163439,0.896,146441,-16998,synthetic_overlay
+18g Metal,New Account,2020-04,164907,0.7088,116886,-48021,synthetic_overlay
+18g Metal,New Account,2020-05,148284,0.688,102019,-46265,synthetic_overlay
+18g Metal,New Account,2020-06,169045,0.7712,130368,-38677,synthetic_overlay
+18g Metal,New Account,2020-07,165974,0.8544,141808,-24166,synthetic_overlay
+18g Metal,New Account,2020-08,170731,0.9168,156526,-14205,synthetic_overlay
+18g Metal,New Account,2020-09,176790,0.9584,169436,-7354,synthetic_overlay
+18g Metal,New Account,2020-10,188953,0.9792,185023,-3930,synthetic_overlay
+18g Metal,Other,2020-03,28876,0.92,26566,-2310,synthetic_overlay
+18g Metal,Other,2020-04,20134,0.776,15624,-4510,synthetic_overlay
+18g Metal,Other,2020-05,17593,0.76,13371,-4222,synthetic_overlay
+18g Metal,Other,2020-06,13643,0.824,11242,-2401,synthetic_overlay
+18g Metal,Other,2020-07,21742,0.888,19307,-2435,synthetic_overlay
+18g Metal,Other,2020-08,14947,0.936,13990,-957,synthetic_overlay
+18g Metal,Other,2020-09,20392,0.968,19739,-653,synthetic_overlay
+18g Metal,Other,2020-10,16477,0.984,16213,-264,synthetic_overlay
+18g Metal,Renewal,2020-03,147390,0.944,139136,-8254,synthetic_overlay
+18g Metal,Renewal,2020-04,138741,0.8432,116986,-21755,synthetic_overlay
+18g Metal,Renewal,2020-05,134442,0.832,111856,-22586,synthetic_overlay
+18g Metal,Renewal,2020-06,135617,0.8768,118909,-16708,synthetic_overlay
+18g Metal,Renewal,2020-07,138286,0.9216,127444,-10842,synthetic_overlay
+18g Metal,Renewal,2020-08,143541,0.9552,137110,-6431,synthetic_overlay
+18g Metal,Renewal,2020-09,162680,0.9776,159036,-3644,synthetic_overlay
+18g Metal,Renewal,2020-10,169277,0.9888,167381,-1896,synthetic_overlay
+18g Metal,Replacement,2020-03,92661,0.92,85248,-7413,synthetic_overlay
+18g Metal,Replacement,2020-04,90592,0.776,70299,-20293,synthetic_overlay
+18g Metal,Replacement,2020-05,83897,0.76,63762,-20135,synthetic_overlay
+18g Metal,Replacement,2020-06,77613,0.824,63953,-13660,synthetic_overlay
+18g Metal,Replacement,2020-07,87173,0.888,77410,-9763,synthetic_overlay
+18g Metal,Replacement,2020-08,82693,0.936,77401,-5292,synthetic_overlay
+18g Metal,Replacement,2020-09,97571,0.968,94449,-3122,synthetic_overlay
+18g Metal,Replacement,2020-10,102699,0.984,101056,-1643,synthetic_overlay
+18g Titanium,New Account,2020-03,377,0.909,343,-34,synthetic_overlay
+18g Titanium,New Account,2020-04,382,0.7452,285,-97,synthetic_overlay
+18g Titanium,New Account,2020-05,363,0.727,264,-99,synthetic_overlay
+18g Titanium,New Account,2020-06,422,0.7998,338,-84,synthetic_overlay
+18g Titanium,New Account,2020-07,418,0.8726,365,-53,synthetic_overlay
+18g Titanium,New Account,2020-08,403,0.9272,374,-29,synthetic_overlay
+18g Titanium,New Account,2020-09,410,0.9636,395,-15,synthetic_overlay
+18g Titanium,New Account,2020-10,438,0.9818,430,-8,synthetic_overlay
+18g Titanium,Other,2020-03,59,0.93,55,-4,synthetic_overlay
+18g Titanium,Other,2020-04,67,0.804,54,-13,synthetic_overlay
+18g Titanium,Other,2020-05,48,0.79,38,-10,synthetic_overlay
+18g Titanium,Other,2020-06,71,0.846,60,-11,synthetic_overlay
+18g Titanium,Other,2020-07,37,0.902,33,-4,synthetic_overlay
+18g Titanium,Other,2020-08,50,0.944,47,-3,synthetic_overlay
+18g Titanium,Other,2020-09,41,0.972,40,-1,synthetic_overlay
+18g Titanium,Other,2020-10,71,0.986,70,-1,synthetic_overlay
+18g Titanium,Renewal,2020-03,327,0.951,311,-16,synthetic_overlay
+18g Titanium,Renewal,2020-04,349,0.8628,301,-48,synthetic_overlay
+18g Titanium,Renewal,2020-05,317,0.853,270,-47,synthetic_overlay
+18g Titanium,Renewal,2020-06,360,0.8922,321,-39,synthetic_overlay
+18g Titanium,Renewal,2020-07,345,0.9314,321,-24,synthetic_overlay
+18g Titanium,Renewal,2020-08,337,0.9608,324,-13,synthetic_overlay
+18g Titanium,Renewal,2020-09,358,0.9804,351,-7,synthetic_overlay
+18g Titanium,Renewal,2020-10,380,0.9902,376,-4,synthetic_overlay
+18g Titanium,Replacement,2020-03,203,0.93,189,-14,synthetic_overlay
+18g Titanium,Replacement,2020-04,201,0.804,162,-39,synthetic_overlay
+18g Titanium,Replacement,2020-05,199,0.79,157,-42,synthetic_overlay
+18g Titanium,Replacement,2020-06,222,0.846,188,-34,synthetic_overlay
+18g Titanium,Replacement,2020-07,217,0.902,196,-21,synthetic_overlay
+18g Titanium,Replacement,2020-08,209,0.944,197,-12,synthetic_overlay
+18g Titanium,Replacement,2020-09,232,0.972,226,-6,synthetic_overlay
+18g Titanium,Replacement,2020-10,191,0.986,188,-3,synthetic_overlay
+PVC Plastic,New Account,2020-03,183487,0.87,159634,-23853,synthetic_overlay
+PVC Plastic,New Account,2020-04,172859,0.636,109938,-62921,synthetic_overlay
+PVC Plastic,New Account,2020-05,160124,0.61,97676,-62448,synthetic_overlay
+PVC Plastic,New Account,2020-06,139810,0.714,99824,-39986,synthetic_overlay
+PVC Plastic,New Account,2020-07,154457,0.818,126346,-28111,synthetic_overlay
+PVC Plastic,New Account,2020-08,182576,0.896,163588,-18988,synthetic_overlay
+PVC Plastic,New Account,2020-09,169957,0.948,161119,-8838,synthetic_overlay
+PVC Plastic,New Account,2020-10,198055,0.974,192906,-5149,synthetic_overlay
+PVC Plastic,Other,2020-03,28576,0.9,25718,-2858,synthetic_overlay
+PVC Plastic,Other,2020-04,28689,0.72,20656,-8033,synthetic_overlay
+PVC Plastic,Other,2020-05,22680,0.7,15876,-6804,synthetic_overlay
+PVC Plastic,Other,2020-06,17035,0.78,13287,-3748,synthetic_overlay
+PVC Plastic,Other,2020-07,19764,0.86,16997,-2767,synthetic_overlay
+PVC Plastic,Other,2020-08,17889,0.92,16458,-1431,synthetic_overlay
+PVC Plastic,Other,2020-09,18014,0.96,17293,-721,synthetic_overlay
+PVC Plastic,Other,2020-10,21445,0.98,21016,-429,synthetic_overlay
+PVC Plastic,Renewal,2020-03,158377,0.93,147291,-11086,synthetic_overlay
+PVC Plastic,Renewal,2020-04,141084,0.804,113432,-27652,synthetic_overlay
+PVC Plastic,Renewal,2020-05,142527,0.79,112596,-29931,synthetic_overlay
+PVC Plastic,Renewal,2020-06,122521,0.846,103653,-18868,synthetic_overlay
+PVC Plastic,Renewal,2020-07,136797,0.902,123391,-13406,synthetic_overlay
+PVC Plastic,Renewal,2020-08,153014,0.944,144445,-8569,synthetic_overlay
+PVC Plastic,Renewal,2020-09,158081,0.972,153655,-4426,synthetic_overlay
+PVC Plastic,Renewal,2020-10,167033,0.986,164695,-2338,synthetic_overlay
+PVC Plastic,Replacement,2020-03,100309,0.9,90278,-10031,synthetic_overlay
+PVC Plastic,Replacement,2020-04,84320,0.72,60710,-23610,synthetic_overlay
+PVC Plastic,Replacement,2020-05,85361,0.7,59753,-25608,synthetic_overlay
+PVC Plastic,Replacement,2020-06,70634,0.78,55095,-15539,synthetic_overlay
+PVC Plastic,Replacement,2020-07,79272,0.86,68174,-11098,synthetic_overlay
+PVC Plastic,Replacement,2020-08,98298,0.92,90434,-7864,synthetic_overlay
+PVC Plastic,Replacement,2020-09,94301,0.96,90529,-3772,synthetic_overlay
+PVC Plastic,Replacement,2020-10,90832,0.98,89015,-1817,synthetic_overlay

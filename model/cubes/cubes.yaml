@@ -1,0 +1,43 @@
+# Cube-to-dimension matrix. Dimension order is significant: rules reference it by position.
+# Rules live in model/rules/<cube name>.rux when the cube has any.
+# docs/architecture.md section 1 must list the same order (checked by a test).
+
+cubes:
+  - name: CO_Card_Demand
+    dimensions: [CO_Version, CO_Card_Type, CO_Time, CO_Demand_Measure]
+
+  - name: CO_Demand_Drivers
+    dimensions: [CO_Version, CO_Card_Type, CO_Demand_Driver, CO_Time]
+
+  - name: CO_Supplier_Pricing
+    dimensions: [CO_Supplier, CO_Card_Type, CO_Price_Tier, CO_Pricing_Measure]
+
+  - name: CO_Supply_Parameters
+    dimensions: [CO_Supplier, CO_Card_Type, CO_Supply_Measure]
+
+  - name: CO_Inventory_Parameters
+    dimensions: [CO_Card_Type, CO_Inv_Param_Measure]
+
+  - name: CO_Strategy_Parameters
+    dimensions: [CO_Procurement_Strategy, CO_Strategy_Measure]
+
+  - name: CO_Scenario_Assumptions
+    dimensions: [CO_Demand_Scenario, CO_Card_Type, CO_Scenario_Measure]
+
+  - name: CO_Supplier_Allocation
+    dimensions: [CO_Procurement_Strategy, CO_Allocation_Scenario, CO_Card_Type, CO_Supplier, CO_Time, CO_Allocation_Measure]
+
+  - name: CO_Procurement_Orders
+    dimensions: [CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Supplier, CO_Time, CO_Order_Measure]
+
+  - name: CO_Inventory_Planning
+    dimensions: [CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Time, CO_Inventory_Measure]
+
+  - name: CO_Procurement_Cost
+    dimensions: [CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Time, CO_Cost_Measure]
+
+  - name: CO_Scenario_Summary
+    dimensions: [CO_Procurement_Strategy, CO_Demand_Scenario, CO_Card_Type, CO_Time, CO_Summary_Measure]
+
+  - name: CO_Forecast_Validation
+    dimensions: [CO_Version, CO_Card_Type, CO_Validation_Measure]

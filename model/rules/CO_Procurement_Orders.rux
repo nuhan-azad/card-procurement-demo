@@ -1,0 +1,60 @@
+# CO_Procurement_Orders
+# Dimension order: CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Supplier, CO_Time, CO_Order_Measure
+# Order Quantity and Scheduled Receipt Quantity are inputs. Everything else is calculated here.
+# Lead time is read from CO_Supply_Parameters; the month an order arrives is found with the 'Lag n'
+# attributes of CO_Time, so no month or year is written in this file.
+
+# Orders placed in month t - lead time arrive in month t. Lag 0 (lead time 0) is the same month.
+['Order Receipt Quantity'] = N:
+    IF( ATTRS('CO_Time', !CO_Time, 'Lag ' | STR( DB('CO_Supply_Parameters', !CO_Supplier, !CO_Card_Type, 'Lead Time Months'), 1, 0 )) @= '',
+        0,
+        DB('CO_Procurement_Orders', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, !CO_Supplier,
+           ATTRS('CO_Time', !CO_Time, 'Lag ' | STR( DB('CO_Supply_Parameters', !CO_Supplier, !CO_Card_Type, 'Lead Time Months'), 1, 0 )),
+           'Order Quantity') );
+
+['Receipt Quantity'] = N:
+    ['Order Receipt Quantity'] + ['Scheduled Receipt Quantity'];
+
+# Annual volume ordered from this supplier for this card in the contract year of the month (calendar year).
+# Read it at month level only.
+['Annual Ordered Volume'] = N:
+    DB('CO_Procurement_Orders', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, !CO_Supplier,
+       ATTRS('CO_Time', !CO_Time, 'Contract Year'), 'Order Quantity');
+
+# All-units pricing: the highest tier whose threshold is at or below the annual volume sets the price of every
+# unit. Below the lowest threshold the Tier 1 price applies. A threshold of 0 means the tier does not exist.
+# One unqualified rule: on this engine a separate C: rule is ignored when an N: rule exists for the measure (B1).
+# Any consolidated card, supplier or month gives the weighted-average price (cost divided by quantity), never a
+# sum of prices; a leaf cell gets the tier price.
+['Unit Price'] =
+    IF( ( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C' ) % ( DTYPE('CO_Supplier', !CO_Supplier) @= 'C' ) % ( DTYPE('CO_Time', !CO_Time) @= 'C' ),
+        IF( ['Order Quantity'] = 0, 0, ['Purchase Cost'] / ['Order Quantity'] ),
+    IF( ( ['Annual Ordered Volume'] >= DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 7', 'Order Threshold') ) &
+        ( DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 7', 'Order Threshold') > 0 ),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 7', 'Unit Cost'),
+    IF( ( ['Annual Ordered Volume'] >= DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 6', 'Order Threshold') ) &
+        ( DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 6', 'Order Threshold') > 0 ),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 6', 'Unit Cost'),
+    IF( ( ['Annual Ordered Volume'] >= DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 5', 'Order Threshold') ) &
+        ( DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 5', 'Order Threshold') > 0 ),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 5', 'Unit Cost'),
+    IF( ( ['Annual Ordered Volume'] >= DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 4', 'Order Threshold') ) &
+        ( DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 4', 'Order Threshold') > 0 ),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 4', 'Unit Cost'),
+    IF( ( ['Annual Ordered Volume'] >= DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 3', 'Order Threshold') ) &
+        ( DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 3', 'Order Threshold') > 0 ),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 3', 'Unit Cost'),
+    IF( ( ['Annual Ordered Volume'] >= DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 2', 'Order Threshold') ) &
+        ( DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 2', 'Order Threshold') > 0 ),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 2', 'Unit Cost'),
+        DB('CO_Supplier_Pricing', !CO_Supplier, !CO_Card_Type, 'Tier 1', 'Unit Cost') )))))) );
+
+# All-units cash view: every unit ordered in the month costs the tier price reached by the annual volume.
+['Purchase Cost'] = N:
+    ['Order Quantity'] * ['Unit Price'];
+
+['Capacity Breach Flag'] = N:
+    IF( ['Order Quantity'] > DB('CO_Supply_Parameters', !CO_Supplier, !CO_Card_Type, 'Monthly Capacity'), 1, 0 );
+
+['MOQ Breach Flag'] = N:
+    IF( ( ['Order Quantity'] > 0 ) & ( ['Order Quantity'] < DB('CO_Supply_Parameters', !CO_Supplier, !CO_Card_Type, 'MOQ') ), 1, 0 );

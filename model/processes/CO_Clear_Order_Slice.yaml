@@ -1,0 +1,104 @@
+# TurboIntegrator process definition. Deployment creates it and NEVER runs it; scripts/plan_orders.py --apply runs it.
+#
+# Zeroes the Order Quantity input for ONE strategy / demand scenario / allocation scenario in
+# CO_Procurement_Orders, so a Phase 5 re-run starts clean. It cannot touch any other cube or
+# measure: the cube and measure are fixed in the code, not parameters, and the three parameters
+# are validated against the dimensions before anything is zeroed. Scheduled receipts are never
+# cleared.
+
+name: CO_Clear_Order_Slice
+parameters:
+  - {name: pStrategy, prompt: "CO_Procurement_Strategy element", value: ""}
+  - {name: pDemandScenario, prompt: "CO_Demand_Scenario element", value: ""}
+  - {name: pAllocationScenario, prompt: "CO_Allocation_Scenario element", value: ""}
+prolog: |
+  vCube = 'CO_Procurement_Orders';
+  vView = 'CO_Clear_Order_Slice_View';
+  vSubPrefix = 'CO_Clear_Order_Slice_';
+
+  # All three parameters must be existing elements; an empty value would otherwise be rejected late.
+  IF( DIMIX('CO_Procurement_Strategy', pStrategy) = 0 );
+    ProcessError;
+  ENDIF;
+  IF( DIMIX('CO_Demand_Scenario', pDemandScenario) = 0 );
+    ProcessError;
+  ENDIF;
+  IF( DIMIX('CO_Allocation_Scenario', pAllocationScenario) = 0 );
+    ProcessError;
+  ENDIF;
+
+  IF( ViewExists(vCube, vView) = 1 );
+    ViewDestroy(vCube, vView);
+  ENDIF;
+  ViewCreate(vCube, vView);
+
+  # Subsets are created non-temporary (a temporary one is not found by ViewSubsetAssign on this server)
+  # and destroyed in the epilog. Leftovers from an aborted run are removed first.
+  IF( SubsetExists('CO_Procurement_Strategy', vSubPrefix | 'Strategy') = 1 );
+    SubsetDestroy('CO_Procurement_Strategy', vSubPrefix | 'Strategy');
+  ENDIF;
+  IF( SubsetExists('CO_Demand_Scenario', vSubPrefix | 'Demand') = 1 );
+    SubsetDestroy('CO_Demand_Scenario', vSubPrefix | 'Demand');
+  ENDIF;
+  IF( SubsetExists('CO_Allocation_Scenario', vSubPrefix | 'Allocation') = 1 );
+    SubsetDestroy('CO_Allocation_Scenario', vSubPrefix | 'Allocation');
+  ENDIF;
+  IF( SubsetExists('CO_Card_Type', vSubPrefix | 'Card') = 1 );
+    SubsetDestroy('CO_Card_Type', vSubPrefix | 'Card');
+  ENDIF;
+  IF( SubsetExists('CO_Supplier', vSubPrefix | 'Supplier') = 1 );
+    SubsetDestroy('CO_Supplier', vSubPrefix | 'Supplier');
+  ENDIF;
+  IF( SubsetExists('CO_Time', vSubPrefix | 'Time') = 1 );
+    SubsetDestroy('CO_Time', vSubPrefix | 'Time');
+  ENDIF;
+  IF( SubsetExists('CO_Order_Measure', vSubPrefix | 'Measure') = 1 );
+    SubsetDestroy('CO_Order_Measure', vSubPrefix | 'Measure');
+  ENDIF;
+
+  SubsetCreateByMDX(vSubPrefix | 'Strategy', '{[CO_Procurement_Strategy].[' | pStrategy | ']}', 'CO_Procurement_Strategy', 0);
+  SubsetCreateByMDX(vSubPrefix | 'Demand', '{[CO_Demand_Scenario].[' | pDemandScenario | ']}', 'CO_Demand_Scenario', 0);
+  SubsetCreateByMDX(vSubPrefix | 'Allocation', '{[CO_Allocation_Scenario].[' | pAllocationScenario | ']}', 'CO_Allocation_Scenario', 0);
+  SubsetCreateByMDX(vSubPrefix | 'Card', '{TM1SUBSETALL([CO_Card_Type])}', 'CO_Card_Type', 0);
+  SubsetCreateByMDX(vSubPrefix | 'Supplier', '{TM1SUBSETALL([CO_Supplier])}', 'CO_Supplier', 0);
+  SubsetCreateByMDX(vSubPrefix | 'Time', '{TM1SUBSETALL([CO_Time])}', 'CO_Time', 0);
+  SubsetCreateByMDX(vSubPrefix | 'Measure', '{[CO_Order_Measure].[Order Quantity]}', 'CO_Order_Measure', 0);
+
+  ViewSubsetAssign(vCube, vView, 'CO_Procurement_Strategy', vSubPrefix | 'Strategy');
+  ViewSubsetAssign(vCube, vView, 'CO_Demand_Scenario', vSubPrefix | 'Demand');
+  ViewSubsetAssign(vCube, vView, 'CO_Allocation_Scenario', vSubPrefix | 'Allocation');
+  ViewSubsetAssign(vCube, vView, 'CO_Card_Type', vSubPrefix | 'Card');
+  ViewSubsetAssign(vCube, vView, 'CO_Supplier', vSubPrefix | 'Supplier');
+  ViewSubsetAssign(vCube, vView, 'CO_Time', vSubPrefix | 'Time');
+  ViewSubsetAssign(vCube, vView, 'CO_Order_Measure', vSubPrefix | 'Measure');
+
+  ViewZeroOut(vCube, vView);
+epilog: |
+  # Remove the view and the helper subsets created in the prolog.
+  vCube = 'CO_Procurement_Orders';
+  vView = 'CO_Clear_Order_Slice_View';
+  vSubPrefix = 'CO_Clear_Order_Slice_';
+  IF( ViewExists(vCube, vView) = 1 );
+    ViewDestroy(vCube, vView);
+  ENDIF;
+  IF( SubsetExists('CO_Procurement_Strategy', vSubPrefix | 'Strategy') = 1 );
+    SubsetDestroy('CO_Procurement_Strategy', vSubPrefix | 'Strategy');
+  ENDIF;
+  IF( SubsetExists('CO_Demand_Scenario', vSubPrefix | 'Demand') = 1 );
+    SubsetDestroy('CO_Demand_Scenario', vSubPrefix | 'Demand');
+  ENDIF;
+  IF( SubsetExists('CO_Allocation_Scenario', vSubPrefix | 'Allocation') = 1 );
+    SubsetDestroy('CO_Allocation_Scenario', vSubPrefix | 'Allocation');
+  ENDIF;
+  IF( SubsetExists('CO_Card_Type', vSubPrefix | 'Card') = 1 );
+    SubsetDestroy('CO_Card_Type', vSubPrefix | 'Card');
+  ENDIF;
+  IF( SubsetExists('CO_Supplier', vSubPrefix | 'Supplier') = 1 );
+    SubsetDestroy('CO_Supplier', vSubPrefix | 'Supplier');
+  ENDIF;
+  IF( SubsetExists('CO_Time', vSubPrefix | 'Time') = 1 );
+    SubsetDestroy('CO_Time', vSubPrefix | 'Time');
+  ENDIF;
+  IF( SubsetExists('CO_Order_Measure', vSubPrefix | 'Measure') = 1 );
+    SubsetDestroy('CO_Order_Measure', vSubPrefix | 'Measure');
+  ENDIF;

@@ -1,0 +1,155 @@
+# CO_Scenario_Summary
+# Dimension order: CO_Procurement_Strategy, CO_Demand_Scenario, CO_Card_Type, CO_Time, CO_Summary_Measure
+# Each strategy names its allocation scenario in the 'Allocation Scenario' attribute of CO_Procurement_Strategy.
+# Measures are pulled at every level (no N: restriction) because cubes 10 and 11 already aggregate correctly
+# (flows sum, closing balances use the last month, average inventory is time weighted).
+
+['Purchase Cost'] =
+    DB('CO_Procurement_Cost', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Purchase Cost');
+
+['Holding Cost'] =
+    DB('CO_Procurement_Cost', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Holding Cost');
+
+['Obsolescence Cost'] =
+    DB('CO_Procurement_Cost', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Obsolescence Cost');
+
+['Shortage Cost'] =
+    DB('CO_Procurement_Cost', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Shortage Cost');
+
+['Total Relevant Cost'] =
+    DB('CO_Procurement_Cost', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Total Relevant Cost');
+
+['Realized Demand'] =
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Realized Demand');
+
+['Demand Fulfilled'] =
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Demand Fulfilled');
+
+['Ending Inventory'] =
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Ending Inventory');
+
+['Average Inventory'] =
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Average Inventory');
+
+# Fill rate: fulfilled demand (including backorders cleared later) over realized demand, capped at 1.
+['Service Level'] =
+    IF( ['Realized Demand'] = 0, 0, MIN( 1, ['Demand Fulfilled'] / ['Realized Demand'] ) );
+
+['Baseline Total Relevant Cost'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Total Relevant Cost');
+
+['Savings vs Baseline'] =
+    ['Baseline Total Relevant Cost'] - ['Total Relevant Cost'];
+
+['Savings Percent vs Baseline'] =
+    IF( ['Baseline Total Relevant Cost'] = 0, 0, ['Savings vs Baseline'] / ['Baseline Total Relevant Cost'] );
+
+# ---- Phase 6: savings by category -------------------------------------------------------------------------------
+# Baseline minus strategy for each cost category. Positive means the strategy is cheaper. Cost categories already
+# add up over time and cards in cube 11, so these differences are correct at every level.
+
+['Purchase Savings'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Purchase Cost') - ['Purchase Cost'];
+
+['Holding Savings'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Holding Cost') - ['Holding Cost'];
+
+['Obsolescence Savings'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Obsolescence Cost') - ['Obsolescence Cost'];
+
+['Shortage Savings'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Shortage Cost') - ['Shortage Cost'];
+
+# ---- Phase 6: cumulative savings --------------------------------------------------------------------------------
+# Running total from the first horizon month. A period (quarter, year, All Periods) shows the running total at its
+# last month, so Y2027 is cumulative through December of that year. Same layout as the closing balances in cube 10.
+# One unqualified rule per measure (B1).
+
+['Cumulative Baseline Cost'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'Last Month') @= '',
+            0,
+            DB('CO_Scenario_Summary', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Last Month'), 'Cumulative Baseline Cost') ),
+    IF( ATTRN('CO_Time', !CO_Time, 'Is Horizon') = 0,
+        0,
+        IF( ATTRN('CO_Time', !CO_Time, 'Horizon Index') = 1,
+            ['Baseline Total Relevant Cost'],
+            DB('CO_Scenario_Summary', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Lag 1'), 'Cumulative Baseline Cost') + ['Baseline Total Relevant Cost'] ) ) );
+
+['Cumulative Savings vs Baseline'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'Last Month') @= '',
+            0,
+            DB('CO_Scenario_Summary', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Last Month'), 'Cumulative Savings vs Baseline') ),
+    IF( ATTRN('CO_Time', !CO_Time, 'Is Horizon') = 0,
+        0,
+        IF( ATTRN('CO_Time', !CO_Time, 'Horizon Index') = 1,
+            ['Savings vs Baseline'],
+            DB('CO_Scenario_Summary', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Lag 1'), 'Cumulative Savings vs Baseline') + ['Savings vs Baseline'] ) ) );
+
+['Cumulative Savings Percent'] =
+    IF( ['Cumulative Baseline Cost'] = 0, 0, ['Cumulative Savings vs Baseline'] / ['Cumulative Baseline Cost'] );
+
+# ---- Phase 6: inventory value, terminal treatment and working capital -----------------------------------------------
+# Stock is valued at the card's Reference Unit Value for every strategy (one common basis). Units are valued at card
+# level and then summed, never summed and then valued. Same layout as the balances in cube 10: a period shows the
+# first (opening) or last (ending) horizon month under it, and a consolidated card at a month is the sum of its
+# cards (STET). Quarters, years and All Periods therefore never add balances across time.
+
+['Opening Inventory Value'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'First Month') @= '',
+            0,
+            DB('CO_Scenario_Summary', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'First Month'), 'Opening Inventory Value') ),
+    IF( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C',
+        STET,
+        DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Beginning Inventory')
+        * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Reference Unit Value') ) );
+
+['Ending Inventory Value'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'Last Month') @= '',
+            0,
+            DB('CO_Scenario_Summary', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Last Month'), 'Ending Inventory Value') ),
+    IF( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C',
+        STET,
+        ['Ending Inventory'] * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Reference Unit Value') ) );
+
+# Value of the average stock of one month. A flow: it sums over cards and over months by default.
+['Inventory Value Month Total'] = N:
+    DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, ATTRS('CO_Procurement_Strategy', !CO_Procurement_Strategy, 'Allocation Scenario'), !CO_Card_Type, !CO_Time, 'Inventory Month Total')
+    * DB('CO_Inventory_Parameters', !CO_Card_Type, 'Reference Unit Value');
+
+# Time-weighted average value: sum of month totals divided by the horizon months under the period.
+['Average Inventory Value'] =
+    IF( ATTRN('CO_Time', !CO_Time, 'Horizon Months') = 0,
+        0,
+        ['Inventory Value Month Total'] / ATTRN('CO_Time', !CO_Time, 'Horizon Months') );
+
+# Closing value minus opening value. Positive means the plan ends the period holding more stock than it started with;
+# that is a cash outflow already inside Purchase Cost but still an asset, not a cost.
+['Inventory Build Value'] =
+    ['Ending Inventory Value'] - ['Opening Inventory Value'];
+
+['Total Cost Net of Inventory Build'] =
+    ['Total Relevant Cost'] - ['Inventory Build Value'];
+
+['Net Savings vs Baseline'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Total Cost Net of Inventory Build') - ['Total Cost Net of Inventory Build'];
+
+# Working capital released: baseline stock value minus the strategy's. Reported on its own, never added to savings.
+['Working Capital Released'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Average Inventory Value') - ['Average Inventory Value'];
+
+['Closing Working Capital Released'] =
+    DB('CO_Scenario_Summary', 'Traditional Purchasing', !CO_Demand_Scenario, !CO_Card_Type, !CO_Time, 'Ending Inventory Value') - ['Ending Inventory Value'];
+
+# Per-card cost: total relevant cost per card fulfilled.
+['Cost per Card Fulfilled'] =
+    IF( ['Demand Fulfilled'] = 0, 0, ['Total Relevant Cost'] / ['Demand Fulfilled'] );

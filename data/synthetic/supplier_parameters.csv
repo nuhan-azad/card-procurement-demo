@@ -1,0 +1,9 @@
+Supplier,Card Type,Lead Time Months,Monthly Capacity,MOQ,Min Share,Max Share,Data Origin
+Supplier A,PVC Plastic,2,902550,203950,0.1,0.9,synthetic
+Supplier A,13g Metal,2,838800,187050,0.1,0.9,synthetic
+Supplier A,18g Metal,2,1240800,282450,0.1,0.9,synthetic
+Supplier A,18g Titanium,3,2550,600,0.1,0.9,synthetic
+Supplier B,PVC Plastic,1,772700,101950,0.1,0.9,synthetic
+Supplier B,13g Metal,1,616950,93550,0.1,0.9,synthetic
+Supplier B,18g Metal,1,995150,141200,0.1,0.9,synthetic
+Supplier B,18g Titanium,2,2200,300,0.1,0.9,synthetic

@@ -1,0 +1,11 @@
+Strategy,Parameter,Value,Data Origin
+Traditional Purchasing,allocation_rule,fixed_share,synthetic
+Traditional Purchasing,allocation_share_supplier_a,0.7,synthetic
+Traditional Purchasing,safety_buffer_months,1.0,synthetic
+Traditional Purchasing,demand_basis,trailing_12_month_average,synthetic
+Lowest Unit Price,allocation_rule,lowest_price_within_constraints,synthetic
+Lowest Unit Price,safety_buffer_months,1.0,synthetic
+Lowest Unit Price,demand_basis,trailing_12_month_average,synthetic
+AI-Informed Purchasing,allocation_rule,optimizer_output,synthetic
+AI-Informed Purchasing,safety_stock_method,forecast_uncertainty_lead_time_aware,synthetic
+AI-Informed Purchasing,demand_basis,native_pa_approved_forecast,synthetic

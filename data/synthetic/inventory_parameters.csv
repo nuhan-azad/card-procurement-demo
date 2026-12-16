@@ -1,0 +1,5 @@
+Card Type,Initial Inventory,Reference Unit Value,Capital Cost Annual Rate,Obsolescence Monthly Rate,Shortage Penalty Per Card Month,Service Level Target,Data Origin
+PVC Plastic,605360,0.955,0.1,0.003,0.4775,0.95,synthetic
+13g Metal,543890,10.0625,0.1,0.001,5.0312,0.95,synthetic
+18g Metal,828480,12.8875,0.1,0.001,6.4437,0.95,synthetic
+18g Titanium,1800,20.275,0.1,0.002,10.1375,0.95,synthetic

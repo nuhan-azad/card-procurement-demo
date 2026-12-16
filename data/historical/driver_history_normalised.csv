@@ -1,0 +1,865 @@
+Card Type,Demand Driver,Month,Volume,Data Origin
+13g Metal,New Account,2019-01,131742,user_supplied
+13g Metal,New Account,2019-02,125691,user_supplied
+13g Metal,New Account,2019-03,118444,user_supplied
+13g Metal,New Account,2019-04,111167,user_supplied
+13g Metal,New Account,2019-05,117877,user_supplied
+13g Metal,New Account,2019-06,119441,user_supplied
+13g Metal,New Account,2019-07,112525,user_supplied
+13g Metal,New Account,2019-08,133552,user_supplied
+13g Metal,New Account,2019-09,122747,user_supplied
+13g Metal,New Account,2019-10,134743,user_supplied
+13g Metal,New Account,2019-11,129181,user_supplied
+13g Metal,New Account,2019-12,134807,user_supplied
+13g Metal,New Account,2020-01,140619,user_supplied
+13g Metal,New Account,2020-02,134644,user_supplied
+13g Metal,New Account,2020-03,118698,synthetic_overlay
+13g Metal,New Account,2020-04,82586,synthetic_overlay
+13g Metal,New Account,2020-05,75768,synthetic_overlay
+13g Metal,New Account,2020-06,85464,synthetic_overlay
+13g Metal,New Account,2020-07,98743,synthetic_overlay
+13g Metal,New Account,2020-08,107320,synthetic_overlay
+13g Metal,New Account,2020-09,122515,synthetic_overlay
+13g Metal,New Account,2020-10,134022,synthetic_overlay
+13g Metal,New Account,2020-11,137432,user_supplied
+13g Metal,New Account,2020-12,147704,user_supplied
+13g Metal,New Account,2021-01,135496,user_supplied
+13g Metal,New Account,2021-02,136652,user_supplied
+13g Metal,New Account,2021-03,138534,user_supplied
+13g Metal,New Account,2021-04,120180,user_supplied
+13g Metal,New Account,2021-05,127172,user_supplied
+13g Metal,New Account,2021-06,158946,user_supplied
+13g Metal,New Account,2021-07,135326,user_supplied
+13g Metal,New Account,2021-08,127459,user_supplied
+13g Metal,New Account,2021-09,130051,user_supplied
+13g Metal,New Account,2021-10,134813,user_supplied
+13g Metal,New Account,2021-11,150461,user_supplied
+13g Metal,New Account,2021-12,143951,user_supplied
+13g Metal,New Account,2022-01,154388,user_supplied
+13g Metal,New Account,2022-02,134172,user_supplied
+13g Metal,New Account,2022-03,140113,user_supplied
+13g Metal,New Account,2022-04,127131,user_supplied
+13g Metal,New Account,2022-05,122322,user_supplied
+13g Metal,New Account,2022-06,129028,user_supplied
+13g Metal,New Account,2022-07,126146,user_supplied
+13g Metal,New Account,2022-08,122586,user_supplied
+13g Metal,New Account,2022-09,139436,user_supplied
+13g Metal,New Account,2022-10,146351,user_supplied
+13g Metal,New Account,2022-11,171000,user_supplied
+13g Metal,New Account,2022-12,164148,user_supplied
+13g Metal,New Account,2023-01,150739,user_supplied
+13g Metal,New Account,2023-02,137348,user_supplied
+13g Metal,New Account,2023-03,129503,user_supplied
+13g Metal,New Account,2023-04,128699,user_supplied
+13g Metal,New Account,2023-05,131215,user_supplied
+13g Metal,New Account,2023-06,119103,user_supplied
+13g Metal,New Account,2023-07,131316,user_supplied
+13g Metal,New Account,2023-08,146616,user_supplied
+13g Metal,New Account,2023-09,156243,user_supplied
+13g Metal,New Account,2023-10,149581,user_supplied
+13g Metal,New Account,2023-11,152100,user_supplied
+13g Metal,New Account,2023-12,147633,user_supplied
+13g Metal,New Account,2024-01,154892,user_supplied
+13g Metal,New Account,2024-02,144515,user_supplied
+13g Metal,New Account,2024-03,146263,user_supplied
+13g Metal,New Account,2024-04,148519,user_supplied
+13g Metal,New Account,2024-05,142049,user_supplied
+13g Metal,New Account,2024-06,142256,user_supplied
+13g Metal,New Account,2024-07,144368,user_supplied
+13g Metal,New Account,2024-08,137616,user_supplied
+13g Metal,New Account,2024-09,156988,user_supplied
+13g Metal,New Account,2024-10,145877,user_supplied
+13g Metal,New Account,2024-11,161903,user_supplied
+13g Metal,New Account,2024-12,166632,user_supplied
+13g Metal,Renewal,2019-01,119530,user_supplied
+13g Metal,Renewal,2019-02,110163,user_supplied
+13g Metal,Renewal,2019-03,102142,user_supplied
+13g Metal,Renewal,2019-04,92885,user_supplied
+13g Metal,Renewal,2019-05,99692,user_supplied
+13g Metal,Renewal,2019-06,101256,user_supplied
+13g Metal,Renewal,2019-07,100688,user_supplied
+13g Metal,Renewal,2019-08,108043,user_supplied
+13g Metal,Renewal,2019-09,115772,user_supplied
+13g Metal,Renewal,2019-10,118272,user_supplied
+13g Metal,Renewal,2019-11,110603,user_supplied
+13g Metal,Renewal,2019-12,118885,user_supplied
+13g Metal,Renewal,2020-01,116848,user_supplied
+13g Metal,Renewal,2020-02,120259,user_supplied
+13g Metal,Renewal,2020-03,101798,synthetic_overlay
+13g Metal,Renewal,2020-04,88010,synthetic_overlay
+13g Metal,Renewal,2020-05,81529,synthetic_overlay
+13g Metal,Renewal,2020-06,85615,synthetic_overlay
+13g Metal,Renewal,2020-07,97644,synthetic_overlay
+13g Metal,Renewal,2020-08,108967,synthetic_overlay
+13g Metal,Renewal,2020-09,110392,synthetic_overlay
+13g Metal,Renewal,2020-10,126227,synthetic_overlay
+13g Metal,Renewal,2020-11,124991,user_supplied
+13g Metal,Renewal,2020-12,122190,user_supplied
+13g Metal,Renewal,2021-01,123742,user_supplied
+13g Metal,Renewal,2021-02,129402,user_supplied
+13g Metal,Renewal,2021-03,115894,user_supplied
+13g Metal,Renewal,2021-04,104151,user_supplied
+13g Metal,Renewal,2021-05,110982,user_supplied
+13g Metal,Renewal,2021-06,139755,user_supplied
+13g Metal,Renewal,2021-07,115485,user_supplied
+13g Metal,Renewal,2021-08,108737,user_supplied
+13g Metal,Renewal,2021-09,121099,user_supplied
+13g Metal,Renewal,2021-10,127353,user_supplied
+13g Metal,Renewal,2021-11,128543,user_supplied
+13g Metal,Renewal,2021-12,128546,user_supplied
+13g Metal,Renewal,2022-01,134443,user_supplied
+13g Metal,Renewal,2022-02,113066,user_supplied
+13g Metal,Renewal,2022-03,113897,user_supplied
+13g Metal,Renewal,2022-04,117750,user_supplied
+13g Metal,Renewal,2022-05,109725,user_supplied
+13g Metal,Renewal,2022-06,108050,user_supplied
+13g Metal,Renewal,2022-07,105749,user_supplied
+13g Metal,Renewal,2022-08,109369,user_supplied
+13g Metal,Renewal,2022-09,119411,user_supplied
+13g Metal,Renewal,2022-10,129335,user_supplied
+13g Metal,Renewal,2022-11,143591,user_supplied
+13g Metal,Renewal,2022-12,138292,user_supplied
+13g Metal,Renewal,2023-01,126745,user_supplied
+13g Metal,Renewal,2023-02,128660,user_supplied
+13g Metal,Renewal,2023-03,117057,user_supplied
+13g Metal,Renewal,2023-04,103397,user_supplied
+13g Metal,Renewal,2023-05,108300,user_supplied
+13g Metal,Renewal,2023-06,106842,user_supplied
+13g Metal,Renewal,2023-07,110596,user_supplied
+13g Metal,Renewal,2023-08,119867,user_supplied
+13g Metal,Renewal,2023-09,126166,user_supplied
+13g Metal,Renewal,2023-10,145470,user_supplied
+13g Metal,Renewal,2023-11,136193,user_supplied
+13g Metal,Renewal,2023-12,136652,user_supplied
+13g Metal,Renewal,2024-01,132581,user_supplied
+13g Metal,Renewal,2024-02,129623,user_supplied
+13g Metal,Renewal,2024-03,123060,user_supplied
+13g Metal,Renewal,2024-04,128908,user_supplied
+13g Metal,Renewal,2024-05,121652,user_supplied
+13g Metal,Renewal,2024-06,126421,user_supplied
+13g Metal,Renewal,2024-07,121352,user_supplied
+13g Metal,Renewal,2024-08,115811,user_supplied
+13g Metal,Renewal,2024-09,143672,user_supplied
+13g Metal,Renewal,2024-10,137129,user_supplied
+13g Metal,Renewal,2024-11,139788,user_supplied
+13g Metal,Renewal,2024-12,143630,user_supplied
+13g Metal,Replacement,2019-01,69764,user_supplied
+13g Metal,Replacement,2019-02,66052,user_supplied
+13g Metal,Replacement,2019-03,60040,user_supplied
+13g Metal,Replacement,2019-04,57244,user_supplied
+13g Metal,Replacement,2019-05,63429,user_supplied
+13g Metal,Replacement,2019-06,58360,user_supplied
+13g Metal,Replacement,2019-07,61180,user_supplied
+13g Metal,Replacement,2019-08,59981,user_supplied
+13g Metal,Replacement,2019-09,68581,user_supplied
+13g Metal,Replacement,2019-10,77848,user_supplied
+13g Metal,Replacement,2019-11,62699,user_supplied
+13g Metal,Replacement,2019-12,74784,user_supplied
+13g Metal,Replacement,2020-01,62702,user_supplied
+13g Metal,Replacement,2020-02,66497,user_supplied
+13g Metal,Replacement,2020-03,57964,synthetic_overlay
+13g Metal,Replacement,2020-04,48092,synthetic_overlay
+13g Metal,Replacement,2020-05,44907,synthetic_overlay
+13g Metal,Replacement,2020-06,45965,synthetic_overlay
+13g Metal,Replacement,2020-07,48906,synthetic_overlay
+13g Metal,Replacement,2020-08,59952,synthetic_overlay
+13g Metal,Replacement,2020-09,65726,synthetic_overlay
+13g Metal,Replacement,2020-10,67368,synthetic_overlay
+13g Metal,Replacement,2020-11,65185,user_supplied
+13g Metal,Replacement,2020-12,69510,user_supplied
+13g Metal,Replacement,2021-01,63435,user_supplied
+13g Metal,Replacement,2021-02,70811,user_supplied
+13g Metal,Replacement,2021-03,65145,user_supplied
+13g Metal,Replacement,2021-04,62222,user_supplied
+13g Metal,Replacement,2021-05,64268,user_supplied
+13g Metal,Replacement,2021-06,76305,user_supplied
+13g Metal,Replacement,2021-07,66790,user_supplied
+13g Metal,Replacement,2021-08,69219,user_supplied
+13g Metal,Replacement,2021-09,72393,user_supplied
+13g Metal,Replacement,2021-10,72370,user_supplied
+13g Metal,Replacement,2021-11,72654,user_supplied
+13g Metal,Replacement,2021-12,75218,user_supplied
+13g Metal,Replacement,2022-01,73970,user_supplied
+13g Metal,Replacement,2022-02,72000,user_supplied
+13g Metal,Replacement,2022-03,61902,user_supplied
+13g Metal,Replacement,2022-04,64051,user_supplied
+13g Metal,Replacement,2022-05,56452,user_supplied
+13g Metal,Replacement,2022-06,58353,user_supplied
+13g Metal,Replacement,2022-07,61668,user_supplied
+13g Metal,Replacement,2022-08,65910,user_supplied
+13g Metal,Replacement,2022-09,69714,user_supplied
+13g Metal,Replacement,2022-10,71974,user_supplied
+13g Metal,Replacement,2022-11,81684,user_supplied
+13g Metal,Replacement,2022-12,79972,user_supplied
+13g Metal,Replacement,2023-01,67594,user_supplied
+13g Metal,Replacement,2023-02,68621,user_supplied
+13g Metal,Replacement,2023-03,70286,user_supplied
+13g Metal,Replacement,2023-04,68448,user_supplied
+13g Metal,Replacement,2023-05,58472,user_supplied
+13g Metal,Replacement,2023-06,68305,user_supplied
+13g Metal,Replacement,2023-07,70492,user_supplied
+13g Metal,Replacement,2023-08,74225,user_supplied
+13g Metal,Replacement,2023-09,77042,user_supplied
+13g Metal,Replacement,2023-10,74595,user_supplied
+13g Metal,Replacement,2023-11,71643,user_supplied
+13g Metal,Replacement,2023-12,75625,user_supplied
+13g Metal,Replacement,2024-01,75002,user_supplied
+13g Metal,Replacement,2024-02,75589,user_supplied
+13g Metal,Replacement,2024-03,80935,user_supplied
+13g Metal,Replacement,2024-04,67985,user_supplied
+13g Metal,Replacement,2024-05,73281,user_supplied
+13g Metal,Replacement,2024-06,79373,user_supplied
+13g Metal,Replacement,2024-07,76603,user_supplied
+13g Metal,Replacement,2024-08,76103,user_supplied
+13g Metal,Replacement,2024-09,71724,user_supplied
+13g Metal,Replacement,2024-10,78920,user_supplied
+13g Metal,Replacement,2024-11,72300,user_supplied
+13g Metal,Replacement,2024-12,73667,user_supplied
+18g Metal,New Account,2019-01,169063,user_supplied
+18g Metal,New Account,2019-02,163324,user_supplied
+18g Metal,New Account,2019-03,160531,user_supplied
+18g Metal,New Account,2019-04,135883,user_supplied
+18g Metal,New Account,2019-05,143531,user_supplied
+18g Metal,New Account,2019-06,146599,user_supplied
+18g Metal,New Account,2019-07,153996,user_supplied
+18g Metal,New Account,2019-08,158406,user_supplied
+18g Metal,New Account,2019-09,168521,user_supplied
+18g Metal,New Account,2019-10,170185,user_supplied
+18g Metal,New Account,2019-11,171303,user_supplied
+18g Metal,New Account,2019-12,169902,user_supplied
+18g Metal,New Account,2020-01,172745,user_supplied
+18g Metal,New Account,2020-02,170656,user_supplied
+18g Metal,New Account,2020-03,146441,synthetic_overlay
+18g Metal,New Account,2020-04,116886,synthetic_overlay
+18g Metal,New Account,2020-05,102019,synthetic_overlay
+18g Metal,New Account,2020-06,130368,synthetic_overlay
+18g Metal,New Account,2020-07,141808,synthetic_overlay
+18g Metal,New Account,2020-08,156526,synthetic_overlay
+18g Metal,New Account,2020-09,169436,synthetic_overlay
+18g Metal,New Account,2020-10,185023,synthetic_overlay
+18g Metal,New Account,2020-11,213453,user_supplied
+18g Metal,New Account,2020-12,200241,user_supplied
+18g Metal,New Account,2021-01,197922,user_supplied
+18g Metal,New Account,2021-02,208313,user_supplied
+18g Metal,New Account,2021-03,195373,user_supplied
+18g Metal,New Account,2021-04,204033,user_supplied
+18g Metal,New Account,2021-05,197910,user_supplied
+18g Metal,New Account,2021-06,174346,user_supplied
+18g Metal,New Account,2021-07,187248,user_supplied
+18g Metal,New Account,2021-08,202526,user_supplied
+18g Metal,New Account,2021-09,207512,user_supplied
+18g Metal,New Account,2021-10,231383,user_supplied
+18g Metal,New Account,2021-11,206881,user_supplied
+18g Metal,New Account,2021-12,219133,user_supplied
+18g Metal,New Account,2022-01,216219,user_supplied
+18g Metal,New Account,2022-02,200485,user_supplied
+18g Metal,New Account,2022-03,197482,user_supplied
+18g Metal,New Account,2022-04,187817,user_supplied
+18g Metal,New Account,2022-05,173978,user_supplied
+18g Metal,New Account,2022-06,136550,user_supplied
+18g Metal,New Account,2022-07,194047,user_supplied
+18g Metal,New Account,2022-08,195563,user_supplied
+18g Metal,New Account,2022-09,193268,user_supplied
+18g Metal,New Account,2022-10,225124,user_supplied
+18g Metal,New Account,2022-11,225932,user_supplied
+18g Metal,New Account,2022-12,237166,user_supplied
+18g Metal,New Account,2023-01,222844,user_supplied
+18g Metal,New Account,2023-02,220466,user_supplied
+18g Metal,New Account,2023-03,216580,user_supplied
+18g Metal,New Account,2023-04,222916,user_supplied
+18g Metal,New Account,2023-05,205979,user_supplied
+18g Metal,New Account,2023-06,200167,user_supplied
+18g Metal,New Account,2023-07,217964,user_supplied
+18g Metal,New Account,2023-08,218124,user_supplied
+18g Metal,New Account,2023-09,223050,user_supplied
+18g Metal,New Account,2023-10,238738,user_supplied
+18g Metal,New Account,2023-11,249844,user_supplied
+18g Metal,New Account,2023-12,235250,user_supplied
+18g Metal,New Account,2024-01,226796,user_supplied
+18g Metal,New Account,2024-02,225761,user_supplied
+18g Metal,New Account,2024-03,215024,user_supplied
+18g Metal,New Account,2024-04,215233,user_supplied
+18g Metal,New Account,2024-05,203729,user_supplied
+18g Metal,New Account,2024-06,205359,user_supplied
+18g Metal,New Account,2024-07,225503,user_supplied
+18g Metal,New Account,2024-08,238945,user_supplied
+18g Metal,New Account,2024-09,233349,user_supplied
+18g Metal,New Account,2024-10,242857,user_supplied
+18g Metal,New Account,2024-11,240439,user_supplied
+18g Metal,New Account,2024-12,248867,user_supplied
+18g Metal,Renewal,2019-01,141626,user_supplied
+18g Metal,Renewal,2019-02,148930,user_supplied
+18g Metal,Renewal,2019-03,134323,user_supplied
+18g Metal,Renewal,2019-04,127512,user_supplied
+18g Metal,Renewal,2019-05,132913,user_supplied
+18g Metal,Renewal,2019-06,129822,user_supplied
+18g Metal,Renewal,2019-07,132607,user_supplied
+18g Metal,Renewal,2019-08,131188,user_supplied
+18g Metal,Renewal,2019-09,142090,user_supplied
+18g Metal,Renewal,2019-10,145991,user_supplied
+18g Metal,Renewal,2019-11,160611,user_supplied
+18g Metal,Renewal,2019-12,150466,user_supplied
+18g Metal,Renewal,2020-01,155391,user_supplied
+18g Metal,Renewal,2020-02,150925,user_supplied
+18g Metal,Renewal,2020-03,139136,synthetic_overlay
+18g Metal,Renewal,2020-04,116986,synthetic_overlay
+18g Metal,Renewal,2020-05,111856,synthetic_overlay
+18g Metal,Renewal,2020-06,118909,synthetic_overlay
+18g Metal,Renewal,2020-07,127444,synthetic_overlay
+18g Metal,Renewal,2020-08,137110,synthetic_overlay
+18g Metal,Renewal,2020-09,159036,synthetic_overlay
+18g Metal,Renewal,2020-10,167381,synthetic_overlay
+18g Metal,Renewal,2020-11,176308,user_supplied
+18g Metal,Renewal,2020-12,181207,user_supplied
+18g Metal,Renewal,2021-01,183331,user_supplied
+18g Metal,Renewal,2021-02,177012,user_supplied
+18g Metal,Renewal,2021-03,166756,user_supplied
+18g Metal,Renewal,2021-04,179191,user_supplied
+18g Metal,Renewal,2021-05,164869,user_supplied
+18g Metal,Renewal,2021-06,156751,user_supplied
+18g Metal,Renewal,2021-07,160567,user_supplied
+18g Metal,Renewal,2021-08,163866,user_supplied
+18g Metal,Renewal,2021-09,183824,user_supplied
+18g Metal,Renewal,2021-10,184728,user_supplied
+18g Metal,Renewal,2021-11,180060,user_supplied
+18g Metal,Renewal,2021-12,196175,user_supplied
+18g Metal,Renewal,2022-01,177550,user_supplied
+18g Metal,Renewal,2022-02,186644,user_supplied
+18g Metal,Renewal,2022-03,164478,user_supplied
+18g Metal,Renewal,2022-04,162304,user_supplied
+18g Metal,Renewal,2022-05,162247,user_supplied
+18g Metal,Renewal,2022-06,124787,user_supplied
+18g Metal,Renewal,2022-07,167727,user_supplied
+18g Metal,Renewal,2022-08,181468,user_supplied
+18g Metal,Renewal,2022-09,176899,user_supplied
+18g Metal,Renewal,2022-10,196075,user_supplied
+18g Metal,Renewal,2022-11,201941,user_supplied
+18g Metal,Renewal,2022-12,204836,user_supplied
+18g Metal,Renewal,2023-01,213478,user_supplied
+18g Metal,Renewal,2023-02,197203,user_supplied
+18g Metal,Renewal,2023-03,191007,user_supplied
+18g Metal,Renewal,2023-04,182238,user_supplied
+18g Metal,Renewal,2023-05,182538,user_supplied
+18g Metal,Renewal,2023-06,178401,user_supplied
+18g Metal,Renewal,2023-07,199786,user_supplied
+18g Metal,Renewal,2023-08,185676,user_supplied
+18g Metal,Renewal,2023-09,201067,user_supplied
+18g Metal,Renewal,2023-10,200853,user_supplied
+18g Metal,Renewal,2023-11,204757,user_supplied
+18g Metal,Renewal,2023-12,204445,user_supplied
+18g Metal,Renewal,2024-01,199636,user_supplied
+18g Metal,Renewal,2024-02,200102,user_supplied
+18g Metal,Renewal,2024-03,189064,user_supplied
+18g Metal,Renewal,2024-04,184010,user_supplied
+18g Metal,Renewal,2024-05,179874,user_supplied
+18g Metal,Renewal,2024-06,182965,user_supplied
+18g Metal,Renewal,2024-07,190228,user_supplied
+18g Metal,Renewal,2024-08,200872,user_supplied
+18g Metal,Renewal,2024-09,205045,user_supplied
+18g Metal,Renewal,2024-10,216364,user_supplied
+18g Metal,Renewal,2024-11,206736,user_supplied
+18g Metal,Renewal,2024-12,222670,user_supplied
+18g Metal,Replacement,2019-01,80168,user_supplied
+18g Metal,Replacement,2019-02,92556,user_supplied
+18g Metal,Replacement,2019-03,74511,user_supplied
+18g Metal,Replacement,2019-04,72281,user_supplied
+18g Metal,Replacement,2019-05,74416,user_supplied
+18g Metal,Replacement,2019-06,79399,user_supplied
+18g Metal,Replacement,2019-07,72300,user_supplied
+18g Metal,Replacement,2019-08,81298,user_supplied
+18g Metal,Replacement,2019-09,79758,user_supplied
+18g Metal,Replacement,2019-10,88716,user_supplied
+18g Metal,Replacement,2019-11,91618,user_supplied
+18g Metal,Replacement,2019-12,81851,user_supplied
+18g Metal,Replacement,2020-01,93930,user_supplied
+18g Metal,Replacement,2020-02,79572,user_supplied
+18g Metal,Replacement,2020-03,85248,synthetic_overlay
+18g Metal,Replacement,2020-04,70299,synthetic_overlay
+18g Metal,Replacement,2020-05,63762,synthetic_overlay
+18g Metal,Replacement,2020-06,63953,synthetic_overlay
+18g Metal,Replacement,2020-07,77410,synthetic_overlay
+18g Metal,Replacement,2020-08,77401,synthetic_overlay
+18g Metal,Replacement,2020-09,94449,synthetic_overlay
+18g Metal,Replacement,2020-10,101056,synthetic_overlay
+18g Metal,Replacement,2020-11,108180,user_supplied
+18g Metal,Replacement,2020-12,108561,user_supplied
+18g Metal,Replacement,2021-01,95450,user_supplied
+18g Metal,Replacement,2021-02,100210,user_supplied
+18g Metal,Replacement,2021-03,105131,user_supplied
+18g Metal,Replacement,2021-04,94967,user_supplied
+18g Metal,Replacement,2021-05,85577,user_supplied
+18g Metal,Replacement,2021-06,76472,user_supplied
+18g Metal,Replacement,2021-07,93686,user_supplied
+18g Metal,Replacement,2021-08,93789,user_supplied
+18g Metal,Replacement,2021-09,94743,user_supplied
+18g Metal,Replacement,2021-10,114022,user_supplied
+18g Metal,Replacement,2021-11,111932,user_supplied
+18g Metal,Replacement,2021-12,105914,user_supplied
+18g Metal,Replacement,2022-01,107173,user_supplied
+18g Metal,Replacement,2022-02,101258,user_supplied
+18g Metal,Replacement,2022-03,100367,user_supplied
+18g Metal,Replacement,2022-04,95429,user_supplied
+18g Metal,Replacement,2022-05,81701,user_supplied
+18g Metal,Replacement,2022-06,72671,user_supplied
+18g Metal,Replacement,2022-07,96989,user_supplied
+18g Metal,Replacement,2022-08,97508,user_supplied
+18g Metal,Replacement,2022-09,100663,user_supplied
+18g Metal,Replacement,2022-10,102969,user_supplied
+18g Metal,Replacement,2022-11,121959,user_supplied
+18g Metal,Replacement,2022-12,117552,user_supplied
+18g Metal,Replacement,2023-01,110111,user_supplied
+18g Metal,Replacement,2023-02,111771,user_supplied
+18g Metal,Replacement,2023-03,109240,user_supplied
+18g Metal,Replacement,2023-04,107564,user_supplied
+18g Metal,Replacement,2023-05,98918,user_supplied
+18g Metal,Replacement,2023-06,91452,user_supplied
+18g Metal,Replacement,2023-07,119203,user_supplied
+18g Metal,Replacement,2023-08,110004,user_supplied
+18g Metal,Replacement,2023-09,115482,user_supplied
+18g Metal,Replacement,2023-10,110414,user_supplied
+18g Metal,Replacement,2023-11,111762,user_supplied
+18g Metal,Replacement,2023-12,116061,user_supplied
+18g Metal,Replacement,2024-01,116601,user_supplied
+18g Metal,Replacement,2024-02,121063,user_supplied
+18g Metal,Replacement,2024-03,98325,user_supplied
+18g Metal,Replacement,2024-04,112619,user_supplied
+18g Metal,Replacement,2024-05,111604,user_supplied
+18g Metal,Replacement,2024-06,110137,user_supplied
+18g Metal,Replacement,2024-07,101464,user_supplied
+18g Metal,Replacement,2024-08,113288,user_supplied
+18g Metal,Replacement,2024-09,113455,user_supplied
+18g Metal,Replacement,2024-10,109617,user_supplied
+18g Metal,Replacement,2024-11,128519,user_supplied
+18g Metal,Replacement,2024-12,113897,user_supplied
+18g Titanium,New Account,2019-01,463,user_supplied
+18g Titanium,New Account,2019-02,413,user_supplied
+18g Titanium,New Account,2019-03,415,user_supplied
+18g Titanium,New Account,2019-04,323,user_supplied
+18g Titanium,New Account,2019-05,369,user_supplied
+18g Titanium,New Account,2019-06,404,user_supplied
+18g Titanium,New Account,2019-07,387,user_supplied
+18g Titanium,New Account,2019-08,365,user_supplied
+18g Titanium,New Account,2019-09,403,user_supplied
+18g Titanium,New Account,2019-10,385,user_supplied
+18g Titanium,New Account,2019-11,409,user_supplied
+18g Titanium,New Account,2019-12,423,user_supplied
+18g Titanium,New Account,2020-01,454,user_supplied
+18g Titanium,New Account,2020-02,417,user_supplied
+18g Titanium,New Account,2020-03,343,synthetic_overlay
+18g Titanium,New Account,2020-04,285,synthetic_overlay
+18g Titanium,New Account,2020-05,264,synthetic_overlay
+18g Titanium,New Account,2020-06,338,synthetic_overlay
+18g Titanium,New Account,2020-07,365,synthetic_overlay
+18g Titanium,New Account,2020-08,374,synthetic_overlay
+18g Titanium,New Account,2020-09,395,synthetic_overlay
+18g Titanium,New Account,2020-10,430,synthetic_overlay
+18g Titanium,New Account,2020-11,434,user_supplied
+18g Titanium,New Account,2020-12,471,user_supplied
+18g Titanium,New Account,2021-01,468,user_supplied
+18g Titanium,New Account,2021-02,472,user_supplied
+18g Titanium,New Account,2021-03,435,user_supplied
+18g Titanium,New Account,2021-04,392,user_supplied
+18g Titanium,New Account,2021-05,351,user_supplied
+18g Titanium,New Account,2021-06,381,user_supplied
+18g Titanium,New Account,2021-07,394,user_supplied
+18g Titanium,New Account,2021-08,379,user_supplied
+18g Titanium,New Account,2021-09,391,user_supplied
+18g Titanium,New Account,2021-10,442,user_supplied
+18g Titanium,New Account,2021-11,467,user_supplied
+18g Titanium,New Account,2021-12,502,user_supplied
+18g Titanium,New Account,2022-01,459,user_supplied
+18g Titanium,New Account,2022-02,413,user_supplied
+18g Titanium,New Account,2022-03,466,user_supplied
+18g Titanium,New Account,2022-04,440,user_supplied
+18g Titanium,New Account,2022-05,399,user_supplied
+18g Titanium,New Account,2022-06,406,user_supplied
+18g Titanium,New Account,2022-07,450,user_supplied
+18g Titanium,New Account,2022-08,448,user_supplied
+18g Titanium,New Account,2022-09,468,user_supplied
+18g Titanium,New Account,2022-10,430,user_supplied
+18g Titanium,New Account,2022-11,482,user_supplied
+18g Titanium,New Account,2022-12,542,user_supplied
+18g Titanium,New Account,2023-01,481,user_supplied
+18g Titanium,New Account,2023-02,474,user_supplied
+18g Titanium,New Account,2023-03,465,user_supplied
+18g Titanium,New Account,2023-04,401,user_supplied
+18g Titanium,New Account,2023-05,423,user_supplied
+18g Titanium,New Account,2023-06,403,user_supplied
+18g Titanium,New Account,2023-07,447,user_supplied
+18g Titanium,New Account,2023-08,429,user_supplied
+18g Titanium,New Account,2023-09,457,user_supplied
+18g Titanium,New Account,2023-10,456,user_supplied
+18g Titanium,New Account,2023-11,525,user_supplied
+18g Titanium,New Account,2023-12,308,user_supplied
+18g Titanium,New Account,2024-01,508,user_supplied
+18g Titanium,New Account,2024-02,540,user_supplied
+18g Titanium,New Account,2024-03,484,user_supplied
+18g Titanium,New Account,2024-04,478,user_supplied
+18g Titanium,New Account,2024-05,475,user_supplied
+18g Titanium,New Account,2024-06,469,user_supplied
+18g Titanium,New Account,2024-07,478,user_supplied
+18g Titanium,New Account,2024-08,499,user_supplied
+18g Titanium,New Account,2024-09,507,user_supplied
+18g Titanium,New Account,2024-10,500,user_supplied
+18g Titanium,New Account,2024-11,519,user_supplied
+18g Titanium,New Account,2024-12,512,user_supplied
+18g Titanium,Renewal,2019-01,416,user_supplied
+18g Titanium,Renewal,2019-02,384,user_supplied
+18g Titanium,Renewal,2019-03,343,user_supplied
+18g Titanium,Renewal,2019-04,305,user_supplied
+18g Titanium,Renewal,2019-05,299,user_supplied
+18g Titanium,Renewal,2019-06,335,user_supplied
+18g Titanium,Renewal,2019-07,326,user_supplied
+18g Titanium,Renewal,2019-08,312,user_supplied
+18g Titanium,Renewal,2019-09,345,user_supplied
+18g Titanium,Renewal,2019-10,366,user_supplied
+18g Titanium,Renewal,2019-11,358,user_supplied
+18g Titanium,Renewal,2019-12,388,user_supplied
+18g Titanium,Renewal,2020-01,365,user_supplied
+18g Titanium,Renewal,2020-02,365,user_supplied
+18g Titanium,Renewal,2020-03,311,synthetic_overlay
+18g Titanium,Renewal,2020-04,301,synthetic_overlay
+18g Titanium,Renewal,2020-05,270,synthetic_overlay
+18g Titanium,Renewal,2020-06,321,synthetic_overlay
+18g Titanium,Renewal,2020-07,321,synthetic_overlay
+18g Titanium,Renewal,2020-08,324,synthetic_overlay
+18g Titanium,Renewal,2020-09,351,synthetic_overlay
+18g Titanium,Renewal,2020-10,376,synthetic_overlay
+18g Titanium,Renewal,2020-11,370,user_supplied
+18g Titanium,Renewal,2020-12,397,user_supplied
+18g Titanium,Renewal,2021-01,413,user_supplied
+18g Titanium,Renewal,2021-02,402,user_supplied
+18g Titanium,Renewal,2021-03,383,user_supplied
+18g Titanium,Renewal,2021-04,358,user_supplied
+18g Titanium,Renewal,2021-05,307,user_supplied
+18g Titanium,Renewal,2021-06,323,user_supplied
+18g Titanium,Renewal,2021-07,338,user_supplied
+18g Titanium,Renewal,2021-08,331,user_supplied
+18g Titanium,Renewal,2021-09,355,user_supplied
+18g Titanium,Renewal,2021-10,375,user_supplied
+18g Titanium,Renewal,2021-11,386,user_supplied
+18g Titanium,Renewal,2021-12,442,user_supplied
+18g Titanium,Renewal,2022-01,411,user_supplied
+18g Titanium,Renewal,2022-02,347,user_supplied
+18g Titanium,Renewal,2022-03,420,user_supplied
+18g Titanium,Renewal,2022-04,359,user_supplied
+18g Titanium,Renewal,2022-05,340,user_supplied
+18g Titanium,Renewal,2022-06,356,user_supplied
+18g Titanium,Renewal,2022-07,379,user_supplied
+18g Titanium,Renewal,2022-08,404,user_supplied
+18g Titanium,Renewal,2022-09,383,user_supplied
+18g Titanium,Renewal,2022-10,396,user_supplied
+18g Titanium,Renewal,2022-11,421,user_supplied
+18g Titanium,Renewal,2022-12,447,user_supplied
+18g Titanium,Renewal,2023-01,411,user_supplied
+18g Titanium,Renewal,2023-02,404,user_supplied
+18g Titanium,Renewal,2023-03,416,user_supplied
+18g Titanium,Renewal,2023-04,351,user_supplied
+18g Titanium,Renewal,2023-05,364,user_supplied
+18g Titanium,Renewal,2023-06,363,user_supplied
+18g Titanium,Renewal,2023-07,375,user_supplied
+18g Titanium,Renewal,2023-08,361,user_supplied
+18g Titanium,Renewal,2023-09,394,user_supplied
+18g Titanium,Renewal,2023-10,396,user_supplied
+18g Titanium,Renewal,2023-11,447,user_supplied
+18g Titanium,Renewal,2023-12,269,user_supplied
+18g Titanium,Renewal,2024-01,428,user_supplied
+18g Titanium,Renewal,2024-02,481,user_supplied
+18g Titanium,Renewal,2024-03,429,user_supplied
+18g Titanium,Renewal,2024-04,408,user_supplied
+18g Titanium,Renewal,2024-05,392,user_supplied
+18g Titanium,Renewal,2024-06,421,user_supplied
+18g Titanium,Renewal,2024-07,401,user_supplied
+18g Titanium,Renewal,2024-08,444,user_supplied
+18g Titanium,Renewal,2024-09,443,user_supplied
+18g Titanium,Renewal,2024-10,463,user_supplied
+18g Titanium,Renewal,2024-11,437,user_supplied
+18g Titanium,Renewal,2024-12,475,user_supplied
+18g Titanium,Replacement,2019-01,210,user_supplied
+18g Titanium,Replacement,2019-02,198,user_supplied
+18g Titanium,Replacement,2019-03,188,user_supplied
+18g Titanium,Replacement,2019-04,183,user_supplied
+18g Titanium,Replacement,2019-05,168,user_supplied
+18g Titanium,Replacement,2019-06,189,user_supplied
+18g Titanium,Replacement,2019-07,175,user_supplied
+18g Titanium,Replacement,2019-08,207,user_supplied
+18g Titanium,Replacement,2019-09,204,user_supplied
+18g Titanium,Replacement,2019-10,219,user_supplied
+18g Titanium,Replacement,2019-11,213,user_supplied
+18g Titanium,Replacement,2019-12,218,user_supplied
+18g Titanium,Replacement,2020-01,223,user_supplied
+18g Titanium,Replacement,2020-02,196,user_supplied
+18g Titanium,Replacement,2020-03,189,synthetic_overlay
+18g Titanium,Replacement,2020-04,162,synthetic_overlay
+18g Titanium,Replacement,2020-05,157,synthetic_overlay
+18g Titanium,Replacement,2020-06,188,synthetic_overlay
+18g Titanium,Replacement,2020-07,196,synthetic_overlay
+18g Titanium,Replacement,2020-08,197,synthetic_overlay
+18g Titanium,Replacement,2020-09,226,synthetic_overlay
+18g Titanium,Replacement,2020-10,188,synthetic_overlay
+18g Titanium,Replacement,2020-11,228,user_supplied
+18g Titanium,Replacement,2020-12,245,user_supplied
+18g Titanium,Replacement,2021-01,208,user_supplied
+18g Titanium,Replacement,2021-02,244,user_supplied
+18g Titanium,Replacement,2021-03,223,user_supplied
+18g Titanium,Replacement,2021-04,190,user_supplied
+18g Titanium,Replacement,2021-05,174,user_supplied
+18g Titanium,Replacement,2021-06,172,user_supplied
+18g Titanium,Replacement,2021-07,192,user_supplied
+18g Titanium,Replacement,2021-08,205,user_supplied
+18g Titanium,Replacement,2021-09,211,user_supplied
+18g Titanium,Replacement,2021-10,245,user_supplied
+18g Titanium,Replacement,2021-11,252,user_supplied
+18g Titanium,Replacement,2021-12,226,user_supplied
+18g Titanium,Replacement,2022-01,244,user_supplied
+18g Titanium,Replacement,2022-02,218,user_supplied
+18g Titanium,Replacement,2022-03,215,user_supplied
+18g Titanium,Replacement,2022-04,220,user_supplied
+18g Titanium,Replacement,2022-05,202,user_supplied
+18g Titanium,Replacement,2022-06,215,user_supplied
+18g Titanium,Replacement,2022-07,235,user_supplied
+18g Titanium,Replacement,2022-08,245,user_supplied
+18g Titanium,Replacement,2022-09,222,user_supplied
+18g Titanium,Replacement,2022-10,201,user_supplied
+18g Titanium,Replacement,2022-11,245,user_supplied
+18g Titanium,Replacement,2022-12,234,user_supplied
+18g Titanium,Replacement,2023-01,241,user_supplied
+18g Titanium,Replacement,2023-02,209,user_supplied
+18g Titanium,Replacement,2023-03,218,user_supplied
+18g Titanium,Replacement,2023-04,194,user_supplied
+18g Titanium,Replacement,2023-05,203,user_supplied
+18g Titanium,Replacement,2023-06,202,user_supplied
+18g Titanium,Replacement,2023-07,235,user_supplied
+18g Titanium,Replacement,2023-08,207,user_supplied
+18g Titanium,Replacement,2023-09,210,user_supplied
+18g Titanium,Replacement,2023-10,231,user_supplied
+18g Titanium,Replacement,2023-11,241,user_supplied
+18g Titanium,Replacement,2023-12,158,user_supplied
+18g Titanium,Replacement,2024-01,265,user_supplied
+18g Titanium,Replacement,2024-02,255,user_supplied
+18g Titanium,Replacement,2024-03,254,user_supplied
+18g Titanium,Replacement,2024-04,229,user_supplied
+18g Titanium,Replacement,2024-05,257,user_supplied
+18g Titanium,Replacement,2024-06,232,user_supplied
+18g Titanium,Replacement,2024-07,244,user_supplied
+18g Titanium,Replacement,2024-08,247,user_supplied
+18g Titanium,Replacement,2024-09,259,user_supplied
+18g Titanium,Replacement,2024-10,272,user_supplied
+18g Titanium,Replacement,2024-11,278,user_supplied
+18g Titanium,Replacement,2024-12,256,user_supplied
+PVC Plastic,New Account,2019-01,196597,user_supplied
+PVC Plastic,New Account,2019-02,216729,user_supplied
+PVC Plastic,New Account,2019-03,187992,user_supplied
+PVC Plastic,New Account,2019-04,195644,user_supplied
+PVC Plastic,New Account,2019-05,170837,user_supplied
+PVC Plastic,New Account,2019-06,181934,user_supplied
+PVC Plastic,New Account,2019-07,189373,user_supplied
+PVC Plastic,New Account,2019-08,198007,user_supplied
+PVC Plastic,New Account,2019-09,205006,user_supplied
+PVC Plastic,New Account,2019-10,196692,user_supplied
+PVC Plastic,New Account,2019-11,188297,user_supplied
+PVC Plastic,New Account,2019-12,206724,user_supplied
+PVC Plastic,New Account,2020-01,202971,user_supplied
+PVC Plastic,New Account,2020-02,199603,user_supplied
+PVC Plastic,New Account,2020-03,159634,synthetic_overlay
+PVC Plastic,New Account,2020-04,109938,synthetic_overlay
+PVC Plastic,New Account,2020-05,97676,synthetic_overlay
+PVC Plastic,New Account,2020-06,99824,synthetic_overlay
+PVC Plastic,New Account,2020-07,126346,synthetic_overlay
+PVC Plastic,New Account,2020-08,163588,synthetic_overlay
+PVC Plastic,New Account,2020-09,161119,synthetic_overlay
+PVC Plastic,New Account,2020-10,192906,synthetic_overlay
+PVC Plastic,New Account,2020-11,203493,user_supplied
+PVC Plastic,New Account,2020-12,193004,user_supplied
+PVC Plastic,New Account,2021-01,199716,user_supplied
+PVC Plastic,New Account,2021-02,196548,user_supplied
+PVC Plastic,New Account,2021-03,188696,user_supplied
+PVC Plastic,New Account,2021-04,178375,user_supplied
+PVC Plastic,New Account,2021-05,166686,user_supplied
+PVC Plastic,New Account,2021-06,165298,user_supplied
+PVC Plastic,New Account,2021-07,158156,user_supplied
+PVC Plastic,New Account,2021-08,154315,user_supplied
+PVC Plastic,New Account,2021-09,165802,user_supplied
+PVC Plastic,New Account,2021-10,187258,user_supplied
+PVC Plastic,New Account,2021-11,185311,user_supplied
+PVC Plastic,New Account,2021-12,203810,user_supplied
+PVC Plastic,New Account,2022-01,191495,user_supplied
+PVC Plastic,New Account,2022-02,190711,user_supplied
+PVC Plastic,New Account,2022-03,186335,user_supplied
+PVC Plastic,New Account,2022-04,159662,user_supplied
+PVC Plastic,New Account,2022-05,166370,user_supplied
+PVC Plastic,New Account,2022-06,159145,user_supplied
+PVC Plastic,New Account,2022-07,179698,user_supplied
+PVC Plastic,New Account,2022-08,174315,user_supplied
+PVC Plastic,New Account,2022-09,179945,user_supplied
+PVC Plastic,New Account,2022-10,182713,user_supplied
+PVC Plastic,New Account,2022-11,196877,user_supplied
+PVC Plastic,New Account,2022-12,193385,user_supplied
+PVC Plastic,New Account,2023-01,174783,user_supplied
+PVC Plastic,New Account,2023-02,174148,user_supplied
+PVC Plastic,New Account,2023-03,170648,user_supplied
+PVC Plastic,New Account,2023-04,148608,user_supplied
+PVC Plastic,New Account,2023-05,150346,user_supplied
+PVC Plastic,New Account,2023-06,172782,user_supplied
+PVC Plastic,New Account,2023-07,155760,user_supplied
+PVC Plastic,New Account,2023-08,162536,user_supplied
+PVC Plastic,New Account,2023-09,153568,user_supplied
+PVC Plastic,New Account,2023-10,165061,user_supplied
+PVC Plastic,New Account,2023-11,173660,user_supplied
+PVC Plastic,New Account,2023-12,178628,user_supplied
+PVC Plastic,New Account,2024-01,169859,user_supplied
+PVC Plastic,New Account,2024-02,179520,user_supplied
+PVC Plastic,New Account,2024-03,164296,user_supplied
+PVC Plastic,New Account,2024-04,156799,user_supplied
+PVC Plastic,New Account,2024-05,144298,user_supplied
+PVC Plastic,New Account,2024-06,156334,user_supplied
+PVC Plastic,New Account,2024-07,143486,user_supplied
+PVC Plastic,New Account,2024-08,142478,user_supplied
+PVC Plastic,New Account,2024-09,161969,user_supplied
+PVC Plastic,New Account,2024-10,171213,user_supplied
+PVC Plastic,New Account,2024-11,186859,user_supplied
+PVC Plastic,New Account,2024-12,187371,user_supplied
+PVC Plastic,Renewal,2019-01,172584,user_supplied
+PVC Plastic,Renewal,2019-02,179437,user_supplied
+PVC Plastic,Renewal,2019-03,168408,user_supplied
+PVC Plastic,Renewal,2019-04,177894,user_supplied
+PVC Plastic,Renewal,2019-05,159849,user_supplied
+PVC Plastic,Renewal,2019-06,162090,user_supplied
+PVC Plastic,Renewal,2019-07,163885,user_supplied
+PVC Plastic,Renewal,2019-08,163618,user_supplied
+PVC Plastic,Renewal,2019-09,175240,user_supplied
+PVC Plastic,Renewal,2019-10,175904,user_supplied
+PVC Plastic,Renewal,2019-11,181005,user_supplied
+PVC Plastic,Renewal,2019-12,178093,user_supplied
+PVC Plastic,Renewal,2020-01,190711,user_supplied
+PVC Plastic,Renewal,2020-02,179696,user_supplied
+PVC Plastic,Renewal,2020-03,147291,synthetic_overlay
+PVC Plastic,Renewal,2020-04,113432,synthetic_overlay
+PVC Plastic,Renewal,2020-05,112596,synthetic_overlay
+PVC Plastic,Renewal,2020-06,103653,synthetic_overlay
+PVC Plastic,Renewal,2020-07,123391,synthetic_overlay
+PVC Plastic,Renewal,2020-08,144445,synthetic_overlay
+PVC Plastic,Renewal,2020-09,153655,synthetic_overlay
+PVC Plastic,Renewal,2020-10,164695,synthetic_overlay
+PVC Plastic,Renewal,2020-11,174927,user_supplied
+PVC Plastic,Renewal,2020-12,169955,user_supplied
+PVC Plastic,Renewal,2021-01,174868,user_supplied
+PVC Plastic,Renewal,2021-02,177891,user_supplied
+PVC Plastic,Renewal,2021-03,169869,user_supplied
+PVC Plastic,Renewal,2021-04,160020,user_supplied
+PVC Plastic,Renewal,2021-05,140454,user_supplied
+PVC Plastic,Renewal,2021-06,137145,user_supplied
+PVC Plastic,Renewal,2021-07,141876,user_supplied
+PVC Plastic,Renewal,2021-08,132674,user_supplied
+PVC Plastic,Renewal,2021-09,143690,user_supplied
+PVC Plastic,Renewal,2021-10,150538,user_supplied
+PVC Plastic,Renewal,2021-11,167264,user_supplied
+PVC Plastic,Renewal,2021-12,174006,user_supplied
+PVC Plastic,Renewal,2022-01,172823,user_supplied
+PVC Plastic,Renewal,2022-02,164394,user_supplied
+PVC Plastic,Renewal,2022-03,159560,user_supplied
+PVC Plastic,Renewal,2022-04,149788,user_supplied
+PVC Plastic,Renewal,2022-05,136035,user_supplied
+PVC Plastic,Renewal,2022-06,138540,user_supplied
+PVC Plastic,Renewal,2022-07,149317,user_supplied
+PVC Plastic,Renewal,2022-08,148057,user_supplied
+PVC Plastic,Renewal,2022-09,158527,user_supplied
+PVC Plastic,Renewal,2022-10,150089,user_supplied
+PVC Plastic,Renewal,2022-11,175586,user_supplied
+PVC Plastic,Renewal,2022-12,160465,user_supplied
+PVC Plastic,Renewal,2023-01,161808,user_supplied
+PVC Plastic,Renewal,2023-02,159529,user_supplied
+PVC Plastic,Renewal,2023-03,152790,user_supplied
+PVC Plastic,Renewal,2023-04,130413,user_supplied
+PVC Plastic,Renewal,2023-05,128542,user_supplied
+PVC Plastic,Renewal,2023-06,141799,user_supplied
+PVC Plastic,Renewal,2023-07,129867,user_supplied
+PVC Plastic,Renewal,2023-08,138050,user_supplied
+PVC Plastic,Renewal,2023-09,136229,user_supplied
+PVC Plastic,Renewal,2023-10,141984,user_supplied
+PVC Plastic,Renewal,2023-11,158475,user_supplied
+PVC Plastic,Renewal,2023-12,161396,user_supplied
+PVC Plastic,Renewal,2024-01,146487,user_supplied
+PVC Plastic,Renewal,2024-02,147998,user_supplied
+PVC Plastic,Renewal,2024-03,148992,user_supplied
+PVC Plastic,Renewal,2024-04,129978,user_supplied
+PVC Plastic,Renewal,2024-05,125127,user_supplied
+PVC Plastic,Renewal,2024-06,128172,user_supplied
+PVC Plastic,Renewal,2024-07,130986,user_supplied
+PVC Plastic,Renewal,2024-08,132531,user_supplied
+PVC Plastic,Renewal,2024-09,133972,user_supplied
+PVC Plastic,Renewal,2024-10,153870,user_supplied
+PVC Plastic,Renewal,2024-11,155499,user_supplied
+PVC Plastic,Renewal,2024-12,167347,user_supplied
+PVC Plastic,Replacement,2019-01,109003,user_supplied
+PVC Plastic,Replacement,2019-02,95746,user_supplied
+PVC Plastic,Replacement,2019-03,91671,user_supplied
+PVC Plastic,Replacement,2019-04,98105,user_supplied
+PVC Plastic,Replacement,2019-05,84040,user_supplied
+PVC Plastic,Replacement,2019-06,94884,user_supplied
+PVC Plastic,Replacement,2019-07,86896,user_supplied
+PVC Plastic,Replacement,2019-08,96370,user_supplied
+PVC Plastic,Replacement,2019-09,99869,user_supplied
+PVC Plastic,Replacement,2019-10,97495,user_supplied
+PVC Plastic,Replacement,2019-11,92598,user_supplied
+PVC Plastic,Replacement,2019-12,103123,user_supplied
+PVC Plastic,Replacement,2020-01,116203,user_supplied
+PVC Plastic,Replacement,2020-02,105577,user_supplied
+PVC Plastic,Replacement,2020-03,90278,synthetic_overlay
+PVC Plastic,Replacement,2020-04,60710,synthetic_overlay
+PVC Plastic,Replacement,2020-05,59753,synthetic_overlay
+PVC Plastic,Replacement,2020-06,55095,synthetic_overlay
+PVC Plastic,Replacement,2020-07,68174,synthetic_overlay
+PVC Plastic,Replacement,2020-08,90434,synthetic_overlay
+PVC Plastic,Replacement,2020-09,90529,synthetic_overlay
+PVC Plastic,Replacement,2020-10,89015,synthetic_overlay
+PVC Plastic,Replacement,2020-11,99173,user_supplied
+PVC Plastic,Replacement,2020-12,106827,user_supplied
+PVC Plastic,Replacement,2021-01,104578,user_supplied
+PVC Plastic,Replacement,2021-02,101543,user_supplied
+PVC Plastic,Replacement,2021-03,92552,user_supplied
+PVC Plastic,Replacement,2021-04,86818,user_supplied
+PVC Plastic,Replacement,2021-05,77393,user_supplied
+PVC Plastic,Replacement,2021-06,87088,user_supplied
+PVC Plastic,Replacement,2021-07,82705,user_supplied
+PVC Plastic,Replacement,2021-08,79352,user_supplied
+PVC Plastic,Replacement,2021-09,77649,user_supplied
+PVC Plastic,Replacement,2021-10,97512,user_supplied
+PVC Plastic,Replacement,2021-11,96938,user_supplied
+PVC Plastic,Replacement,2021-12,102215,user_supplied
+PVC Plastic,Replacement,2022-01,85328,user_supplied
+PVC Plastic,Replacement,2022-02,98917,user_supplied
+PVC Plastic,Replacement,2022-03,87179,user_supplied
+PVC Plastic,Replacement,2022-04,76926,user_supplied
+PVC Plastic,Replacement,2022-05,86314,user_supplied
+PVC Plastic,Replacement,2022-06,74237,user_supplied
+PVC Plastic,Replacement,2022-07,84908,user_supplied
+PVC Plastic,Replacement,2022-08,85167,user_supplied
+PVC Plastic,Replacement,2022-09,90849,user_supplied
+PVC Plastic,Replacement,2022-10,79360,user_supplied
+PVC Plastic,Replacement,2022-11,93874,user_supplied
+PVC Plastic,Replacement,2022-12,87786,user_supplied
+PVC Plastic,Replacement,2023-01,96940,user_supplied
+PVC Plastic,Replacement,2023-02,82087,user_supplied
+PVC Plastic,Replacement,2023-03,78850,user_supplied
+PVC Plastic,Replacement,2023-04,72754,user_supplied
+PVC Plastic,Replacement,2023-05,75343,user_supplied
+PVC Plastic,Replacement,2023-06,76253,user_supplied
+PVC Plastic,Replacement,2023-07,78896,user_supplied
+PVC Plastic,Replacement,2023-08,82694,user_supplied
+PVC Plastic,Replacement,2023-09,71312,user_supplied
+PVC Plastic,Replacement,2023-10,78078,user_supplied
+PVC Plastic,Replacement,2023-11,92083,user_supplied
+PVC Plastic,Replacement,2023-12,94633,user_supplied
+PVC Plastic,Replacement,2024-01,81595,user_supplied
+PVC Plastic,Replacement,2024-02,87588,user_supplied
+PVC Plastic,Replacement,2024-03,89754,user_supplied
+PVC Plastic,Replacement,2024-04,75155,user_supplied
+PVC Plastic,Replacement,2024-05,80153,user_supplied
+PVC Plastic,Replacement,2024-06,70968,user_supplied
+PVC Plastic,Replacement,2024-07,77534,user_supplied
+PVC Plastic,Replacement,2024-08,66372,user_supplied
+PVC Plastic,Replacement,2024-09,70464,user_supplied
+PVC Plastic,Replacement,2024-10,85923,user_supplied
+PVC Plastic,Replacement,2024-11,92985,user_supplied
+PVC Plastic,Replacement,2024-12,92578,user_supplied

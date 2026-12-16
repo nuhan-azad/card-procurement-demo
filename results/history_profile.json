@@ -1,0 +1,496 @@
+{
+  "cards": {
+    "13g Metal": {
+      "annual": {
+        "2019": 3748424,
+        "2020": 3562534,
+        "2021": 4127126,
+        "2022": 4156238,
+        "2023": 4186377,
+        "2024": 4489243
+      },
+      "clipping": {
+        "max": 414895,
+        "max_is_round": false,
+        "max_repeats": 1,
+        "min": 212778,
+        "min_is_round": false,
+        "min_repeats": 1,
+        "months_at_max": [
+          "2022-11"
+        ],
+        "months_at_min": [
+          "2020-05"
+        ],
+        "possible_ceiling": false,
+        "possible_floor": false
+      },
+      "mean": 337083,
+      "mom_jumps_over_15pct": [
+        {
+          "change_pct": -19.7,
+          "month": "2020-04"
+        },
+        {
+          "change_pct": 15.8,
+          "month": "2020-07"
+        },
+        {
+          "change_pct": 22.4,
+          "month": "2021-06"
+        },
+        {
+          "change_pct": -15.4,
+          "month": "2021-07"
+        }
+      ],
+      "months": 72,
+      "outliers": [
+        {
+          "month": "2020-04",
+          "value": 231452,
+          "z": -3.85
+        },
+        {
+          "month": "2020-05",
+          "value": 212778,
+          "z": -5.62
+        },
+        {
+          "month": "2020-06",
+          "value": 226185,
+          "z": -4.77
+        },
+        {
+          "month": "2021-06",
+          "value": 389953,
+          "z": 4.98
+        }
+      ],
+      "pandemic_dip": {
+        "change_pct": -24.1,
+        "reference_mean": 315804,
+        "window": "2020-03 to 2020-06",
+        "window_mean": 239684
+      },
+      "repetition_share": 0.0,
+      "seasonal_index": {
+        "1": 1.043,
+        "2": 1.014,
+        "3": 0.973,
+        "4": 0.912,
+        "5": 0.926,
+        "6": 0.937,
+        "7": 0.937,
+        "8": 0.954,
+        "9": 1.032,
+        "10": 1.098,
+        "11": 1.09,
+        "12": 1.096
+      },
+      "seasonality_strength": 0.186,
+      "yoy": {
+        "2020": -0.0496,
+        "2021": 0.1585,
+        "2022": 0.0071,
+        "2023": 0.0073,
+        "2024": 0.0723
+      }
+    },
+    "18g Metal": {
+      "annual": {
+        "2019": 4800167,
+        "2020": 4911284,
+        "2021": 6021223,
+        "2022": 5967257,
+        "2023": 6697860,
+        "2024": 6778447
+      },
+      "clipping": {
+        "max": 613359,
+        "max_is_round": false,
+        "max_repeats": 1,
+        "min": 291008,
+        "min_is_round": false,
+        "min_repeats": 1,
+        "months_at_max": [
+          "2024-11"
+        ],
+        "months_at_min": [
+          "2020-05"
+        ],
+        "possible_ceiling": false,
+        "possible_floor": false
+      },
+      "mean": 488559,
+      "mom_jumps_over_15pct": [
+        {
+          "change_pct": -19.5,
+          "month": "2020-04"
+        },
+        {
+          "change_pct": -20.9,
+          "month": "2022-06"
+        },
+        {
+          "change_pct": 33.9,
+          "month": "2022-07"
+        }
+      ],
+      "months": 72,
+      "outliers": [
+        {
+          "month": "2020-04",
+          "value": 319795,
+          "z": -3.93
+        },
+        {
+          "month": "2020-05",
+          "value": 291008,
+          "z": -4.98
+        },
+        {
+          "month": "2020-11",
+          "value": 531924,
+          "z": 4.2
+        },
+        {
+          "month": "2022-06",
+          "value": 354236,
+          "z": -4.08
+        }
+      ],
+      "pandemic_dip": {
+        "change_pct": -21.2,
+        "reference_mean": 423050,
+        "window": "2020-03 to 2020-06",
+        "window_mean": 333166
+      },
+      "repetition_share": 0.0,
+      "seasonal_index": {
+        "1": 1.029,
+        "2": 1.028,
+        "3": 0.97,
+        "4": 0.942,
+        "5": 0.909,
+        "6": 0.876,
+        "7": 0.953,
+        "8": 0.974,
+        "9": 1.021,
+        "10": 1.08,
+        "11": 1.09,
+        "12": 1.094
+      },
+      "seasonality_strength": 0.218,
+      "yoy": {
+        "2020": 0.0231,
+        "2021": 0.226,
+        "2022": -0.009,
+        "2023": 0.1224,
+        "2024": 0.012
+      }
+    },
+    "18g Titanium": {
+      "annual": {
+        "2019": 11868,
+        "2020": 11635,
+        "2021": 12703,
+        "2022": 13438,
+        "2023": 12908,
+        "2024": 14970
+      },
+      "clipping": {
+        "max": 1321,
+        "max_is_round": false,
+        "max_repeats": 1,
+        "min": 729,
+        "min_is_round": false,
+        "min_repeats": 1,
+        "months_at_max": [
+          "2024-02"
+        ],
+        "months_at_min": [
+          "2020-05"
+        ],
+        "possible_ceiling": false,
+        "possible_floor": false
+      },
+      "mean": 1077,
+      "mom_jumps_over_15pct": [
+        {
+          "change_pct": -15.4,
+          "month": "2019-04"
+        },
+        {
+          "change_pct": 24.4,
+          "month": "2020-06"
+        },
+        {
+          "change_pct": 15.1,
+          "month": "2023-11"
+        },
+        {
+          "change_pct": -40.3,
+          "month": "2023-12"
+        },
+        {
+          "change_pct": 66.6,
+          "month": "2024-01"
+        }
+      ],
+      "months": 72,
+      "outliers": [
+        {
+          "month": "2020-05",
+          "value": 729,
+          "z": -3.51
+        },
+        {
+          "month": "2023-12",
+          "value": 772,
+          "z": -8.18
+        }
+      ],
+      "pandemic_dip": {
+        "change_pct": -12.2,
+        "reference_mean": 950,
+        "window": "2020-03 to 2020-06",
+        "window_mean": 834
+      },
+      "repetition_share": 0.139,
+      "seasonal_index": {
+        "1": 1.082,
+        "2": 1.048,
+        "3": 1.019,
+        "4": 0.904,
+        "5": 0.884,
+        "6": 0.926,
+        "7": 0.944,
+        "8": 0.956,
+        "9": 1.0,
+        "10": 1.025,
+        "11": 1.075,
+        "12": 1.107
+      },
+      "seasonality_strength": 0.223,
+      "yoy": {
+        "2020": -0.0196,
+        "2021": 0.0918,
+        "2022": 0.0579,
+        "2023": -0.0394,
+        "2024": 0.1597
+      }
+    },
+    "PVC Plastic": {
+      "annual": {
+        "2019": 5841749,
+        "2020": 4960617,
+        "2021": 5400175,
+        "2022": 5299213,
+        "2023": 4948375,
+        "2024": 4894572
+      },
+      "clipping": {
+        "max": 531490,
+        "max_is_round": false,
+        "max_repeats": 1,
+        "min": 271859,
+        "min_is_round": false,
+        "min_repeats": 1,
+        "months_at_max": [
+          "2020-01"
+        ],
+        "months_at_min": [
+          "2020-06"
+        ],
+        "possible_ceiling": false,
+        "possible_floor": false
+      },
+      "mean": 435343,
+      "mom_jumps_over_15pct": [
+        {
+          "change_pct": -16.0,
+          "month": "2020-03"
+        },
+        {
+          "change_pct": -27.9,
+          "month": "2020-04"
+        },
+        {
+          "change_pct": 23.2,
+          "month": "2020-07"
+        },
+        {
+          "change_pct": 23.9,
+          "month": "2020-08"
+        }
+      ],
+      "months": 72,
+      "outliers": [
+        {
+          "month": "2020-01",
+          "value": 531490,
+          "z": 3.58
+        },
+        {
+          "month": "2020-04",
+          "value": 304736,
+          "z": -5.17
+        },
+        {
+          "month": "2020-05",
+          "value": 285901,
+          "z": -5.65
+        },
+        {
+          "month": "2020-06",
+          "value": 271859,
+          "z": -6.66
+        }
+      ],
+      "pandemic_dip": {
+        "change_pct": -29.1,
+        "reference_mean": 453468,
+        "window": "2020-03 to 2020-06",
+        "window_mean": 321354
+      },
+      "repetition_share": 0.0,
+      "seasonal_index": {
+        "1": 1.084,
+        "2": 1.079,
+        "3": 1.021,
+        "4": 0.936,
+        "5": 0.903,
+        "6": 0.914,
+        "7": 0.925,
+        "8": 0.967,
+        "9": 0.981,
+        "10": 1.008,
+        "11": 1.082,
+        "12": 1.104
+      },
+      "seasonality_strength": 0.2,
+      "yoy": {
+        "2020": -0.1508,
+        "2021": 0.0886,
+        "2022": -0.0187,
+        "2023": -0.0662,
+        "2024": -0.0109
+      }
+    }
+  },
+  "pandemic_overlay_enabled": true,
+  "reasons_reconcile": {
+    "max_abs_diff": 0,
+    "rows_checked": 288,
+    "rows_mismatched": 0
+  },
+  "supplied_pandemic_dip": {
+    "13g Metal": {
+      "change_pct": -4.6,
+      "reference_mean": 315804,
+      "window": "2020-03 to 2020-06",
+      "window_mean": 301276
+    },
+    "18g Metal": {
+      "change_pct": -3.9,
+      "reference_mean": 423050,
+      "window": "2020-03 to 2020-06",
+      "window_mean": 406718
+    },
+    "18g Titanium": {
+      "change_pct": 4.4,
+      "reference_mean": 950,
+      "window": "2020-03 to 2020-06",
+      "window_mean": 992
+    },
+    "PVC Plastic": {
+      "change_pct": -8.6,
+      "reference_mean": 453468,
+      "window": "2020-03 to 2020-06",
+      "window_mean": 414598
+    }
+  },
+  "tier_coverage_2024_volume": [
+    {
+      "card": "13g Metal",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 20000,
+      "reference_annual_volume": 4489243,
+      "supplier": "Supplier A",
+      "tiers": 6,
+      "top_threshold": 6500000,
+      "volume_vs_top_threshold": 0.691
+    },
+    {
+      "card": "18g Metal",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 20000,
+      "reference_annual_volume": 6778447,
+      "supplier": "Supplier A",
+      "tiers": 6,
+      "top_threshold": 9000000,
+      "volume_vs_top_threshold": 0.753
+    },
+    {
+      "card": "18g Titanium",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 500,
+      "reference_annual_volume": 14970,
+      "supplier": "Supplier A",
+      "tiers": 6,
+      "top_threshold": 22000,
+      "volume_vs_top_threshold": 0.68
+    },
+    {
+      "card": "PVC Plastic",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 100000,
+      "reference_annual_volume": 4894572,
+      "supplier": "Supplier A",
+      "tiers": 7,
+      "top_threshold": 15000000,
+      "volume_vs_top_threshold": 0.326
+    },
+    {
+      "card": "13g Metal",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 10000,
+      "reference_annual_volume": 4489243,
+      "supplier": "Supplier B",
+      "tiers": 6,
+      "top_threshold": 6000000,
+      "volume_vs_top_threshold": 0.748
+    },
+    {
+      "card": "18g Metal",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 10000,
+      "reference_annual_volume": 6778447,
+      "supplier": "Supplier B",
+      "tiers": 6,
+      "top_threshold": 8000000,
+      "volume_vs_top_threshold": 0.847
+    },
+    {
+      "card": "18g Titanium",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 200,
+      "reference_annual_volume": 14970,
+      "supplier": "Supplier B",
+      "tiers": 6,
+      "top_threshold": 20000,
+      "volume_vs_top_threshold": 0.749
+    },
+    {
+      "card": "PVC Plastic",
+      "full_volume_reaches_top_tier": false,
+      "lowest_threshold": 50000,
+      "reference_annual_volume": 4894572,
+      "supplier": "Supplier B",
+      "tiers": 7,
+      "top_threshold": 15000000,
+      "volume_vs_top_threshold": 0.326
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Demand Scenario,Card Type,Demand Multiplier,Data Origin
+Base,PVC Plastic,1.0,synthetic
+Base,13g Metal,1.0,synthetic
+Base,18g Metal,1.0,synthetic
+Base,18g Titanium,1.0,synthetic
+Upside,PVC Plastic,1.15,synthetic
+Upside,13g Metal,1.15,synthetic
+Upside,18g Metal,1.15,synthetic
+Upside,18g Titanium,1.15,synthetic
+Downside,PVC Plastic,0.85,synthetic
+Downside,13g Metal,0.85,synthetic
+Downside,18g Metal,0.85,synthetic
+Downside,18g Titanium,0.85,synthetic

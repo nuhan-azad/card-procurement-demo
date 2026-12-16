@@ -1,0 +1,9 @@
+# Only what is needed to render the Quarto site from the committed results files.
+# The model and deployment code has its own requirements.txt.
+pandas>=3.0
+matplotlib>=3.10
+jupyter-core
+nbformat
+nbclient
+ipykernel
+jinja2

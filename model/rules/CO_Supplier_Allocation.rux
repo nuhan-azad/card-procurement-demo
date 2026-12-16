@@ -1,0 +1,21 @@
+# CO_Supplier_Allocation
+# Dimension order: CO_Procurement_Strategy, CO_Allocation_Scenario, CO_Card_Type, CO_Supplier, CO_Time, CO_Allocation_Measure
+# Preset scenarios are calculated from CO_Allocation_Scenario attributes. Lowest Price Rule and Custom stay
+# as input (STET), written by the optimizer in Phase 5.
+
+['Allocation Share'] = N:
+    IF( ATTRN('CO_Allocation_Scenario', !CO_Allocation_Scenario, 'Is Preset') = 1,
+        IF( ATTRN('CO_Time', !CO_Time, 'Is Horizon') = 1,
+            IF( ATTRN('CO_Supplier', !CO_Supplier, 'Is Primary') = 1,
+                ATTRN('CO_Allocation_Scenario', !CO_Allocation_Scenario, 'Primary Share'),
+                1 - ATTRN('CO_Allocation_Scenario', !CO_Allocation_Scenario, 'Primary Share') ),
+            0 ),
+        STET );
+
+['Within Share Bounds Flag'] = N:
+    IF( ATTRN('CO_Time', !CO_Time, 'Is Horizon') = 0,
+        0,
+        IF( ( ['Allocation Share'] >= DB('CO_Supply_Parameters', !CO_Supplier, !CO_Card_Type, 'Min Share') - 0.000001 ) &
+            ( ['Allocation Share'] <= DB('CO_Supply_Parameters', !CO_Supplier, !CO_Card_Type, 'Max Share') + 0.000001 ),
+            1,
+            0 ) );

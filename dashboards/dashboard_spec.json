@@ -1,0 +1,239 @@
+[
+  {
+    "page": 1,
+    "key": "executive_summary",
+    "title": "Executive summary",
+    "question": "How much does AI-Informed purchasing save, and how sure are we?",
+    "notes": [
+      "Headline is the cost saving. Working capital released is a separate tile beside it.",
+      "Show Base and Downside together; Base is a best case, Downside is a loss.",
+      "Say that most of the Base saving (87%) comes from the supplier split, not the forecast."
+    ],
+    "views": [
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_01_Headline_Saving",
+        "purpose": "Cost saving of AI-Informed against Traditional for all three scenarios side by side."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_01_Working_Capital",
+        "purpose": "Working capital released, shown beside the saving and never added into it."
+      }
+    ],
+    "kpis": [
+      "Cost saving, Base",
+      "Cost saving percent, Base",
+      "Working capital released, Base",
+      "Cost saving, Upside",
+      "Cost saving percent, Upside",
+      "Working capital released, Upside",
+      "Cost saving, Downside",
+      "Cost saving percent, Downside",
+      "Working capital released, Downside"
+    ]
+  },
+  {
+    "page": 2,
+    "key": "demand_forecast",
+    "title": "Demand forecast",
+    "question": "What demand do we plan for, and where does it come from?",
+    "notes": [
+      "Demand after 2024 comes only from native Planning Analytics forecasts.",
+      "Do not show forecast bands: the bound measures are empty, so uncertainty is unknown.",
+      "Multivariate runs well above history for 18g Metal and 18g Titanium; flag this."
+    ],
+    "views": [
+      {
+        "cube": "CO_Card_Demand",
+        "name": "CO_Dash_02_Annual_By_Version",
+        "purpose": "Annual card demand: history and every native forecast version."
+      },
+      {
+        "cube": "CO_Card_Demand",
+        "name": "CO_Dash_02_History_And_Approved_By_Card",
+        "purpose": "History and the approved native forecast per card, one continuous line each."
+      },
+      {
+        "cube": "CO_Card_Demand",
+        "name": "CO_Dash_02_Provenance_Check",
+        "purpose": "Provenance Code of the approved forecast (3 = native PA forecast) at leaf months."
+      }
+    ],
+    "kpis": [
+      "Approved forecast demand, 2025",
+      "Historical demand, 2024"
+    ]
+  },
+  {
+    "page": 3,
+    "key": "forecast_accuracy",
+    "title": "Forecast accuracy",
+    "question": "How good are the native forecasts against a simple yardstick?",
+    "notes": [
+      "'Seasonal Naive Benchmark' is a yardstick from Python, never a native forecast.",
+      "No native method beats the benchmark over 36 holdout months, except Univariate on 18g Titanium, which is modestly better.",
+      "Only backtest versions and the benchmark hold metrics; do not add empty forecast rows."
+    ],
+    "views": [
+      {
+        "cube": "CO_Forecast_Validation",
+        "name": "CO_Dash_03_Backtest_Metrics",
+        "purpose": "Backtest accuracy per card for the benchmark and both native methods."
+      },
+      {
+        "cube": "CO_Forecast_Validation",
+        "name": "CO_Dash_03_MASE_By_Version",
+        "purpose": "MASE per card and method. Below 1 beats a naive last-season forecast."
+      }
+    ],
+    "kpis": []
+  },
+  {
+    "page": 4,
+    "key": "supplier_allocation",
+    "title": "Supplier allocation and purchasing",
+    "question": "How is the volume split between suppliers, and what does it cost?",
+    "notes": [
+      "Allocation shares and unit prices are monthly values: never sum them over a year.",
+      "The supplier split is where most of the Base saving comes from.",
+      "Capacity and MOQ breach flags are empty or zero for the AI-Informed Base plan."
+    ],
+    "views": [
+      {
+        "cube": "CO_Supplier_Allocation",
+        "name": "CO_Dash_04_Share_By_Month",
+        "purpose": "Share of orders to each supplier by month and strategy for 18g Metal."
+      },
+      {
+        "cube": "CO_Procurement_Orders",
+        "name": "CO_Dash_04_Purchase_Cost_By_Year",
+        "purpose": "Purchase cost per supplier and year, Base demand, all cards."
+      },
+      {
+        "cube": "CO_Procurement_Orders",
+        "name": "CO_Dash_04_Order_Quantity_By_Year",
+        "purpose": "Cards ordered per supplier and year, Base demand, all cards."
+      },
+      {
+        "cube": "CO_Procurement_Orders",
+        "name": "CO_Dash_04_Unit_Price_December",
+        "purpose": "Unit price per supplier at each December. A price must not be summed over months."
+      }
+    ],
+    "kpis": []
+  },
+  {
+    "page": 5,
+    "key": "inventory",
+    "title": "Inventory",
+    "question": "How much stock do we hold, and do we still serve demand?",
+    "notes": [
+      "Inventory value uses the Reference Unit Value; show it with the working capital tile.",
+      "Working capital released is Traditional closing value minus strategy closing value."
+    ],
+    "views": [
+      {
+        "cube": "CO_Inventory_Planning",
+        "name": "CO_Dash_05_Ending_Inventory_Monthly",
+        "purpose": "Month-end inventory for each strategy, Base demand, all cards."
+      },
+      {
+        "cube": "CO_Inventory_Planning",
+        "name": "CO_Dash_05_Ending_Backorder_Monthly",
+        "purpose": "Month-end backorder for each strategy, Base demand, all cards."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_05_Inventory_KPIs",
+        "purpose": "Service level and inventory by strategy, Base demand, whole horizon."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_05_Inventory_By_Year",
+        "purpose": "Service level and inventory value per year for AI-Informed, Base demand."
+      }
+    ],
+    "kpis": [
+      "Service level, 2025"
+    ]
+  },
+  {
+    "page": 6,
+    "key": "cost_and_savings",
+    "title": "Cost and savings",
+    "question": "Where does the saving come from, and when does it arrive?",
+    "notes": [
+      "Cost saving is the headline. Net Savings includes inventory build and is a cash view.",
+      "Show the cash view in its own tile, labelled, never in place of the cost saving."
+    ],
+    "views": [
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_06_Cost_Breakdown",
+        "purpose": "Cost by category for each strategy, Base demand, whole horizon."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_06_Savings_By_Category",
+        "purpose": "Saving against Traditional by category; negative means a category costs more."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_06_Savings_By_Year",
+        "purpose": "Annual and running saving for AI-Informed, Base demand."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_06_Savings_By_Card",
+        "purpose": "Saving per card for AI-Informed, Base demand."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_06_Cumulative_Savings_Monthly",
+        "purpose": "Running saving by month for all three scenarios."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_06_Cash_View",
+        "purpose": "Cash view that includes the change in inventory. Not the headline."
+      }
+    ],
+    "kpis": [
+      "Cost per card fulfilled, AI-Informed Base",
+      "Total relevant cost, Traditional Base",
+      "Total relevant cost, AI-Informed Base"
+    ]
+  },
+  {
+    "page": 7,
+    "key": "scenarios_and_risk",
+    "title": "Scenarios and risk",
+    "question": "How does the answer change if demand turns out differently?",
+    "notes": [
+      "Always show Base beside Downside; Base is a best case and Downside loses money.",
+      "87% of the Base saving comes from the supplier split, 13% from forecast and safety stock.",
+      "The decomposition and sensitivity tables live in results/phase6/, not in a cube."
+    ],
+    "views": [
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_07_Saving_Percent_Matrix",
+        "purpose": "Saving percent for every strategy in every scenario."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_07_Saving_Matrix",
+        "purpose": "Saving in currency for every strategy in every scenario."
+      },
+      {
+        "cube": "CO_Scenario_Summary",
+        "name": "CO_Dash_07_Total_Cost_Matrix",
+        "purpose": "Total relevant cost for every strategy in every scenario."
+      }
+    ],
+    "kpis": [
+      "Share of Base saving from supplier split"
+    ]
+  }
+]

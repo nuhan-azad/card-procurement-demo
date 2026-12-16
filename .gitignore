@@ -1,0 +1,42 @@
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.cer
+*.crt
+credentials*
+secrets*
+config/environment.yaml
+
+# Logs
+*.log
+logs/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+
+# OS and IDE
+.DS_Store
+.vscode/
+.idea/
+
+# Generated local output (manifests are committed only from results/manifests/)
+results/*.tmp
+
+/.quarto/
+**/*.quarto_ipynb
+
+# Quarto site build output and caches
+_site/
+.quarto/
+/.jupyter_cache/
+*_files/

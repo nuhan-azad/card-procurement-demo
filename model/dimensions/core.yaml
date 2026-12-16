@@ -1,0 +1,87 @@
+# Project-owned dimensions with fixed membership. CO_Time is generated from config/synthetic.yaml
+# (see src/co_pa/model_defs.py). Measure dimensions are in measures.yaml.
+#
+# leaves:           leaf element names (numeric)
+# consolidations:   parent -> list of children (leaves or other consolidations), weight 1
+# attributes:       attribute name -> Numeric | String
+# attribute_values: element -> {attribute: value}
+#
+# CO_Card_Type leaves must equal `cards` in config/synthetic.yaml (checked by a test).
+
+dimensions:
+  - name: CO_Version
+    leaves:
+      - Historical Actual
+      - Univariate Forecast
+      - Multivariate Forecast
+      - Approved Forecast
+      - Manual Plan
+      - Backtest Univariate
+      - Backtest Multivariate
+      - Univariate Outlier Adjusted
+      - Seasonal Naive Benchmark
+      - Test Fixture Forecast
+      - CO_Driver_Combined
+    attributes:
+      Provenance: String
+    attribute_values:
+      Historical Actual: {Provenance: "Supplied history; rows labelled synthetic_overlay were changed by the labelled pandemic overlay"}
+      Univariate Forecast: {Provenance: "Native Planning Analytics univariate forecast"}
+      Multivariate Forecast: {Provenance: "Native Planning Analytics multivariate forecast"}
+      Approved Forecast: {Provenance: "Copy of the approved native Planning Analytics forecast"}
+      Manual Plan: {Provenance: "Manual assumption"}
+      Backtest Univariate: {Provenance: "Native univariate forecast from truncated history, compared with held-back actuals"}
+      Backtest Multivariate: {Provenance: "Native multivariate forecast from truncated history, compared with held-back actuals"}
+      Univariate Outlier Adjusted: {Provenance: "Native univariate forecast with the Adjust outliers option on; backtest and horizon months, kept apart from the unadjusted versions"}
+      Seasonal Naive Benchmark: {Provenance: "External Python benchmark, not a Planning Analytics forecast"}
+      Test Fixture Forecast: {Provenance: "External test fixture, not a Planning Analytics forecast"}
+      CO_Driver_Combined: {Provenance: "Concatenation of Historical Actual (2019-2024) and Univariate Forecast (2025-2032) in CO_Demand_Drivers for native multivariate forecasting"}
+
+  - name: CO_Card_Type
+    leaves: [PVC Plastic, 13g Metal, 18g Metal, 18g Titanium]
+    consolidations:
+      Plastic: [PVC Plastic]
+      Metal: [13g Metal, 18g Metal, 18g Titanium]
+      All Cards: [Plastic, Metal]
+
+  - name: CO_Demand_Driver
+    leaves: [New Account, Renewal, Replacement]
+
+  - name: CO_Supplier
+    leaves: [Supplier A, Supplier B]
+    consolidations:
+      All Suppliers: [Supplier A, Supplier B]
+    attributes:
+      Is Primary: Numeric
+    attribute_values:
+      Supplier A: {Is Primary: 1}
+      Supplier B: {Is Primary: 0}
+
+  - name: CO_Price_Tier
+    leaves: [Tier 1, Tier 2, Tier 3, Tier 4, Tier 5, Tier 6, Tier 7]
+
+  - name: CO_Procurement_Strategy
+    leaves: [Traditional Purchasing, Lowest Unit Price, AI-Informed Purchasing]
+    attributes:
+      Allocation Scenario: String
+    attribute_values:
+      Traditional Purchasing: {Allocation Scenario: Split 70-30}
+      Lowest Unit Price: {Allocation Scenario: Lowest Price Rule}
+      AI-Informed Purchasing: {Allocation Scenario: Custom}
+
+  - name: CO_Demand_Scenario
+    leaves: [Base, Upside, Downside]
+
+  - name: CO_Allocation_Scenario
+    leaves: [Split 50-50, Split 60-40, Split 70-30, Split 80-20, Split 90-10, Lowest Price Rule, Custom]
+    attributes:
+      Is Preset: Numeric
+      Primary Share: Numeric
+    attribute_values:
+      Split 50-50: {Is Preset: 1, Primary Share: 0.5}
+      Split 60-40: {Is Preset: 1, Primary Share: 0.6}
+      Split 70-30: {Is Preset: 1, Primary Share: 0.7}
+      Split 80-20: {Is Preset: 1, Primary Share: 0.8}
+      Split 90-10: {Is Preset: 1, Primary Share: 0.9}
+      Lowest Price Rule: {Is Preset: 0, Primary Share: 0}
+      Custom: {Is Preset: 0, Primary Share: 0}

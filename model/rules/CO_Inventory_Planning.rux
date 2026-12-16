@@ -1,0 +1,83 @@
+# CO_Inventory_Planning
+# Dimension order: CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Time, CO_Inventory_Measure
+# Monthly balance: Beginning + Receipts - Demand Fulfilled - Obsolescence = Ending. Shortages are carried as backorders.
+# Months outside the horizon are 0. 'Horizon Index' = 1 marks the first horizon month. No month or year appears here.
+
+['Realized Demand'] = N:
+    DB('CO_Card_Demand', 'Approved Forecast', !CO_Card_Type, !CO_Time, 'Demand Volume')
+    * DB('CO_Scenario_Assumptions', !CO_Demand_Scenario, !CO_Card_Type, 'Demand Multiplier');
+
+['Receipts'] = N:
+    DB('CO_Procurement_Orders', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type, 'All Suppliers', !CO_Time, 'Receipt Quantity');
+
+# Balance measures use ONE unqualified rule each. On the Planning Analytics engine a C: rule is ignored when an
+# N: rule exists for the same measure (verified on PA101, blocker B1), so the time roll-up cannot be a separate
+# C: statement. Branch order: time consolidation first (closing balances read the last horizon month, opening
+# balances the first, still at the requested card), then card consolidation (STET = sum of the cards), then the
+# monthly leaf balance. Quarters and years that hold no horizon month show 0.
+
+['Beginning Inventory'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'First Month') @= '',
+            0,
+            DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'First Month'), 'Beginning Inventory') ),
+    IF( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C',
+        STET,
+    IF( ATTRN('CO_Time', !CO_Time, 'Is Horizon') = 0,
+        0,
+        IF( ATTRN('CO_Time', !CO_Time, 'Horizon Index') = 1,
+            DB('CO_Inventory_Parameters', !CO_Card_Type, 'Initial Inventory'),
+            DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Lag 1'), 'Ending Inventory') ) ) ) );
+
+['Beginning Backorder'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'First Month') @= '',
+            0,
+            DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'First Month'), 'Beginning Backorder') ),
+    IF( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C',
+        STET,
+    IF( ATTRN('CO_Time', !CO_Time, 'Is Horizon') = 0,
+        0,
+        IF( ATTRN('CO_Time', !CO_Time, 'Horizon Index') = 1,
+            0,
+            DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Lag 1'), 'Ending Backorder') ) ) ) );
+
+['Demand Fulfilled'] = N:
+    MIN( ['Beginning Inventory'] + ['Receipts'], ['Realized Demand'] + ['Beginning Backorder'] );
+
+['Obsolescence Quantity'] = N:
+    DB('CO_Inventory_Parameters', !CO_Card_Type, 'Obsolescence Monthly Rate')
+    * ( ['Beginning Inventory'] + ['Receipts'] - ['Demand Fulfilled'] );
+
+['Ending Inventory'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'Last Month') @= '',
+            0,
+            DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Last Month'), 'Ending Inventory') ),
+    IF( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C',
+        STET,
+        ['Beginning Inventory'] + ['Receipts'] - ['Demand Fulfilled'] - ['Obsolescence Quantity'] ) );
+
+['Ending Backorder'] =
+    IF( DTYPE('CO_Time', !CO_Time) @= 'C',
+        IF( ATTRS('CO_Time', !CO_Time, 'Last Month') @= '',
+            0,
+            DB('CO_Inventory_Planning', !CO_Procurement_Strategy, !CO_Demand_Scenario, !CO_Allocation_Scenario, !CO_Card_Type,
+               ATTRS('CO_Time', !CO_Time, 'Last Month'), 'Ending Backorder') ),
+    IF( DTYPE('CO_Card_Type', !CO_Card_Type) @= 'C',
+        STET,
+        ['Realized Demand'] + ['Beginning Backorder'] - ['Demand Fulfilled'] ) );
+
+['Inventory Month Total'] = N:
+    ( ['Beginning Inventory'] + ['Ending Inventory'] ) / 2;
+
+# Time-weighted average: sum of month totals divided by the horizon months under the period.
+['Average Inventory'] =
+    IF( ATTRN('CO_Time', !CO_Time, 'Horizon Months') = 0,
+        0,
+        ['Inventory Month Total'] / ATTRN('CO_Time', !CO_Time, 'Horizon Months') );
