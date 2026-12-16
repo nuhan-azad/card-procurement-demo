@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>phase6_report – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#phase-6-report-financial-analysis" id="toc-phase-6-report-financial-analysis" class="nav-link active" data-scroll-target="#phase-6-report-financial-analysis">Phase 6 report: financial analysis</a>
+  <ul class="collapse">
+  <li><a href="#what-changed" id="toc-what-changed" class="nav-link" data-scroll-target="#what-changed">1. What changed</a></li>
+  <li><a href="#reconciliation" id="toc-reconciliation" class="nav-link" data-scroll-target="#reconciliation">2. Reconciliation</a></li>
+  <li><a href="#headline-results-all-cards-2025-to-2032" id="toc-headline-results-all-cards-2025-to-2032" class="nav-link" data-scroll-target="#headline-results-all-cards-2025-to-2032">3. Headline results (all cards, 2025 to 2032)</a></li>
+  <li><a href="#terminal-inventory-and-working-capital" id="toc-terminal-inventory-and-working-capital" class="nav-link" data-scroll-target="#terminal-inventory-and-working-capital">4. Terminal inventory and working capital</a></li>
+  <li><a href="#forecasting-benefit-versus-allocation-benefit" id="toc-forecasting-benefit-versus-allocation-benefit" class="nav-link" data-scroll-target="#forecasting-benefit-versus-allocation-benefit">5. Forecasting benefit versus allocation benefit</a></li>
+  <li><a href="#why-ai-informed-does-not-win-everywhere" id="toc-why-ai-informed-does-not-win-everywhere" class="nav-link" data-scroll-target="#why-ai-informed-does-not-win-everywhere">6. Why AI-Informed does not win everywhere</a></li>
+  <li><a href="#sensitivity-base-ai-saving-against-traditional" id="toc-sensitivity-base-ai-saving-against-traditional" class="nav-link" data-scroll-target="#sensitivity-base-ai-saving-against-traditional">7. Sensitivity (Base, AI saving against Traditional)</a></li>
+  <li><a href="#checks-run" id="toc-checks-run" class="nav-link" data-scroll-target="#checks-run">8. Checks run</a></li>
+  <li><a href="#decisions-and-open-points" id="toc-decisions-and-open-points" class="nav-link" data-scroll-target="#decisions-and-open-points">9. Decisions and open points</a></li>
+  <li><a href="#files" id="toc-files" class="nav-link" data-scroll-target="#files">10. Files</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="phase-6-report-financial-analysis" class="level1">
+<h1>Phase 6 report: financial analysis</h1>
+<p>Status: <strong>complete and validated on PA101.</strong> Savings, cumulative savings, inventory value, terminal treatment and working capital are in <code>CO_Scenario_Summary</code> and agree with an independent Python calculation on 8,910 cells. Definitions are in <a href="../docs/architecture.html"><code>architecture.md</code></a> section 11.</p>
+<section id="what-changed" class="level2">
+<h2 class="anchored" data-anchor-id="what-changed">1. What changed</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>CO_Summary_Measure</code></td>
+<td>17 elements added (existing ones untouched)</td>
+</tr>
+<tr class="even">
+<td><code>CO_Scenario_Summary</code> rules</td>
+<td>17 new measures, existing rules unchanged. One unqualified rule per measure</td>
+</tr>
+<tr class="odd">
+<td>Cubes 8 to 11</td>
+<td>No change to calculations. Only the comment on valuation in <code>CO_Procurement_Cost.rux</code></td>
+</tr>
+<tr class="even">
+<td>Data written</td>
+<td>None. Phase 6 only adds rules and a measure list; it writes no input cells</td>
+</tr>
+<tr class="odd">
+<td>Python</td>
+<td><code>src/co_pa/financials.py</code> (second implementation), small refactor <code>planner.strategy_policies</code> (no behaviour change)</td>
+</tr>
+<tr class="even">
+<td>Scripts</td>
+<td><code>scripts/analyze_phase6.py</code> (read only, writes <code>results/phase6/</code>), <code>scripts/validate_phase6.py</code> (read only)</td>
+</tr>
+<tr class="odd">
+<td>Tests</td>
+<td><code>tests/unit/test_phase6_financials.py</code> (18 tests). Suite: 200 passed</td>
+</tr>
+</tbody>
+</table>
+<p>New measures: <code>Purchase/Holding/Obsolescence/Shortage Savings</code>, <code>Cumulative Baseline Cost</code>, <code>Cumulative Savings vs Baseline</code>, <code>Cumulative Savings Percent</code>, <code>Opening/Ending/Average Inventory Value</code>, <code>Inventory Value Month Total</code> (helper), <code>Inventory Build Value</code>, <code>Total Cost Net of Inventory Build</code>, <code>Net Savings vs Baseline</code>, <code>Working Capital Released</code>, <code>Closing Working Capital Released</code>, <code>Cost per Card Fulfilled</code>.</p>
+</section>
+<section id="reconciliation" class="level2">
+<h2 class="anchored" data-anchor-id="reconciliation">2. Reconciliation</h2>
+<p><code>scripts/validate_phase6.py</code> reads the deployed cube and compares with <code>co_pa.financials</code>, which sits on the independent <code>reference.simulate_card</code>.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>22 measures x 3 strategies x 3 scenarios x 5 card levels x 9 periods (All Periods + 8 years) = 8,910 cells</td>
+<td>0 mismatches, max abs diff 0.000001</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Cumulative savings and baseline cost, 96 months x 3 x 3, All Cards, plus the year and All Periods roll-ups</td>
+<td>0 mismatches</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Category savings add up to total savings</td>
+<td>gap 0.000001</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td><code>Net Savings</code> = <code>Savings</code> - (baseline build - strategy build)</td>
+<td>gap 0</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Traditional Purchasing saves exactly 0 against itself</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Cube <code>Total Relevant Cost</code> equals Phase 5 <code>plan_summary.csv</code></td>
+<td>diff 0.0049 (that file is rounded to cents)</td>
+</tr>
+</tbody>
+</table>
+<p>The reconciliation caught one real defect before sign-off: the first version of the inventory-value rules summed balances over time (All Periods opening value read 1.5 billion instead of 16.8 million). The rule now follows the same first/last-month layout as cube 10. The Phase 5 checks were re-run after the redeploy and still pass (section 8).</p>
+</section>
+<section id="headline-results-all-cards-2025-to-2032" class="level2">
+<h2 class="anchored" data-anchor-id="headline-results-all-cards-2025-to-2032">3. Headline results (all cards, 2025 to 2032)</h2>
+<p>Total relevant cost, millions. Savings are against Traditional Purchasing in the same scenario.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th>Strategy</th>
+<th style="text-align: right;">Purchase</th>
+<th style="text-align: right;">Holding</th>
+<th style="text-align: right;">Obsolescence</th>
+<th style="text-align: right;">Shortage</th>
+<th style="text-align: right;"><strong>Total</strong></th>
+<th style="text-align: right;"><strong>Saving</strong></th>
+<th style="text-align: right;"><strong>Saving %</strong></th>
+<th style="text-align: right;">Cost per card</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base</td>
+<td>Traditional</td>
+<td style="text-align: right;">1,211.6</td>
+<td style="text-align: right;">12.6</td>
+<td style="text-align: right;">1.6</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,225.8</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8.617</td>
+</tr>
+<tr class="even">
+<td>Base</td>
+<td>Lowest Unit Price</td>
+<td style="text-align: right;">1,187.3</td>
+<td style="text-align: right;">12.9</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,201.9</td>
+<td style="text-align: right;">23.9</td>
+<td style="text-align: right;">1.95%</td>
+<td style="text-align: right;">8.449</td>
+</tr>
+<tr class="odd">
+<td>Base</td>
+<td><strong>AI-Informed</strong></td>
+<td style="text-align: right;">1,169.1</td>
+<td style="text-align: right;">13.2</td>
+<td style="text-align: right;">1.7</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,184.0</td>
+<td style="text-align: right;"><strong>41.8</strong></td>
+<td style="text-align: right;"><strong>3.41%</strong></td>
+<td style="text-align: right;">8.323</td>
+</tr>
+<tr class="even">
+<td>Upside</td>
+<td>Traditional</td>
+<td style="text-align: right;">1,370.0</td>
+<td style="text-align: right;">14.1</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,385.8</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8.471</td>
+</tr>
+<tr class="odd">
+<td>Upside</td>
+<td>Lowest Unit Price</td>
+<td style="text-align: right;">1,366.4</td>
+<td style="text-align: right;">14.4</td>
+<td style="text-align: right;">1.8</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,382.6</td>
+<td style="text-align: right;">3.2</td>
+<td style="text-align: right;">0.23%</td>
+<td style="text-align: right;">8.452</td>
+</tr>
+<tr class="even">
+<td>Upside</td>
+<td><strong>AI-Informed</strong></td>
+<td style="text-align: right;">1,336.8</td>
+<td style="text-align: right;">9.3</td>
+<td style="text-align: right;">1.2</td>
+<td style="text-align: right;">0.1</td>
+<td style="text-align: right;">1,347.4</td>
+<td style="text-align: right;"><strong>38.5</strong></td>
+<td style="text-align: right;"><strong>2.78%</strong></td>
+<td style="text-align: right;">8.236</td>
+</tr>
+<tr class="odd">
+<td>Downside</td>
+<td>Traditional</td>
+<td style="text-align: right;">1,038.5</td>
+<td style="text-align: right;">11.6</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,051.7</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">8.697</td>
+</tr>
+<tr class="even">
+<td>Downside</td>
+<td>Lowest Unit Price</td>
+<td style="text-align: right;">1,041.7</td>
+<td style="text-align: right;">11.5</td>
+<td style="text-align: right;">1.5</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,054.7</td>
+<td style="text-align: right;">-3.1</td>
+<td style="text-align: right;">-0.29%</td>
+<td style="text-align: right;">8.723</td>
+</tr>
+<tr class="odd">
+<td>Downside</td>
+<td><strong>AI-Informed</strong></td>
+<td style="text-align: right;">1,039.7</td>
+<td style="text-align: right;">17.7</td>
+<td style="text-align: right;">2.3</td>
+<td style="text-align: right;">0.0</td>
+<td style="text-align: right;">1,059.7</td>
+<td style="text-align: right;"><strong>-8.0</strong></td>
+<td style="text-align: right;"><strong>-0.76%</strong></td>
+<td style="text-align: right;">8.764</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>Where the saving comes from.</strong> In Base, purchase cost is a 42.4 million saving; holding and obsolescence are 0.6 and 0.1 million worse. The saving is price, not stock. Storage cost is not in the model (decision 8).</li>
+<li><strong>Cost per card</strong> is total relevant cost per card fulfilled. The <code>CO_Card_Type</code> dimension gives it by card type.</li>
+<li><strong>Annual and cumulative (Base, AI-Informed).</strong> Cumulative saving after 2025: 3.5 million; 2027: 23.8; 2032: 41.8 (3.41% of cumulative baseline cost). 2028 is a loss of 4.1 million, so the path is not smooth. Upside and Downside paths are in <code>results/phase6/yearly_savings.csv</code>.</li>
+<li><strong>By card (Base, AI-Informed).</strong> PVC Plastic 7.3%, 18g Metal 3.8%, 13g Metal 2.3%, 18g Titanium 2.0%. 18g Metal is 70% of the money saved.</li>
+<li>Per-card figures, yearly figures and all scenarios: <code>results/phase6/summary.csv</code>, <code>yearly_savings.csv</code>.</li>
+</ul>
+</section>
+<section id="terminal-inventory-and-working-capital" class="level2">
+<h2 class="anchored" data-anchor-id="terminal-inventory-and-working-capital">4. Terminal inventory and working capital</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 9%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Base, all cards</th>
+<th style="text-align: right;">Opening stock value</th>
+<th style="text-align: right;">Closing stock value</th>
+<th style="text-align: right;">Average stock value</th>
+<th style="text-align: right;">Inventory build</th>
+<th style="text-align: right;">Saving</th>
+<th style="text-align: right;">Net saving (after build)</th>
+<th style="text-align: right;">Working capital released</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Traditional</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">15.8</td>
+<td style="text-align: right;">-4.6</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td>Lowest Unit Price</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">12.2</td>
+<td style="text-align: right;">16.1</td>
+<td style="text-align: right;">-4.6</td>
+<td style="text-align: right;">23.9</td>
+<td style="text-align: right;">23.9</td>
+<td style="text-align: right;">-0.3</td>
+</tr>
+<tr class="odd">
+<td>AI-Informed</td>
+<td style="text-align: right;">16.8</td>
+<td style="text-align: right;">15.4</td>
+<td style="text-align: right;">16.5</td>
+<td style="text-align: right;">-1.4</td>
+<td style="text-align: right;">41.8</td>
+<td style="text-align: right;">45.0</td>
+<td style="text-align: right;">-0.7</td>
+</tr>
+</tbody>
+</table>
+<p>(millions, stock valued at Reference Unit Value)</p>
+<ul>
+<li>Every strategy orders the same ending cover (one month of the last forecast month), so none runs stock down at the end. Closing stock still differs by up to 3.2 million in Base and 13.5 million in Downside.</li>
+<li><strong>Net saving is a second view, and it flatters AI where it over-stocks.</strong> In Downside the AI strategy shows a net saving of +5.4 million while its cost is 8.0 million worse, because 13.5 million more stock is on hand at the end. That stock is valued at full price; it is exposed to the obsolescence rate in the model, not to any write-down. Use the cost saving as the headline.</li>
+<li><strong>Working capital released is negative in Base</strong> (-0.7 million): AI holds slightly <em>more</em> stock on average, so it does not release cash there. It releases 5.9 million in Upside and ties up 7.6 million more in Downside. It is reported separately and never added to savings.</li>
+</ul>
+</section>
+<section id="forecasting-benefit-versus-allocation-benefit" class="level2">
+<h2 class="anchored" data-anchor-id="forecasting-benefit-versus-allocation-benefit">5. Forecasting benefit versus allocation benefit</h2>
+<p>2 x 2 design, total saving of AI-Informed against Traditional (millions), Shapley split:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Scenario</th>
+<th style="text-align: right;">Total saving</th>
+<th style="text-align: right;">Quantity policy (forecast + safety stock)</th>
+<th style="text-align: right;">Supplier allocation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Base</td>
+<td style="text-align: right;">41.8</td>
+<td style="text-align: right;">5.2 (13%)</td>
+<td style="text-align: right;">36.6 (87%)</td>
+</tr>
+<tr class="even">
+<td>Upside</td>
+<td style="text-align: right;">38.5</td>
+<td style="text-align: right;">22.7 (59%)</td>
+<td style="text-align: right;">15.8 (41%)</td>
+</tr>
+<tr class="odd">
+<td>Downside</td>
+<td style="text-align: right;">-8.0</td>
+<td style="text-align: right;">-8.1</td>
+<td style="text-align: right;">0.0</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>In Base, <strong>87% of the saving comes from choosing the supplier split</strong>, not from the forecast. A fixed 70/30 split with a searched split on the Traditional quantity rule already saves 33.7 million.</li>
+<li>Forecast-led ordering earns its keep when demand rises (Upside) and costs money when it falls (Downside).</li>
+<li>“Quantity policy” bundles the demand basis and the safety stock, which change together between the two rules, so the two cannot be separated further without adding more cells. This is cost accounting, not a causal experiment. Per card: <code>results/phase6/decomposition.csv</code>.</li>
+<li>Caveat for the executive story: the allocation search is an enumeration with perfect knowledge of the Base plan, and Traditional is held to a fixed 70/30 split. A competent buyer who simply moved the split would capture most of the Base saving without a forecast.</li>
+</ul>
+</section>
+<section id="why-ai-informed-does-not-win-everywhere" class="level2">
+<h2 class="anchored" data-anchor-id="why-ai-informed-does-not-win-everywhere">6. Why AI-Informed does not win everywhere</h2>
+<p>Todo 5 asked for an explanation of any result where AI-Informed does not win. It loses in <strong>Downside (-0.76%)</strong>, and the sensitivity shows it also loses at a 30% demand shortfall and a 30% surge.</p>
+<p><strong>Cause.</strong> The AI strategy plans to the Approved Forecast and does not know the scenario multiplier; Traditional and Lowest Unit Price order from trailing realised demand, so they adjust within months. With realised demand 15% below the forecast, AI ordered 0.8% to 1.7% more cards than Traditional on the three large cards and ended with 1.6 to 2.3 times as much stock (18g Metal: 1.41 million cards against 0.61 million). Average stock value is 22.1 million against 14.5 million. The result:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Downside, millions</th>
+<th style="text-align: right;">Purchase</th>
+<th style="text-align: right;">Holding</th>
+<th style="text-align: right;">Obsolescence</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>AI minus Traditional</td>
+<td style="text-align: right;">+1.2</td>
+<td style="text-align: right;">+6.1</td>
+<td style="text-align: right;">+0.8</td>
+<td style="text-align: right;">+8.0</td>
+</tr>
+</tbody>
+</table>
+<p>It is a real effect of the policy design (decision D4, scenarios realised by the same rules), not a calculation error: reconciliation matches Python to the cent. It is also partly a consequence of the test: the forecast is deliberately wrong by 15% in this scenario. A forecast refreshed monthly would limit it; that is not modelled.</p>
+</section>
+<section id="sensitivity-base-ai-saving-against-traditional" class="level2">
+<h2 class="anchored" data-anchor-id="sensitivity-base-ai-saving-against-traditional">7. Sensitivity (Base, AI saving against Traditional)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Change</th>
+<th style="text-align: right;">AI saving</th>
+<th style="text-align: right;">AI saving %</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Reference case</td>
+<td style="text-align: right;">41.8</td>
+<td style="text-align: right;">3.41%</td>
+</tr>
+<tr class="even">
+<td>Capital cost rate 5% / 15% (replanned)</td>
+<td style="text-align: right;">41.0 / 42.2</td>
+<td style="text-align: right;">3.36% / 3.42%</td>
+</tr>
+<tr class="odd">
+<td>Shortage penalty x0.5 / x2 (replanned)</td>
+<td style="text-align: right;">40.0 / 39.8</td>
+<td style="text-align: right;">3.26% / 3.25%</td>
+</tr>
+<tr class="even">
+<td>Stock valued at average price paid (plan fixed)</td>
+<td style="text-align: right;">42.4</td>
+<td style="text-align: right;">3.46%</td>
+</tr>
+<tr class="odd">
+<td>Storage cost what-if 2% / 4% of stock value a year</td>
+<td style="text-align: right;">41.7 / 41.6</td>
+<td style="text-align: right;">3.39% / 3.38%</td>
+</tr>
+<tr class="even">
+<td>Realised demand x0.70 / x0.85</td>
+<td style="text-align: right;">-34.3 / -8.0</td>
+<td style="text-align: right;">-3.96% / -0.76%</td>
+</tr>
+<tr class="odd">
+<td>Realised demand x1.15 / x1.30</td>
+<td style="text-align: right;">38.5 / -6.3</td>
+<td style="text-align: right;">2.78% / -0.41%</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>The ranking is not sensitive to cost assumptions.</strong> Capital cost, penalties, valuation and a storage cost that the model does not have all move the AI saving by under 0.2 points. Holding is about 1% of total cost, so this is expected.</li>
+<li><strong>It is sensitive to demand.</strong> The saving is largest when demand is near the forecast and turns negative when demand is 15% below, 30% below or 30% above. Treat Base as a best case.</li>
+<li>Storage cost is a what-if only; no storage cost measure exists in the model.</li>
+<li>Full table: <code>results/phase6/sensitivity.csv</code>.</li>
+</ul>
+</section>
+<section id="checks-run" class="level2">
+<h2 class="anchored" data-anchor-id="checks-run">8. Checks run</h2>
+<ul>
+<li><code>pytest</code>: 200 passed (18 new).</li>
+<li><code>scripts/validate_phase6.py</code>: 6 of 6 checks pass on PA101.</li>
+<li><code>scripts/validate_phase5.py</code> re-run after the redeploy: 9 of 9 checks pass.</li>
+<li><code>ruff check</code> and <code>ruff format --check</code> clean on all files added or changed. Existing lint findings in <code>scripts/populate_driver_combined.py</code> are untouched.</li>
+<li>Deployment was additive: elements added to one dimension, rules replaced on <code>CO_Scenario_Summary</code> and (comment only) <code>CO_Procurement_Cost</code>. Nothing deleted.</li>
+</ul>
+</section>
+<section id="decisions-and-open-points" class="level2">
+<h2 class="anchored" data-anchor-id="decisions-and-open-points">9. Decisions and open points</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Decision</th>
+<th>Impact</th>
+<th>Reversible</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>D6</td>
+<td>Valuation stays at Reference Unit Value for all strategies</td>
+<td>Price-paid valuation moves the AI saving from 3.41% to 3.46%</td>
+<td>Yes: what-if in <code>sensitivity.csv</code>, one rule change</td>
+</tr>
+<tr class="even">
+<td>D7</td>
+<td>Working capital released is separate and never added to savings</td>
+<td>Savings are not inflated by one-off cash</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>D8</td>
+<td>Net-of-inventory-build saving is a second view, not the headline</td>
+<td>Avoids crediting excess stock as a gain</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>D9</td>
+<td>No storage cost added</td>
+<td>Still decision 8; a 4% what-if does not change the ranking</td>
+<td>Yes, if you want one added</td>
+</tr>
+</tbody>
+</table>
+<p>Open points for you:</p>
+<ol type="1">
+<li>Base is a best case. The Base saving of 3.41% should not be quoted without the Downside -0.76% beside it.</li>
+<li>Do you want the headline to include the fixed-split-with-searched-shares result (33.7 million in Base) as a “smart buyer” benchmark?</li>
+<li>Phase 7 (dashboard) should show cost saving as the headline, working capital released next to it and never inside it.</li>
+</ol>
+</section>
+<section id="files" class="level2">
+<h2 class="anchored" data-anchor-id="files">10. Files</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>src/co_pa/financials.py</code></td>
+<td>KPI, savings, decomposition and what-if functions</td>
+</tr>
+<tr class="even">
+<td><code>scripts/analyze_phase6.py</code></td>
+<td>Builds the plans, writes <code>results/phase6/*.csv</code> and <code>key_numbers.json</code></td>
+</tr>
+<tr class="odd">
+<td><code>scripts/validate_phase6.py</code></td>
+<td>Read-only reconciliation against the deployed cubes; <code>results/phase6/validation.json</code></td>
+</tr>
+<tr class="even">
+<td><code>model/rules/CO_Scenario_Summary.rux</code>, <code>model/dimensions/measures.yaml</code></td>
+<td>New rules and measures</td>
+</tr>
+<tr class="odd">
+<td><code>tests/unit/test_phase6_financials.py</code></td>
+<td>Unit tests</td>
+</tr>
+</tbody>
+</table>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>history_profile_findings – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#history-profile-findings-phase-2" id="toc-history-profile-findings-phase-2" class="nav-link active" data-scroll-target="#history-profile-findings-phase-2">History Profile Findings (Phase 2)</a>
+  <ul class="collapse">
+  <li><a href="#probable-clipping-needs-your-confirmation" id="toc-probable-clipping-needs-your-confirmation" class="nav-link" data-scroll-target="#probable-clipping-needs-your-confirmation">1. Probable clipping (needs your confirmation)</a></li>
+  <li><a href="#anomalies-found-by-the-robust-outlier-test" id="toc-anomalies-found-by-the-robust-outlier-test" class="nav-link" data-scroll-target="#anomalies-found-by-the-robust-outlier-test">2. Anomalies found by the robust outlier test</a></li>
+  <li><a href="#required-characteristics-versus-what-the-data-shows" id="toc-required-characteristics-versus-what-the-data-shows" class="nav-link" data-scroll-target="#required-characteristics-versus-what-the-data-shows">3. Required characteristics versus what the data shows</a></li>
+  <li><a href="#target-leakage" id="toc-target-leakage" class="nav-link" data-scroll-target="#target-leakage">4. Target leakage</a></li>
+  <li><a href="#pricing-coverage-against-2024-volumes" id="toc-pricing-coverage-against-2024-volumes" class="nav-link" data-scroll-target="#pricing-coverage-against-2024-volumes">5. Pricing coverage against 2024 volumes</a></li>
+  <li><a href="#synthetic-pandemic-overlay-added-at-the-users-request" id="toc-synthetic-pandemic-overlay-added-at-the-users-request" class="nav-link" data-scroll-target="#synthetic-pandemic-overlay-added-at-the-users-request">6. Synthetic pandemic overlay (added at the user’s request)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="history-profile-findings-phase-2" class="level1">
+<h1>History Profile Findings (Phase 2)</h1>
+<p>Source: <code>results/history_profile.json</code>, produced by <a href="../scripts/profile_history.py"><code>scripts/profile_history.py</code></a>. The originals were not edited. Findings are reported for your decision; nothing was corrected or overlaid.</p>
+<section id="probable-clipping-needs-your-confirmation" class="level2">
+<h2 class="anchored" data-anchor-id="probable-clipping-needs-your-confirmation">1. Probable clipping (needs your confirmation)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Card</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13g Metal</td>
+<td><strong>Resolved by the user.</strong> Four months were exactly 400,000 (Nov-22, Dec-22, Nov-24, Dec-24), a probable ceiling. The user replaced them with 414,895, 402,887, 398,567 and 401,890. The matching issuance-reason rows were rescaled pro rata so they sum to the new volumes. The new maximum is 414,895 with no repeats. Pre-fix copies are in <code>data/historical/superseded/</code>.</td>
+</tr>
+<tr class="even">
+<td>18g Titanium</td>
+<td><strong>Resolved by the user.</strong> Five months were exactly 1,300 (Dec-22, Feb-24, Sep-24, Nov-24, Dec-24), a probable ceiling. They were replaced with seeded values within about 3% of 1,300: 1,285, 1,321, 1,284, 1,307 and 1,296. The matching issuance-reason rows (20 rows) were rescaled pro rata so reasons sum to the new volumes. The new maximum is 1,321 with no repeats. Pre-fix copies are in <code>data/historical/superseded/</code>.</td>
+</tr>
+<tr class="odd">
+<td>PVC Plastic</td>
+<td>Exactly 350,000 in Jun-20, the series minimum, a round number. Single occurrence, so not a floor. Could be the pandemic dip or a clipped value.</td>
+</tr>
+<tr class="even">
+<td>18g Metal</td>
+<td>No clipping.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Why it mattered:</strong> clipped peaks understate true peak demand, so native forecasts and the capacity and safety-stock logic would have been biased low. No card now has a repeated maximum. Outlier adjustment in PA does not recover a truncated peak.</p>
+</section>
+<section id="anomalies-found-by-the-robust-outlier-test" class="level2">
+<h2 class="anchored" data-anchor-id="anomalies-found-by-the-robust-outlier-test">2. Anomalies found by the robust outlier test</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Card</th>
+<th>Month</th>
+<th>Value</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13g Metal</td>
+<td>Jun-21</td>
+<td>389,953</td>
+<td>+22% month on month, then -15% in Jul-21. Spike.</td>
+</tr>
+<tr class="even">
+<td>18g Metal</td>
+<td>Jun-22</td>
+<td>354,236</td>
+<td>-21% then +34% in Jul-22. Dip.</td>
+</tr>
+<tr class="odd">
+<td>18g Titanium</td>
+<td>Dec-23</td>
+<td>772</td>
+<td>-40% then +67% in Jan-24. Dip. (After the overlay the series minimum is May-20, 729.)</td>
+</tr>
+<tr class="even">
+<td>PVC Plastic</td>
+<td>Jun-20</td>
+<td>350,000</td>
+<td>Pandemic window dip, see below.</td>
+</tr>
+</tbody>
+</table>
+<p>Each is a single-month excursion that reverts. These are candidates for the “outlier inside the detection window” test in Phase 4. Native PA outlier detection may only cover roughly the last 20% of history (to verify), and only Dec-23 falls in that window.</p>
+</section>
+<section id="required-characteristics-versus-what-the-data-shows" class="level2">
+<h2 class="anchored" data-anchor-id="required-characteristics-versus-what-the-data-shows">3. Required characteristics versus what the data shows</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Required</th>
+<th>Finding</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Long-term growth</td>
+<td>Present: 13g Metal +20% (2019 to 2024), 18g Metal +41%, Titanium +26%. PVC is <strong>declining</strong> (-16%).</td>
+</tr>
+<tr class="even">
+<td>Seasonality</td>
+<td>Present in every card: peak-to-trough 0.17 to 0.21 of the yearly level. Low in May to Jul, high in Oct to Dec.</td>
+</tr>
+<tr class="odd">
+<td>Random variation</td>
+<td>Present.</td>
+</tr>
+<tr class="even">
+<td>Pandemic anomaly</td>
+<td><strong>Weak in the supplied data</strong> (Mar to Jun 2020 versus the same months in 2019 and 2021): PVC -8.6%, 13g Metal -4.6%, 18g Metal -3.9%, Titanium <strong>+4.4%</strong>. <strong>A labelled synthetic overlay was added at the user’s request</strong> (see section 6); with it the dip is PVC -29.1%, 13g Metal -24.1%, 18g Metal -21.2%, Titanium -12.2%.</td>
+</tr>
+<tr class="odd">
+<td>Promotional spikes, launches, changing material mix</td>
+<td><strong>Not evident.</strong> Only the isolated one-month spikes above.</td>
+</tr>
+<tr class="even">
+<td>Replacement and expiration cycles</td>
+<td>Reasons data shows stable shares (Renewal about 35%, Replacement about 20%, New Account about 40%, Other about 5%).</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="target-leakage" class="level2">
+<h2 class="anchored" data-anchor-id="target-leakage">4. Target leakage</h2>
+<p>The four issuance reasons sum exactly to card volume in all 288 card-months. Historical reasons can seed the drivers, but any driver value for 2025 onward must be forecast natively first. This is already the plan’s decision.</p>
+</section>
+<section id="pricing-coverage-against-2024-volumes" class="level2">
+<h2 class="anchored" data-anchor-id="pricing-coverage-against-2024-volumes">5. Pricing coverage against 2024 volumes</h2>
+<p>If a card’s entire 2024 volume went to one supplier, it would reach these shares of the top tier:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Card</th>
+<th>Supplier A</th>
+<th>Supplier B</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PVC Plastic</td>
+<td>33%</td>
+<td>33%</td>
+</tr>
+<tr class="even">
+<td>13g Metal</td>
+<td>69%</td>
+<td>75%</td>
+</tr>
+<tr class="odd">
+<td>18g Metal</td>
+<td>75%</td>
+<td>85%</td>
+</tr>
+<tr class="even">
+<td>18g Titanium</td>
+<td>68%</td>
+<td>75%</td>
+</tr>
+</tbody>
+</table>
+<p>The top tiers sit above current volumes, so tiers cover the range unless forecasts grow more than about 20 to 50% by 2032. PVC is the only card where the top tier looks unreachable (it needs about 3 times the current volume). <strong>Confirm against the native forecast once it exists.</strong></p>
+</section>
+<section id="synthetic-pandemic-overlay-added-at-the-users-request" class="level2">
+<h2 class="anchored" data-anchor-id="synthetic-pandemic-overlay-added-at-the-users-request">6. Synthetic pandemic overlay (added at the user’s request)</h2>
+<p>The supplied history is unchanged. The overlay is applied in code by <a href="../src/co_pa/overlay.py"><code>src/co_pa/overlay.py</code></a> from the <code>pandemic_overlay</code> block in <a href="../config/synthetic.yaml"><code>config/synthetic.yaml</code></a>, and it can be switched off with <code>enabled: false</code>.</p>
+<ul>
+<li><strong>Where:</strong> Mar-20 to Oct-20 only (shock, trough in Apr to May 2020, then recovery). 32 card-months and 128 issuance-reason rows change.</li>
+<li><strong>How:</strong> each issuance reason is scaled by <code>1 - reason_sensitivity x card_sensitivity x (1 - curve level)</code>. Card volume is rebuilt as the sum of the reasons, so reasons still reconcile to volume in all 288 card-months.</li>
+<li><strong>Shape (assumptions to review):</strong> demand level 90%, 72%, 70%, 78%, 86%, 92%, 96%, 98% for Mar to Oct 2020. New Account is the most sensitive reason (1.3) and Renewal the least (0.7). PVC is the most exposed card (1.0), then 13g Metal (0.9), 18g Metal (0.8) and 18g Titanium (0.7).</li>
+<li><strong>Never raises a volume.</strong> No month outside the curve changes. No demand after 2024 is created.</li>
+<li><strong>Labels:</strong> changed rows carry <code>Data Origin = synthetic_overlay</code> in <code>data/historical/history_normalised.csv</code> and <code>driver_history_normalised.csv</code>. Every change is in <code>data/synthetic/pandemic_overlay_audit.csv</code> (supplied volume, multiplier, overlaid volume, delta).</li>
+<li><strong>Raw files:</strong> <code>Final CSV Files/</code> and the raw copies in <code>data/historical/</code> are untouched (checksums still match).</li>
+<li><strong>Side effect:</strong> Apr-20 to Jun-20 now register as outliers in the profile. This is expected, and gives native PA outlier adjustment something to test. Most of the dip sits in 2020, which is early history and probably outside the roughly-last-20% outlier window (to verify in Phase 4).</li>
+<li><strong>Effect on forecasts:</strong> the dip lowers 2020 levels and the 2020 annual totals, which slightly lowers the fitted trend for PVC. Report this in Phase 4 and compare forecasts with and without the overlay if needed.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

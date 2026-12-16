@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>architecture – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#architecture-phase-3" id="toc-architecture-phase-3" class="nav-link active" data-scroll-target="#architecture-phase-3">Architecture (Phase 3)</a>
+  <ul class="collapse">
+  <li><a href="#cube-to-dimension-matrix" id="toc-cube-to-dimension-matrix" class="nav-link" data-scroll-target="#cube-to-dimension-matrix">1. Cube-to-dimension matrix</a></li>
+  <li><a href="#dimensions" id="toc-dimensions" class="nav-link" data-scroll-target="#dimensions">2. Dimensions</a></li>
+  <li><a href="#measures-type-and-aggregation" id="toc-measures-type-and-aggregation" class="nav-link" data-scroll-target="#measures-type-and-aggregation">3. Measures, type and aggregation</a></li>
+  <li><a href="#cross-cube-reference-table" id="toc-cross-cube-reference-table" class="nav-link" data-scroll-target="#cross-cube-reference-table">4. Cross-cube reference table</a></li>
+  <li><a href="#co_time-attributes-generated-no-hardcoded-years-in-rules" id="toc-co_time-attributes-generated-no-hardcoded-years-in-rules" class="nav-link" data-scroll-target="#co_time-attributes-generated-no-hardcoded-years-in-rules">5. CO_Time attributes (generated, no hardcoded years in rules)</a></li>
+  <li><a href="#calculation-definitions-cubes-8-to-12" id="toc-calculation-definitions-cubes-8-to-12" class="nav-link" data-scroll-target="#calculation-definitions-cubes-8-to-12">6. Calculation definitions (cubes 8 to 12)</a></li>
+  <li><a href="#feeders" id="toc-feeders" class="nav-link" data-scroll-target="#feeders">7. Feeders</a></li>
+  <li><a href="#loaders-processes-and-deployment" id="toc-loaders-processes-and-deployment" class="nav-link" data-scroll-target="#loaders-processes-and-deployment">8. Loaders, processes and deployment</a></li>
+  <li><a href="#architecture-decisions-recorded-in-phase-3" id="toc-architecture-decisions-recorded-in-phase-3" class="nav-link" data-scroll-target="#architecture-decisions-recorded-in-phase-3">9. Architecture decisions recorded in Phase 3</a></li>
+  <li><a href="#decisions-recorded-in-phase-5" id="toc-decisions-recorded-in-phase-5" class="nav-link" data-scroll-target="#decisions-recorded-in-phase-5">10. Decisions recorded in Phase 5</a></li>
+  <li><a href="#financial-analysis-definitions-phase-6" id="toc-financial-analysis-definitions-phase-6" class="nav-link" data-scroll-target="#financial-analysis-definitions-phase-6">11. Financial analysis definitions (Phase 6)</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="architecture-phase-3" class="level1">
+<h1>Architecture (Phase 3)</h1>
+<p>Status: definitions complete and tested locally. <strong>Nothing is deployed.</strong> Deployment to PA101 needs explicit approval after the dry-run report is reviewed.</p>
+<p>All project-owned objects start with <code>CO_</code>. The source of truth for the model is the files under <code>model/</code>; this document explains them. Structure, rule references, loaders and the deployment planner are covered by <code>tests/unit/test_phase3_model.py</code>. Rule behaviour on the real engine is <strong>not yet verified</strong>; that happens only after an approved deployment.</p>
+<section id="cube-to-dimension-matrix" class="level2">
+<h2 class="anchored" data-anchor-id="cube-to-dimension-matrix">1. Cube-to-dimension matrix</h2>
+<p>Dimension order is the order shown. Final order is subject to a performance check at deployment (the cubes are small, so no problem is expected).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Cube</th>
+<th>Dimensions (in order)</th>
+<th>Stored data</th>
+<th>Rules</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>CO_Card_Demand</td>
+<td>CO_Version, CO_Card_Type, CO_Time, CO_Demand_Measure</td>
+<td>History (Phase 3), forecasts (Phase 4)</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>CO_Demand_Drivers</td>
+<td>CO_Version, CO_Card_Type, CO_Demand_Driver, CO_Time</td>
+<td>Driver history (Phase 3), driver forecasts (Phase 4)</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>CO_Supplier_Pricing</td>
+<td>CO_Supplier, CO_Card_Type, CO_Price_Tier, CO_Pricing_Measure</td>
+<td>Pricing tiers</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>CO_Supply_Parameters</td>
+<td>CO_Supplier, CO_Card_Type, CO_Supply_Measure</td>
+<td>Lead time, capacity, MOQ, share bounds</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>CO_Inventory_Parameters</td>
+<td>CO_Card_Type, CO_Inv_Param_Measure</td>
+<td>Initial inventory, valuation and cost rates</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>CO_Strategy_Parameters</td>
+<td>CO_Procurement_Strategy, CO_Strategy_Measure</td>
+<td>Strategy policy settings</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>CO_Scenario_Assumptions</td>
+<td>CO_Demand_Scenario, CO_Card_Type, CO_Scenario_Measure</td>
+<td>Demand multipliers</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>CO_Supplier_Allocation</td>
+<td>CO_Procurement_Strategy, CO_Allocation_Scenario, CO_Card_Type, CO_Supplier, CO_Time, CO_Allocation_Measure</td>
+<td>Custom shares (Phase 5)</td>
+<td>preset shares, bounds flag</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>CO_Procurement_Orders</td>
+<td>CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Supplier, CO_Time, CO_Order_Measure</td>
+<td>Orders (Phase 5), scheduled receipts</td>
+<td>receipts, tier price, purchase cost, breach flags</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>CO_Inventory_Planning</td>
+<td>CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Time, CO_Inventory_Measure</td>
+<td>none</td>
+<td>monthly balance</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>CO_Procurement_Cost</td>
+<td>CO_Procurement_Strategy, CO_Demand_Scenario, CO_Allocation_Scenario, CO_Card_Type, CO_Time, CO_Cost_Measure</td>
+<td>none</td>
+<td>cost components</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>CO_Scenario_Summary</td>
+<td>CO_Procurement_Strategy, CO_Demand_Scenario, CO_Card_Type, CO_Time, CO_Summary_Measure</td>
+<td>none</td>
+<td>pulls and savings</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>CO_Forecast_Validation</td>
+<td>CO_Version, CO_Card_Type, CO_Validation_Measure</td>
+<td>Metrics (Phase 4)</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Cubes 2 and 3 follow the plan’s order. Cube 2 has no measure dimension (values are driver volumes), which is the layout the native forecast needs: version, card and driver as context, time last.</p>
+</section>
+<section id="dimensions" class="level2">
+<h2 class="anchored" data-anchor-id="dimensions">2. Dimensions</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dimension</th>
+<th>Leaves</th>
+<th>Consolidations</th>
+<th>Attributes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CO_Version</td>
+<td>Historical Actual, Univariate Forecast, Multivariate Forecast, Approved Forecast, Manual Plan, Backtest Univariate, Backtest Multivariate, Univariate Outlier Adjusted, Seasonal Naive Benchmark, Test Fixture Forecast, CO_Driver_Combined</td>
+<td>none (flat; summing versions is meaningless)</td>
+<td>Provenance (string)</td>
+</tr>
+<tr class="even">
+<td>CO_Card_Type</td>
+<td>PVC Plastic, 13g Metal, 18g Metal, 18g Titanium</td>
+<td>Plastic, Metal, All Cards</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>CO_Time</td>
+<td>168 months, 2019-01 to 2032-12 (generated from <code>config/synthetic.yaml</code>)</td>
+<td>quarters (<code>2019-Q1</code>), years (<code>Y2019</code>), All Periods</td>
+<td>see section 5</td>
+</tr>
+<tr class="even">
+<td>CO_Demand_Driver</td>
+<td>New Account, Renewal, Replacement</td>
+<td>none (“Other” is a residual, so a total would not equal demand)</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>CO_Supplier</td>
+<td>Supplier A, Supplier B</td>
+<td>All Suppliers</td>
+<td>Is Primary (numeric)</td>
+</tr>
+<tr class="even">
+<td>CO_Price_Tier</td>
+<td>Tier 1 to Tier 7</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>CO_Procurement_Strategy</td>
+<td>Traditional Purchasing, Lowest Unit Price, AI-Informed Purchasing</td>
+<td>none (adding strategies is meaningless)</td>
+<td>Allocation Scenario (string)</td>
+</tr>
+<tr class="even">
+<td>CO_Demand_Scenario</td>
+<td>Base, Upside, Downside</td>
+<td>none</td>
+<td>none</td>
+</tr>
+<tr class="odd">
+<td>CO_Allocation_Scenario</td>
+<td>Split 50-50, Split 60-40, Split 70-30, Split 80-20, Split 90-10, Lowest Price Rule, Custom</td>
+<td>none</td>
+<td>Is Preset, Primary Share (numeric)</td>
+</tr>
+<tr class="even">
+<td>Measure dimensions (12)</td>
+<td>see section 3</td>
+<td>none</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Card-type names match the supplied files exactly. The card dimension stays configurable: adding a fifth card means adding one element, one consolidation edge and the data rows (a test checks the dimension against <code>config/synthetic.yaml</code>).</p>
+</section>
+<section id="measures-type-and-aggregation" class="level2">
+<h2 class="anchored" data-anchor-id="measures-type-and-aggregation">3. Measures, type and aggregation</h2>
+<p>“Flow” sums over time, cards and suppliers. “Closing” uses the last month of a period. “Opening” uses the first month. “Level” and “ratio” measures must be read at month level (or for ratios, are recomputed from consolidated parts).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cube</th>
+<th>Measure</th>
+<th>Kind</th>
+<th>Time and other consolidation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Demand Volume</td>
+<td>input, cards per month</td>
+<td>flow</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Forecast Lower Bound, Forecast Upper Bound</td>
+<td>input</td>
+<td>not meaningful above leaf level (intervals do not sum)</td>
+</tr>
+<tr class="odd">
+<td>1</td>
+<td>Provenance Code</td>
+<td>input code (1 user supplied, 2 synthetic overlay, 3 native PA forecast, 4 test fixture, 5 manual)</td>
+<td>month level only</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Order Threshold (cards per year), Unit Cost</td>
+<td>input</td>
+<td>read at tier level only</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Lead Time Months, Monthly Capacity, MOQ, Min Share, Max Share</td>
+<td>input</td>
+<td>read at leaf level only</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Initial Inventory, Reference Unit Value, Capital Cost Annual Rate, Obsolescence Monthly Rate, Shortage Penalty Per Card Month, Service Level Target</td>
+<td>input</td>
+<td>read at card level only</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Allocation Rule, Demand Basis, Safety Stock Method (string); Allocation Share Supplier A, Safety Buffer Months (numeric)</td>
+<td>input</td>
+<td>none</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Demand Multiplier</td>
+<td>input</td>
+<td>read at leaf level only</td>
+</tr>
+<tr class="odd">
+<td>8</td>
+<td>Allocation Share</td>
+<td>rule for presets, input for Lowest Price Rule and Custom</td>
+<td>shares sum to 1 across suppliers at a month; not meaningful over time</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Within Share Bounds Flag</td>
+<td>rule, 0 or 1</td>
+<td>count when summed</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Order Quantity, Scheduled Receipt Quantity</td>
+<td>input</td>
+<td>flow</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Order Receipt Quantity, Receipt Quantity, Purchase Cost</td>
+<td>rule</td>
+<td>flow</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Annual Ordered Volume, Unit Price</td>
+<td>rule, repeated on every month of the contract year</td>
+<td>month level only</td>
+</tr>
+<tr class="even">
+<td>9</td>
+<td>Capacity Breach Flag, MOQ Breach Flag</td>
+<td>rule, 0 or 1</td>
+<td>count when summed</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Realized Demand, Receipts, Demand Fulfilled, Obsolescence Quantity, Inventory Month Total</td>
+<td>rule</td>
+<td>flow</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Beginning Inventory, Beginning Backorder</td>
+<td>rule</td>
+<td>opening (first month of the period)</td>
+</tr>
+<tr class="odd">
+<td>10</td>
+<td>Ending Inventory, Ending Backorder</td>
+<td>rule</td>
+<td>closing (last month of the period)</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Average Inventory</td>
+<td>rule</td>
+<td>time-weighted: Inventory Month Total divided by months in the period</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Purchase Cost, Holding Cost, Obsolescence Cost, Shortage Cost, Total Relevant Cost</td>
+<td>rule</td>
+<td>flow</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>cost measures, Realized Demand, Demand Fulfilled</td>
+<td>rule (pulled)</td>
+<td>flow</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>Ending Inventory, Average Inventory</td>
+<td>rule (pulled)</td>
+<td>closing, time-weighted (computed in cube 10)</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Service Level, Savings Percent vs Baseline</td>
+<td>rule (ratio of consolidated parts)</td>
+<td>recomputed at every level</td>
+</tr>
+<tr class="odd">
+<td>12</td>
+<td>Baseline Total Relevant Cost, Savings vs Baseline</td>
+<td>rule</td>
+<td>flow</td>
+</tr>
+<tr class="even">
+<td>13</td>
+<td>MAE, RMSE, sMAPE, MASE, Bias, Training Months, Holdout Months</td>
+<td>input (Phase 4)</td>
+<td>none</td>
+</tr>
+</tbody>
+</table>
+<p>Time aggregation of balances is done in rules with Time attributes (<code>First Month</code>, <code>Last Month</code>, <code>Horizon Months</code>), never with hardcoded periods. The rule form is <code>['Ending Inventory'] = C: IF(DTYPE('CO_Time', !CO_Time) @= 'C', DB(... ATTRS('CO_Time', !CO_Time, 'Last Month') ...), STET)</code>, so consolidation over cards or suppliers still sums and only the time dimension is switched to the closing month.</p>
+</section>
+<section id="cross-cube-reference-table" class="level2">
+<h2 class="anchored" data-anchor-id="cross-cube-reference-table">4. Cross-cube reference table</h2>
+<p>Every <code>DB()</code> call is checked by <code>tests/unit/test_phase3_model.py</code> (via <code>src/co_pa/rules_check.py</code>): target cube exists, argument count equals the target’s dimension count, each <code>!CO_x</code> variable sits at the position of the same dimension, and literal elements and measures exist.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>From cube (rule)</th>
+<th>To cube</th>
+<th>Mapping of dimensions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>8 bounds flag</td>
+<td>4 CO_Supply_Parameters</td>
+<td>Supplier, Card, measure</td>
+</tr>
+<tr class="even">
+<td>9 receipts, price, flags</td>
+<td>4 CO_Supply_Parameters</td>
+<td>Supplier, Card, measure</td>
+</tr>
+<tr class="odd">
+<td>9 Unit Price</td>
+<td>3 CO_Supplier_Pricing</td>
+<td>Supplier, Card, tier (literal <code>Tier n</code>), measure</td>
+</tr>
+<tr class="even">
+<td>9 lag and annual volume</td>
+<td>9 itself</td>
+<td>same cell, Time replaced by an attribute lookup</td>
+</tr>
+<tr class="odd">
+<td>10 Realized Demand</td>
+<td>1 CO_Card_Demand</td>
+<td>literal version <code>Approved Forecast</code>, Card, Time, <code>Demand Volume</code></td>
+</tr>
+<tr class="even">
+<td>10 Realized Demand</td>
+<td>7 CO_Scenario_Assumptions</td>
+<td>Demand Scenario, Card, <code>Demand Multiplier</code></td>
+</tr>
+<tr class="odd">
+<td>10 Receipts</td>
+<td>9 CO_Procurement_Orders</td>
+<td>Strategy, Demand Scenario, Allocation Scenario, Card, literal <code>All Suppliers</code>, Time, <code>Receipt Quantity</code></td>
+</tr>
+<tr class="even">
+<td>10 opening stock and rates</td>
+<td>5 CO_Inventory_Parameters</td>
+<td>Card, measure</td>
+</tr>
+<tr class="odd">
+<td>11 Purchase Cost</td>
+<td>9 CO_Procurement_Orders</td>
+<td>as Receipts, measure <code>Purchase Cost</code></td>
+</tr>
+<tr class="even">
+<td>11 holding, obsolescence, shortage</td>
+<td>10 CO_Inventory_Planning</td>
+<td>Strategy, Demand Scenario, Allocation Scenario, Card, Time, measure</td>
+</tr>
+<tr class="odd">
+<td>11 holding, obsolescence, shortage</td>
+<td>5 CO_Inventory_Parameters</td>
+<td>Card, measure</td>
+</tr>
+<tr class="even">
+<td>12 all measures</td>
+<td>11 and 10</td>
+<td>Strategy, Demand Scenario, <strong>Allocation Scenario from the strategy attribute</strong>, Card, Time, measure</td>
+</tr>
+<tr class="odd">
+<td>12 baseline</td>
+<td>12 itself</td>
+<td>literal strategy <code>Traditional Purchasing</code></td>
+</tr>
+</tbody>
+</table>
+<p>Hardcoded literals in rules are limited to: the version <code>Approved Forecast</code>, the supplier consolidation <code>All Suppliers</code>, the baseline strategy <code>Traditional Purchasing</code>, and the tier names <code>Tier 1</code> to <code>Tier 7</code>. There are <strong>no years or month names</strong> in any rule (a test fails on any four-digit year).</p>
+<p>Summary (cube 12) has no allocation-scenario dimension. Each strategy names its allocation scenario in the <code>Allocation Scenario</code> attribute: Traditional Purchasing uses Split 70-30, Lowest Unit Price uses Lowest Price Rule, AI-Informed Purchasing uses Custom (the optimizer output written in Phase 5).</p>
+</section>
+<section id="co_time-attributes-generated-no-hardcoded-years-in-rules" class="level2">
+<h2 class="anchored" data-anchor-id="co_time-attributes-generated-no-hardcoded-years-in-rules">5. CO_Time attributes (generated, no hardcoded years in rules)</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Type</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Year</td>
+<td>numeric</td>
+<td>calendar year (0 for All Periods)</td>
+</tr>
+<tr class="even">
+<td>Month Number</td>
+<td>numeric</td>
+<td>1 to 12 for months, 0 otherwise</td>
+</tr>
+<tr class="odd">
+<td>Period Type</td>
+<td>string</td>
+<td>Month, Quarter, Year, Total</td>
+</tr>
+<tr class="even">
+<td>Month Index</td>
+<td>numeric</td>
+<td>1 to 168 for months</td>
+</tr>
+<tr class="odd">
+<td>Is History, Is Horizon</td>
+<td>numeric</td>
+<td>1 when the month is in 2019 to 2024 (history) or 2025 to 2032 (horizon), from config</td>
+</tr>
+<tr class="even">
+<td>Horizon Index</td>
+<td>numeric</td>
+<td>1 to 96 for horizon months, else 0</td>
+</tr>
+<tr class="odd">
+<td>Horizon Months</td>
+<td>numeric</td>
+<td>number of horizon months under the element</td>
+</tr>
+<tr class="even">
+<td>First Month, Last Month</td>
+<td>string</td>
+<td>first and last month under the element</td>
+</tr>
+<tr class="odd">
+<td>Contract Year</td>
+<td>string</td>
+<td>the year element the month belongs to</td>
+</tr>
+<tr class="even">
+<td>Lag 1 to Lag 6</td>
+<td>string</td>
+<td>the month n months earlier (blank before the first month)</td>
+</tr>
+</tbody>
+</table>
+<p>Lags replace <code>DIMIX</code> arithmetic, which depends on element order rather than calendar order. Lead times above 6 months are rejected by a test. The contract year is the calendar year. A non-calendar contract year (<code>contract_year_start_month</code> other than 1) needs an alternate year hierarchy and is <strong>not built</strong>; the model builder refuses it with a clear error rather than silently using the wrong year.</p>
+</section>
+<section id="calculation-definitions-cubes-8-to-12" class="level2">
+<h2 class="anchored" data-anchor-id="calculation-definitions-cubes-8-to-12">6. Calculation definitions (cubes 8 to 12)</h2>
+<p>Month <code>t</code> of the horizon, card <code>c</code>, supplier <code>s</code>, one strategy, demand scenario and allocation scenario.</p>
+<ul>
+<li>Receipts. <code>Order Receipt(t) = Order Quantity(t - lead)</code>, using the <code>Lag n</code> attribute, and <code>0</code> when <code>lead</code> is 0 means same-month arrival. <code>Receipt(t) = Order Receipt(t) + Scheduled Receipt(t)</code>. Orders placed in month <code>t - lead</code> are available to serve demand in month <code>t</code>.</li>
+<li>Realized demand. <code>Approved Forecast demand(t) x Demand Multiplier(scenario, c)</code>.</li>
+<li>Opening position. Month 1 uses <code>Initial Inventory</code> and zero backorder. Later months use the prior ending values.</li>
+<li><code>Available = Beginning Inventory + Receipts</code>. <code>Requirement = Realized Demand + Beginning Backorder</code>.</li>
+<li><code>Demand Fulfilled = MIN(Available, Requirement)</code>.</li>
+<li><code>Obsolescence Quantity = Obsolescence Monthly Rate x (Available - Demand Fulfilled)</code>.</li>
+<li><code>Ending Inventory = Available - Demand Fulfilled - Obsolescence Quantity</code>. <code>Ending Backorder = Requirement - Demand Fulfilled</code>.</li>
+<li><code>Inventory Month Total = (Beginning + Ending) / 2</code>. <code>Average Inventory = Inventory Month Total / Horizon Months</code>.</li>
+<li><code>Annual Ordered Volume = sum of Order Quantity for the supplier, card and contract year</code>. <code>Unit Price</code> is the unit cost of the highest tier whose threshold is <strong>less than or equal to</strong> that volume (assumption: a volume equal to a threshold reaches the tier; still to be confirmed), and the Tier 1 price below the lowest threshold. A threshold of 0 means the tier does not exist for that card.</li>
+<li><code>Purchase Cost = Order Quantity x Unit Price</code> (all-units pricing: every unit that year gets the tier price). Cash view: cost falls in the order month.</li>
+<li><code>Holding Cost = Inventory Month Total x Reference Unit Value x Capital Cost Annual Rate / 12</code>. Capital cost only, no storage cost.</li>
+<li><code>Obsolescence Cost = Obsolescence Quantity x Reference Unit Value</code>. <code>Shortage Cost = Ending Backorder x Shortage Penalty Per Card Month</code>.</li>
+<li><code>Total Relevant Cost = Purchase + Holding + Obsolescence + Shortage</code>.</li>
+</ul>
+<p><strong>Valuation settled in Phase 6</strong> (section 11): stock is valued at <code>Reference Unit Value</code> for every strategy. Terminal inventory and working capital released are defined there. A Python reference (<a href="../src/co_pa/reference.py"><code>src/co_pa/reference.py</code></a>) implements the same equations independently, and <code>scripts/validate_model.py</code> runs read-only checks on a deployed model (structure, rule syntax, loaded cell counts, zero-volume unit price). Comparing inventory and cost with the reference needs approved-forecast demand and orders, so it waits for Phases 4 and 5.</p>
+</section>
+<section id="feeders" class="level2">
+<h2 class="anchored" data-anchor-id="feeders">7. Feeders</h2>
+<p><strong>No feeders are written and no <code>SKIPCHECK</code> is used.</strong> Without <code>SKIPCHECK</code>, a consolidated cell is calculated from all of its children whether or not they are fed, so values are correct without feeders. The cost is calculation time. The largest cube (CO_Procurement_Orders) has about 760 thousand potential leaf cells (3 strategies x 3 demand scenarios x 7 allocation scenarios x 4 cards x 2 suppliers x 168 months x 9 measures), small enough to accept.</p>
+<p>This was a deliberate choice: an incomplete feeder silently returns wrong totals once <code>SKIPCHECK</code> is on, and the feeder paths here are hard (orders feed receipts in a month that depends on lead time; cubes 10 to 12 would have to name every strategy and scenario). It is <strong>unverified</strong> whether Planning Analytics Engine v12 treats feeders differently from v11; no IBM documentation for this was available in this session. A test fails if <code>SKIPCHECK</code> ever appears in a rule file. <code>CheckRules</code> and a calculation-time check run against the real engine only after an approved deployment. If calculation is too slow there, writing feeders and enabling <code>SKIPCHECK</code> is a follow-up with its own tests, not part of Phase 3.</p>
+</section>
+<section id="loaders-processes-and-deployment" class="level2">
+<h2 class="anchored" data-anchor-id="loaders-processes-and-deployment">8. Loaders, processes and deployment</h2>
+<ul>
+<li><a href="../src/co_pa/loader.py"><code>src/co_pa/loader.py</code></a> turns the files in <code>data/</code> into cell values, checking that every member exists in the model. <a href="../scripts/load_data.py"><code>scripts/load_data.py</code></a> reports counts by default and writes only with <code>--apply</code>.</li>
+<li>Loading <strong>overwrites individual input cells and never clears anything</strong>.</li>
+<li>TI process <code>CO_Clear_Order_Slice</code> zeroes only <code>Order Quantity</code> in <code>CO_Procurement_Orders</code> for one strategy, demand scenario and allocation scenario (used by Phase 5 re-runs). The cube and measure are fixed in the code, not parameters. It stops with an error if any of the three parameters is not an existing element. Scheduled receipts are never cleared. Deployment compiles it but <strong>never runs it</strong>; <code>scripts/plan_orders.py --apply</code> runs it. Its helper subsets are normal (non-temporary) subsets destroyed at the start and end of each run, because <code>ViewSubsetAssign</code> did not find temporary ones on PA101 (Phase 5).</li>
+<li><a href="../scripts/deploy_model.py"><code>scripts/deploy_model.py</code></a> is dry-run by default. With <code>--apply</code> it still needs <code>PA_APPROVED_TARGET_DATABASE</code> to equal the connected database. It only creates <code>CO_</code> objects, only adds (never removes) elements, and refuses to touch a cube whose dimensions differ or a <code>CO_</code> object that is not in the manifest.</li>
+<li>Dimension, hierarchy and attribute writes use plain REST calls (<code>write_values</code>, one typed update per cell; no blob upload and no TI-based writes; zero and blank values are skipped because they are the cell defaults), so no Contents API is needed. <strong>Unverified on PA101:</strong> writing mixed numeric and string attribute values to the <code>}ElementAttributes_</code> control cubes in one batch. If the server rejects it, deployment stops at that dimension with its progress saved in the manifest.</li>
+</ul>
+</section>
+<section id="architecture-decisions-recorded-in-phase-3" class="level2">
+<h2 class="anchored" data-anchor-id="architecture-decisions-recorded-in-phase-3">9. Architecture decisions recorded in Phase 3</h2>
+<ol type="1">
+<li>No <code>SKIPCHECK</code>; feeders limited to same-cell relationships (section 7).</li>
+<li>Calendar contract year only (section 5).</li>
+<li><code>Lag n</code> attributes instead of <code>DIMIX</code> arithmetic.</li>
+<li>Summary cube picks the allocation scenario through a strategy attribute.</li>
+<li>Valuation at Reference Unit Value, confirmed in Phase 6 (section 11).</li>
+<li>Scheduled receipts are loaded into every strategy, demand scenario and allocation scenario combination (63 combinations x 6 rows), because stock after receipt does not depend on those choices.</li>
+<li>A pre-existing <code>CO_</code> object that is not in the manifest blocks deployment instead of being adopted.</li>
+</ol>
+</section>
+<section id="decisions-recorded-in-phase-5" class="level2">
+<h2 class="anchored" data-anchor-id="decisions-recorded-in-phase-5">10. Decisions recorded in Phase 5</h2>
+<ol type="1">
+<li><strong>A <code>C:</code> rule is ignored when an <code>N:</code> rule exists for the same measure on this engine</strong> (verified on PA101 with a scratch cube). Balance measures and <code>Unit Price</code> therefore use one unqualified rule that branches on <code>DTYPE</code> for time, then card, then the leaf formula. A test rejects any measure with both rule kinds. This supersedes the separate <code>C:</code> rules described in section 6.</li>
+<li>Orders are decisions written by <code>src/co_pa/planner.py</code>: order-up-to with inventory-position feedback. Details, constraints and results are in <a href="../docs/phase5_report.html"><code>phase5_report.md</code></a>.</li>
+<li>Share bounds apply to months with orders; every strategy ends with one month of cover of the final forecast month; Base is a labelled best case because Base demand equals the Approved Forecast.</li>
+</ol>
+</section>
+<section id="financial-analysis-definitions-phase-6" class="level2">
+<h2 class="anchored" data-anchor-id="financial-analysis-definitions-phase-6">11. Financial analysis definitions (Phase 6)</h2>
+<p>Phase 6 adds measures to <code>CO_Summary_Measure</code> and rules to <code>CO_Scenario_Summary</code>. No cost formula in cubes 10 and 11 changed. Python twins are in <a href="../src/co_pa/financials.py"><code>src/co_pa/financials.py</code></a>; results and reconciliation are in <a href="../docs/phase6_report.html"><code>phase6_report.md</code></a>.</p>
+<p><strong>Cash, accounting, inventory value and modelled cost are kept apart.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Idea</th>
+<th>What it is here</th>
+<th>Where it appears</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cash purchase cost</td>
+<td><code>Order Quantity x Unit Price</code> in the order month (all-units annual tier price)</td>
+<td><code>Purchase Cost</code></td>
+</tr>
+<tr class="even">
+<td>Holding cost</td>
+<td>Opportunity cost of capital tied up in stock. <code>Inventory Month Total x Reference Unit Value x Capital Cost Annual Rate / 12</code>. <strong>No storage cost</strong> (decision 8)</td>
+<td><code>Holding Cost</code></td>
+</tr>
+<tr class="odd">
+<td>Obsolescence cost</td>
+<td>Stock written off, at Reference Unit Value</td>
+<td><code>Obsolescence Cost</code></td>
+</tr>
+<tr class="even">
+<td>Shortage cost</td>
+<td>Modelled penalty per backorder card month. Not cash</td>
+<td><code>Shortage Cost</code></td>
+</tr>
+<tr class="odd">
+<td>Total relevant cost</td>
+<td>The four above</td>
+<td><code>Total Relevant Cost</code></td>
+</tr>
+<tr class="even">
+<td>Inventory value</td>
+<td>A balance (an asset), not a cost</td>
+<td><code>Opening/Ending/Average Inventory Value</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Valuation.</strong> Every strategy values stock at the card’s <code>Reference Unit Value</code> (mean over suppliers of each supplier’s median tier price). One common basis keeps strategies comparable; valuing at price paid would favour whichever strategy bought at the lowest price twice. A what-if at the average price paid is in the report. Stock units are valued per card and then added; units are never added across cards first.</p>
+<p><strong>Time behaviour.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Measure</th>
+<th>Month</th>
+<th>Quarter, year, All Periods</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cost categories, savings, <code>Demand Fulfilled</code>, <code>Inventory Value Month Total</code></td>
+<td>flow</td>
+<td>sum of months</td>
+</tr>
+<tr class="even">
+<td><code>Opening Inventory Value</code></td>
+<td>beginning stock x value</td>
+<td>first horizon month under the period</td>
+</tr>
+<tr class="odd">
+<td><code>Ending Inventory Value</code></td>
+<td>ending stock x value</td>
+<td>last horizon month under the period</td>
+</tr>
+<tr class="even">
+<td><code>Average Inventory Value</code></td>
+<td><code>Inventory Value Month Total / 1</code></td>
+<td>sum of month totals / horizon months</td>
+</tr>
+<tr class="odd">
+<td><code>Cumulative Savings vs Baseline</code>, <code>Cumulative Baseline Cost</code></td>
+<td>running total from the first horizon month</td>
+<td>running total at the last month under the period</td>
+</tr>
+<tr class="even">
+<td><code>Cumulative Savings Percent</code>, <code>Savings Percent vs Baseline</code>, <code>Cost per Card Fulfilled</code></td>
+<td>ratio</td>
+<td>ratio of the consolidated parts</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Savings.</strong> Baseline is Traditional Purchasing in the same demand scenario. <code>Savings = Baseline - Strategy</code>, positive means cheaper. <code>Purchase/Holding/Obsolescence/Shortage Savings</code> are the same difference per category and add up to <code>Savings vs Baseline</code>. <code>Savings Percent = Savings / Baseline Total Relevant Cost</code>. Annual savings are read at the year element; cumulative savings at the year element are the running total at December.</p>
+<p><strong>Terminal inventory.</strong> Every strategy orders the same ending cover (one month of the last Approved Forecast month), so none looks cheaper by running stock down. Differences in closing stock are still real:</p>
+<ul>
+<li><code>Inventory Build Value = Ending Inventory Value - Opening Inventory Value</code> (positive: the plan ends holding more stock than it started with).</li>
+<li><code>Total Cost Net of Inventory Build = Total Relevant Cost - Inventory Build Value</code>. This credits the closing stock as an asset: cash spent on stock still on hand is not a cost of the period.</li>
+<li><code>Net Savings vs Baseline</code> is the difference of that measure. It is a <strong>second view</strong>, not a replacement for <code>Savings vs Baseline</code>.</li>
+</ul>
+<p><strong>Working capital released.</strong> <code>Working Capital Released = baseline Average Inventory Value - strategy Average Inventory Value</code> (one-off cash tied up on average). <code>Closing Working Capital Released</code> is the same on the closing balance. Positive means the strategy ties up less cash. It is <strong>never added to savings</strong>: a recurring cost saving and a one-off cash release are different things.</p>
+<p><strong>Per-card cost.</strong> <code>Cost per Card Fulfilled = Total Relevant Cost / Demand Fulfilled</code>. Per-card here means per card issued; the <code>CO_Card_Type</code> dimension gives cost by card type.</p>
+<p><strong>Forecasting benefit versus allocation benefit</strong> (diagnostic, Python only; <a href="../src/co_pa/financials.py"><code>financials.decompose_card</code></a>). A 2 x 2 of total relevant cost per card and demand scenario:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th></th>
+<th>Fixed 70/30 split</th>
+<th>Searched split</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Traditional quantity rule (trailing average, fixed buffer)</td>
+<td>Traditional Purchasing</td>
+<td>same quantities, shares chosen to minimise cost</td>
+</tr>
+<tr class="even">
+<td>AI quantity rule (Approved Forecast, forecast-error safety stock)</td>
+<td>AI quantities, 70/30</td>
+<td>AI-Informed Purchasing</td>
+</tr>
+</tbody>
+</table>
+<p>Each effect is the average of its two paths (Shapley), so quantity-policy effect plus allocation effect equals the total AI saving exactly. “Quantity policy” bundles the demand basis and the safety stock, which change together between the two rules. The searched shares are the Base ones, reused in the other scenarios. This is cost accounting, not a causal experiment.</p>
+<p><strong>Decisions recorded in Phase 6.</strong></p>
+<ol type="1">
+<li>Valuation at Reference Unit Value is final for the model; price-paid valuation and storage cost are what-ifs only.</li>
+<li>Working capital released is separate from savings; net-of-inventory-build savings is a second view.</li>
+<li>Inventory balance measures in cube 12 use the first/last month of a period (same layout as cube 10); a plain sum of balances would be wrong, and a first version of this rule that did so was caught by the Python reconciliation.</li>
+</ol>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

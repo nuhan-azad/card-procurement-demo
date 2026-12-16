@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>forecasting_guide – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#forecasting-guide-phase-4" id="toc-forecasting-guide-phase-4" class="nav-link active" data-scroll-target="#forecasting-guide-phase-4">Forecasting guide (Phase 4)</a>
+  <ul class="collapse">
+  <li><a href="#status-what-is-done-and-what-is-waiting-for-you" id="toc-status-what-is-done-and-what-is-waiting-for-you" class="nav-link" data-scroll-target="#status-what-is-done-and-what-is-waiting-for-you">Status: what is done and what is waiting for you</a></li>
+  <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings">Findings</a></li>
+  <li><a href="#what-python-prepared-all-co_-objects-nothing-deleted" id="toc-what-python-prepared-all-co_-objects-nothing-deleted" class="nav-link" data-scroll-target="#what-python-prepared-all-co_-objects-nothing-deleted">What Python prepared (all <code>CO_</code> objects, nothing deleted)</a></li>
+  <li><a href="#backtest-design" id="toc-backtest-design" class="nav-link" data-scroll-target="#backtest-design">Backtest design</a></li>
+  <li><a href="#click-path-in-paw" id="toc-click-path-in-paw" class="nav-link" data-scroll-target="#click-path-in-paw">Click path in PAW</a></li>
+  <li><a href="#commands" id="toc-commands" class="nav-link" data-scroll-target="#commands">Commands</a></li>
+  <li><a href="#rules-for-reporting-results" id="toc-rules-for-reporting-results" class="nav-link" data-scroll-target="#rules-for-reporting-results">Rules for reporting results</a></li>
+  <li><a href="#phase-4-as-built-native-paw-runs-completed" id="toc-phase-4-as-built-native-paw-runs-completed" class="nav-link" data-scroll-target="#phase-4-as-built-native-paw-runs-completed">Phase 4 as built (native PAW runs, completed)</a>
+  <ul class="collapse">
+  <li><a href="#standard-versus-extended-engine" id="toc-standard-versus-extended-engine" class="nav-link" data-scroll-target="#standard-versus-extended-engine">Standard versus Extended engine</a></li>
+  <li><a href="#the-co_driver_combined-dependency" id="toc-the-co_driver_combined-dependency" class="nav-link" data-scroll-target="#the-co_driver_combined-dependency">The <code>CO_Driver_Combined</code> dependency</a></li>
+  <li><a href="#paw-variable-selection-hierarchy-behaviour" id="toc-paw-variable-selection-hierarchy-behaviour" class="nav-link" data-scroll-target="#paw-variable-selection-hierarchy-behaviour">PAW variable-selection hierarchy behaviour</a></li>
+  <li><a href="#provenance" id="toc-provenance" class="nav-link" data-scroll-target="#provenance">Provenance</a></li>
+  <li><a href="#rolling-backtesting-method" id="toc-rolling-backtesting-method" class="nav-link" data-scroll-target="#rolling-backtesting-method">Rolling backtesting method</a></li>
+  <li><a href="#var-versus-arimax-validation-distinction" id="toc-var-versus-arimax-validation-distinction" class="nav-link" data-scroll-target="#var-versus-arimax-validation-distinction">VAR versus ARIMAX validation distinction</a></li>
+  <li><a href="#why-preview-accuracy-is-flattering" id="toc-why-preview-accuracy-is-flattering" class="nav-link" data-scroll-target="#why-preview-accuracy-is-flattering">Why preview accuracy is flattering</a></li>
+  <li><a href="#confidence-interval-storage-limitation" id="toc-confidence-interval-storage-limitation" class="nav-link" data-scroll-target="#confidence-interval-storage-limitation">Confidence interval storage limitation</a></li>
+  <li><a href="#variable-contributions" id="toc-variable-contributions" class="nav-link" data-scroll-target="#variable-contributions">Variable contributions</a></li>
+  <li><a href="#reproducing-the-audit" id="toc-reproducing-the-audit" class="nav-link" data-scroll-target="#reproducing-the-audit">Reproducing the audit</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="forecasting-guide-phase-4" class="level1">
+<h1>Forecasting guide (Phase 4)</h1>
+<p>Native forecasts are created and run by hand in Planning Analytics Workspace (PAW). Python prepares the data, scores the results and never produces a forecast that is passed off as native.</p>
+<section id="status-what-is-done-and-what-is-waiting-for-you" class="level2">
+<h2 class="anchored" data-anchor-id="status-what-is-done-and-what-is-waiting-for-you">Status: what is done and what is waiting for you</h2>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Item</th>
+<th>State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Forecast views, new version, seasonal-naive benchmark, validation scripts</td>
+<td>Done and live on PA101</td>
+</tr>
+<tr class="even">
+<td>Baseline forecast status endpoint</td>
+<td>Reachable on this tenant with the API key (see findings)</td>
+</tr>
+<tr class="odd">
+<td>Creating a baseline forecast</td>
+<td><strong>Not possible through any documented API.</strong> Manual in PAW</td>
+</tr>
+<tr class="even">
+<td>All seven manual native stages (0 to 6)</td>
+<td><strong>Done in PAW.</strong> Audited read-only, see <a href="../docs/phase4_final_validation_report.html"><code>phase4_final_validation_report.md</code></a></td>
+</tr>
+<tr class="odd">
+<td>Multivariate Forecast provenance</td>
+<td><strong>Missing: 0 of 384 cells hold code 3.</strong> Awaiting your decision (D1 in the report)</td>
+</tr>
+<tr class="even">
+<td>Approved Forecast</td>
+<td><strong>Empty on purpose</strong> until the forecast selection is approved</td>
+</tr>
+</tbody>
+</table>
+<p>The first sections below were written before the native runs and are kept as the original plan. The sections from “Phase 4 as built” onward record what was actually done and what it showed.</p>
+</section>
+<section id="findings" class="level2">
+<h2 class="anchored" data-anchor-id="findings">Findings</h2>
+<ol type="1">
+<li><strong>Endpoints.</strong> IBM documents three baseline forecast endpoints for Planning Analytics as a Service, under <code>https://&lt;host&gt;/api/&lt;tenant&gt;/v0/predict/api/v1/</code>: <code>RunBaseline</code> (POST, <code>id</code>, <code>startDate</code>, <code>endDate</code>), <code>BaselineStatus/&lt;id&gt;</code> (GET) and <code>ResetBaseline/&lt;id&gt;</code> (POST). There is no create endpoint.</li>
+<li><strong>Live check.</strong> <code>BaselineStatus/&lt;unknown id&gt;</code> on PA101 with the API key returns HTTP 400 with the body <code>{"error":{"code":404,"message":"Asset not exist"}}</code>. So the service answers on this tenant and accepts the key. A non-UUID id gives <code>code 500, Unexpected character</code>, which suggests ids are UUIDs. Note that the service puts its real status inside the JSON; the HTTP status is 400 either way.</li>
+<li><strong>Not tested.</strong> <code>RunBaseline</code> and <code>ResetBaseline</code> have never been called, because no baseline forecast exists to run. Whether <code>RunBaseline</code> honours the 96-month range and writes to the right version is unknown.</li>
+<li><strong>Documentation gap on variable count.</strong> The IBM page for the multivariate setup says you can add <strong>up to two variables</strong>. The plan says up to three. The model has exactly three drivers (New Account, Renewal, Replacement). Treat the limit as two until the PAW setup screen shows otherwise, and test a two-driver run first.</li>
+<li><strong>Model details not re-verified.</strong> The plan’s table of model selection (VAR, ARIMAX, “optimal”, not seasonal) was not re-checked against the installed version in this session; the IBM pages found did not repeat it. Confirm on the PAW preview before quoting it.</li>
+<li><strong>DT504229.</strong> No IBM record for this defect could be found by search. Its behaviour, and whether it affects <code>CO_Card_Demand</code>, can only be seen by opening the Setup tab (step 3 below).</li>
+</ol>
+</section>
+<section id="what-python-prepared-all-co_-objects-nothing-deleted" class="level2">
+<h2 class="anchored" data-anchor-id="what-python-prepared-all-co_-objects-nothing-deleted">What Python prepared (all <code>CO_</code> objects, nothing deleted)</h2>
+<ul>
+<li>Version <code>Univariate Outlier Adjusted</code> added to <code>CO_Version</code> (kept apart so the outlier comparison never overwrites the unadjusted forecast). Provenance code 6 (external Python benchmark) added to the code list.</li>
+<li>Views in <code>CO_Card_Demand</code>: <code>CO_Fcst_History</code>, <code>CO_Fcst_Univariate_Horizon</code>, <code>CO_Fcst_Univariate_Outlier_Horizon</code>, <code>CO_Fcst_Multivariate_Horizon</code>, <code>CO_Fcst_Backtest_Univariate</code>, <code>CO_Fcst_Backtest_Multivariate</code>, <code>CO_Fcst_Seasonal_Naive</code>; and in <code>CO_Demand_Drivers</code>: <code>CO_Fcst_Driver_History</code>.</li>
+<li><code>Seasonal Naive Benchmark</code> filled for the 36 held-back months of each card (288 cells), provenance code 6.</li>
+<li><code>CO_Forecast_Validation</code>: benchmark metrics written (28 cells).</li>
+</ul>
+</section>
+<section id="backtest-design" class="level2">
+<h2 class="anchored" data-anchor-id="backtest-design">Backtest design</h2>
+<p>Three origins, all inside the supplied 2019 to 2024 history, no later data is used:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Origin</th>
+<th>Trains on</th>
+<th>Scored on</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>2019-01 to 2021-12 (36 months)</td>
+<td>2022-01 to 2022-12</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>2019-01 to 2022-12 (48 months)</td>
+<td>2023-01 to 2023-12</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>2019-01 to 2023-12 (60 months)</td>
+<td>2024-01 to 2024-12</td>
+</tr>
+</tbody>
+</table>
+<p>Holdout windows do not overlap, so each backtest version holds all three. For each origin the native forecast must be trained <strong>only</strong> on the months to its left. Settings live in <code>config/forecasting.yaml</code>.</p>
+<p>Benchmark so far (pooled over 36 months, per card): sMAPE 5.9 to 10.9 percent, MASE 0.46 to 1.53. MASE below 1 means the seasonal-naive forecast beats its own in-sample seasonal repeat, so a native forecast has to clear these numbers to be worth using. 18g Titanium is the weakest (volumes in the low hundreds).</p>
+</section>
+<section id="click-path-in-paw" class="level2">
+<h2 class="anchored" data-anchor-id="click-path-in-paw">Click path in PAW</h2>
+<p>Do these in order. Stop and note the exact error text at any step that fails.</p>
+<ol type="1">
+<li>Open the view <code>CO_Card_Demand</code> / <code>CO_Fcst_History</code> in a PAW book (Workbench or view widget). Check it shows 72 months for 4 cards with version Historical Actual.</li>
+<li><strong>Drivers first.</strong> Open <code>CO_Demand_Drivers</code> / <code>CO_Fcst_Driver_History</code>. Forecast each driver per card (12 series) to Dec 2032 and save to the version <code>Univariate Forecast</code>. These become the future values for the multivariate runs.</li>
+<li><strong>Test DT504229.</strong> Select the view, choose Forecast, open the Setup tab. Record whether the elements load. If they do not, stop and report; no workaround is documented.</li>
+<li><strong>Univariate demand.</strong> On <code>CO_Fcst_Univariate_Horizon</code>, forecast from Historical Actual to Dec 2032 and save to <code>Univariate Forecast</code>, measure <code>Demand Volume</code>. Preview first, check the horizon runs to 2032-12 and read the interval. Save the bounds to <code>Forecast Lower Bound</code> and <code>Forecast Upper Bound</code> if the dialog offers it.</li>
+<li><strong>Outlier comparison.</strong> Repeat step 4 with Adjust outliers turned on, saving to <code>Univariate Outlier Adjusted</code>. Do not change Historical Actual.</li>
+<li><strong>Multivariate.</strong> Add the drivers as variables (start with two, see finding 4), using the driver forecasts from step 2 as future values. Save to <code>Multivariate Forecast</code>.</li>
+<li><strong>Backtests.</strong> For each origin in the table, set the history range to end at the origin month and the forecast to the next 12 months. Save univariate runs to <code>Backtest Univariate</code> and multivariate runs to <code>Backtest Multivariate</code>.</li>
+<li><strong>Provenance.</strong> Write <code>3</code> to <code>Provenance Code</code> for every month you saved from a native forecast (the version and measure are in the same cube). The forecast dialog does not do this for you.</li>
+<li><strong>Optional.</strong> Create baseline forecasts instead of one-off forecasts, copy each id into <code>config/forecasting.yaml</code> under <code>baselines</code>, then use <code>scripts/forecast_api.py</code> (below).</li>
+</ol>
+</section>
+<section id="commands" class="level2">
+<h2 class="anchored" data-anchor-id="commands">Commands</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/prepare_forecasting.py             <span class="co"># report only</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/prepare_forecasting.py <span class="at">--apply</span>     <span class="co"># views and benchmark (gated)</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/validate_forecasts.py              <span class="co"># score what exists, report only</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/validate_forecasts.py <span class="at">--apply</span>      <span class="co"># write metrics (gated)</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/forecast_api.py status <span class="at">--id</span> <span class="op">&lt;</span>baseline id<span class="op">&gt;</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/forecast_api.py run <span class="at">--id</span> <span class="op">&lt;</span>id<span class="op">&gt;</span> --start <span class="op">&lt;</span>tuple<span class="op">&gt;</span> --end <span class="op">&lt;</span>tuple<span class="op">&gt;</span>           <span class="co"># report only</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/forecast_api.py run <span class="at">--id</span> <span class="op">&lt;</span>id<span class="op">&gt;</span> --start <span class="op">&lt;</span>tuple<span class="op">&gt;</span> --end <span class="op">&lt;</span>tuple<span class="op">&gt;</span> --apply   <span class="co"># gated</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>validate_forecasts.py</code> scores a backtest version only when every held-back month is filled, and flags a forecast that equals the actuals as suspect (possible leakage). It also reports horizon completeness, negative values, values outside their own interval, interval width in the first and last year, and the provenance codes present. Run it after each PAW step.</p>
+</section>
+<section id="rules-for-reporting-results" class="level2">
+<h2 class="anchored" data-anchor-id="rules-for-reporting-results">Rules for reporting results</h2>
+<ul>
+<li>State the horizon actually produced. If PAW stops short of 96 months from 72 months of history, report the limit and ask how to proceed; do not substitute a Python forecast.</li>
+<li>Report uncertainty alongside the forecast. A forecast eight years out from six years of data will have wide intervals.</li>
+<li>If multivariate does not beat univariate in the backtest, say so.</li>
+<li>Any value written by Python is code 6 (benchmark) or 4 (test fixture), never 3.</li>
+</ul>
+</section>
+<section id="phase-4-as-built-native-paw-runs-completed" class="level2">
+<h2 class="anchored" data-anchor-id="phase-4-as-built-native-paw-runs-completed">Phase 4 as built (native PAW runs, completed)</h2>
+<p>All runs were done by hand in PAW on PA101, on existing <code>CO_</code> objects only. Historical Actual and Approved Forecast were not written. Values below are as reported from PAW; the saved cells were then audited by <code>scripts/audit_phase4.py</code> (read-only).</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>What</th>
+<th>Source and target</th>
+<th>Settings reported</th>
+<th>Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>Forecast function test</td>
+<td><code>CO_Fcst_History</code></td>
+<td>Reported completed and validated</td>
+<td>nothing</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Demand drivers, 12 series</td>
+<td><code>CO_Demand_Drivers</code>, Historical Actual to <code>Univariate Forecast</code></td>
+<td>Univariate, 2019-01 to 2024-12</td>
+<td>1,152 cells, no provenance cell exists (the cube has no measure dimension)</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Univariate demand, 4 cards</td>
+<td><code>CO_Card_Demand</code>, Historical Actual to <code>Univariate Forecast</code></td>
+<td>2019-01 to 2024-12 into 2025-01 to 2032-12</td>
+<td>384 + 384 provenance (code 3)</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Univariate, outliers adjusted</td>
+<td>to <code>Univariate Outlier Adjusted</code></td>
+<td>same</td>
+<td>384 + 384 provenance</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Multivariate ARIMAX, 4 cards</td>
+<td>to <code>Multivariate Forecast</code>, Standard engine</td>
+<td>Variables New Account, Renewal, Replacement from <code>CO_Demand_Drivers</code> / <code>CO_Driver_Combined</code>, include future values on, bounds not saved</td>
+<td>384 predictions, <strong>0 provenance</strong></td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Univariate rolling backtests</td>
+<td>to <code>Backtest Univariate</code></td>
+<td>Extended Auto, 3 expanding origins</td>
+<td>144 + 144 provenance</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Multivariate rolling backtests</td>
+<td>to <code>Backtest Multivariate</code></td>
+<td>Standard, VAR, 3 origins, drivers from Historical Actual, <strong>no future values</strong></td>
+<td>144 + 144 provenance</td>
+</tr>
+</tbody>
+</table>
+<section id="standard-versus-extended-engine" class="level3">
+<h3 class="anchored" data-anchor-id="standard-versus-extended-engine">Standard versus Extended engine</h3>
+<p>IBM documents that Administrators and Modelers choose a Standard or Extended algorithm engine on the Advanced tab, that Standard offers a core set of models, that Extended adds more advanced models (complex seasonality, granular data), and that the models and options available depend on the engine (<a href="https://www.ibm.com/docs/en/planning-analytics/3.1.0?topic=views-forecasting">Forecasting</a>). The documentation reachable from this project does not list which algorithm each engine runs. In this project the multivariate runs used Standard (ARIMAX in production, VAR in backtests, as shown in PAW previews) and the univariate backtests used Extended Auto. Do not describe the engine-to-algorithm mapping as documented fact.</p>
+</section>
+<section id="the-co_driver_combined-dependency" class="level3">
+<h3 class="anchored" data-anchor-id="the-co_driver_combined-dependency">The <code>CO_Driver_Combined</code> dependency</h3>
+<p>The multivariate dialog needs future values of the variables in the same version as their history. The drivers therefore live in a version member, <code>CO_Driver_Combined</code>, holding the 72 months of Historical Actual driver values and the 96 months of native Univariate driver forecasts (2,016 cells; 12 series x 168 months). <code>scripts/populate_driver_combined.py</code> copies them (gated, no Python forecast). It must be rebuilt if the driver forecasts change. These cells are copies, not new predictions, and are never counted in the 2,592 inventory. The audit checks the copy against its sources (max difference 5.8e-11).</p>
+</section>
+<section id="paw-variable-selection-hierarchy-behaviour" class="level3">
+<h3 class="anchored" data-anchor-id="paw-variable-selection-hierarchy-behaviour">PAW variable-selection hierarchy behaviour</h3>
+<p>The manual configuration hit a hierarchy behaviour in the variable selection that made a dedicated combined version the working route. The exact on-screen behaviour has not been described to Bob yet, so it is <strong>not recorded here</strong>. Decision D9 in the final report asks for it so the TechZone lab notes are exact.</p>
+</section>
+<section id="provenance" class="level3">
+<h3 class="anchored" data-anchor-id="provenance">Provenance</h3>
+<p>Code 3 means native PA forecast. The dialog does not write it; it was entered per saved month for demand forecasts. Driver forecasts have no provenance cell. Code 6 is the Python seasonal-naive benchmark. A missing code is not read as zero uncertainty or as a different code: the audit checks that provenance coordinates equal prediction coordinates exactly.</p>
+</section>
+<section id="rolling-backtesting-method" class="level3">
+<h3 class="anchored" data-anchor-id="rolling-backtesting-method">Rolling backtesting method</h3>
+<p>Three expanding windows (train 36, 48 and 60 months, hold out the following 12 months). Settings are held constant across origins. Scoring is done in <code>scripts/audit_phase4.py</code>, independent of PAW: error is forecast minus actual, MASE scales by the training months of each origin only, and all methods are scored on the same 36 months. The seasonal naive benchmark is recomputed from the same windows.</p>
+</section>
+<section id="var-versus-arimax-validation-distinction" class="level3">
+<h3 class="anchored" data-anchor-id="var-versus-arimax-validation-distinction">VAR versus ARIMAX validation distinction</h3>
+<p>Production multivariate forecasts are ARIMAX on 72 observations with forecast future drivers. The multivariate backtests are VAR on 36 to 60 observations with no future drivers. They are different models on different inputs, so <strong>the VAR backtests do not validate the production ARIMAX forecast</strong>, and the ARIMAX preview accuracy is in-sample, not holdout accuracy. A VAR-versus-Extended-Auto comparison is valid only as a comparison of those two historical configurations.</p>
+</section>
+<section id="why-preview-accuracy-is-flattering" class="level3">
+<h3 class="anchored" data-anchor-id="why-preview-accuracy-is-flattering">Why preview accuracy is flattering</h3>
+<p>The three drivers are the issuance-reason decomposition of demand and sum to 93 to 97% of it in every card-month. The ARIMAX forecast equals about 1.04 to 1.06 times the sum of the three driver forecasts in every month, so high in-sample accuracy mostly reflects an accounting relationship. See section 4.1 of the final report.</p>
+</section>
+<section id="confidence-interval-storage-limitation" class="level3">
+<h3 class="anchored" data-anchor-id="confidence-interval-storage-limitation">Confidence interval storage limitation</h3>
+<p>Interval bounds were not saved for any forecast. <code>Forecast Lower Bound</code> and <code>Forecast Upper Bound</code> are empty. Missing bounds mean the uncertainty is unknown, not zero. Phase 5 safety stock should use backtest errors until bounds are stored.</p>
+</section>
+<section id="variable-contributions" class="level3">
+<h3 class="anchored" data-anchor-id="variable-contributions">Variable contributions</h3>
+<p>Reported model contributions (PAW):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Card</th>
+<th style="text-align: right;">New Account</th>
+<th style="text-align: right;">Renewal</th>
+<th style="text-align: right;">Replacement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PVC Plastic</td>
+<td style="text-align: right;">34.70%</td>
+<td style="text-align: right;">37.50%</td>
+<td style="text-align: right;">27.80%</td>
+</tr>
+<tr class="even">
+<td>13g Metal</td>
+<td style="text-align: right;">33.90%</td>
+<td style="text-align: right;">32.00%</td>
+<td style="text-align: right;">34.10%</td>
+</tr>
+<tr class="odd">
+<td>18g Metal</td>
+<td style="text-align: right;">40.06%</td>
+<td style="text-align: right;">32.70%</td>
+<td style="text-align: right;">27.23%</td>
+</tr>
+<tr class="even">
+<td>18g Titanium</td>
+<td style="text-align: right;">32.63%</td>
+<td style="text-align: right;">36.87%</td>
+<td style="text-align: right;">30.49%</td>
+</tr>
+</tbody>
+</table>
+<p>These are model contributions as reported. They are not causal effects and not evidence of robustness: the drivers are nearly collinear parts of the target (pairwise correlation 0.81 to 0.97, stable mix). They may be shown on a dashboard with that caveat.</p>
+</section>
+<section id="reproducing-the-audit" class="level3">
+<h3 class="anchored" data-anchor-id="reproducing-the-audit">Reproducing the audit</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/audit_phase4.py             <span class="co"># reads PA101, writes results/phase4_audit/, exit 1 if any check fails</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/audit_phase4.py <span class="at">--offline</span>   <span class="co"># re-run on the saved snapshots</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Results and the Phase 5 readiness assessment: <a href="../docs/phase4_final_validation_report.html"><code>phase4_final_validation_report.md</code></a>.</p>
+
+
+</section>
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

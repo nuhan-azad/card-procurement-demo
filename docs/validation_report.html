@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>validation_report – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#validation-report-phase-8" id="toc-validation-report-phase-8" class="nav-link active" data-scroll-target="#validation-report-phase-8">Validation report (Phase 8)</a>
+  <ul class="collapse">
+  <li><a href="#result" id="toc-result" class="nav-link" data-scroll-target="#result">1. Result</a></li>
+  <li><a href="#tests-and-live-checks" id="toc-tests-and-live-checks" class="nav-link" data-scroll-target="#tests-and-live-checks">2. Tests and live checks</a>
+  <ul class="collapse">
+  <li><a href="#automated-tests-no-server-needed" id="toc-automated-tests-no-server-needed" class="nav-link" data-scroll-target="#automated-tests-no-server-needed">Automated tests (no server needed)</a></li>
+  <li><a href="#live-checks-on-pa101-read-only" id="toc-live-checks-on-pa101-read-only" class="nav-link" data-scroll-target="#live-checks-on-pa101-read-only">Live checks on PA101 (read-only)</a></li>
+  </ul></li>
+  <li><a href="#problems-found-and-fixed-in-this-phase" id="toc-problems-found-and-fixed-in-this-phase" class="nav-link" data-scroll-target="#problems-found-and-fixed-in-this-phase">3. Problems found and fixed in this phase</a></li>
+  <li><a href="#what-the-results-mean-and-do-not" id="toc-what-the-results-mean-and-do-not" class="nav-link" data-scroll-target="#what-the-results-mean-and-do-not">4. What the results mean (and do not)</a></li>
+  <li><a href="#outstanding-issues-and-assumptions-needing-review" id="toc-outstanding-issues-and-assumptions-needing-review" class="nav-link" data-scroll-target="#outstanding-issues-and-assumptions-needing-review">5. Outstanding issues and assumptions needing review</a></li>
+  <li><a href="#how-to-repeat-this-validation" id="toc-how-to-repeat-this-validation" class="nav-link" data-scroll-target="#how-to-repeat-this-validation">6. How to repeat this validation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="validation-report-phase-8" class="level1">
+<h1>Validation report (Phase 8)</h1>
+<p>Run on 4 December 2026 against PA101 (read-only), Python 3.14.7, from the repository as it stands. Nothing was written to Planning Analytics during this run. Local files under <code>results/</code> and <code>dashboards/</code> were regenerated by the scripts that normally write them.</p>
+<section id="result" class="level2">
+<h2 class="anchored" data-anchor-id="result">1. Result</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Area</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Automated tests (<code>pytest</code>)</td>
+<td><strong>227 passed, 0 failed</strong></td>
+</tr>
+<tr class="even">
+<td><code>ruff check</code>, <code>ruff format --check</code></td>
+<td>Clean on all 72 files</td>
+</tr>
+<tr class="odd">
+<td>Live read-only validation on PA101</td>
+<td><strong>All pass</strong>, after three stale checks were fixed (section 3)</td>
+</tr>
+<tr class="even">
+<td>Open items that need a person</td>
+<td>9, listed in section 5</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="tests-and-live-checks" class="level2">
+<h2 class="anchored" data-anchor-id="tests-and-live-checks">2. Tests and live checks</h2>
+<section id="automated-tests-no-server-needed" class="level3">
+<h3 class="anchored" data-anchor-id="automated-tests-no-server-needed">Automated tests (no server needed)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 40%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th style="text-align: right;">Tests</th>
+<th>Covers</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>test_config.py</code></td>
+<td style="text-align: right;">17</td>
+<td>Settings, precedence, secret handling</td>
+</tr>
+<tr class="even">
+<td><code>test_connection_errors.py</code></td>
+<td style="text-align: right;">29</td>
+<td>401, 403, 404, timeout, TLS and unexpected errors, redaction</td>
+</tr>
+<tr class="odd">
+<td><code>test_deploy_safety.py</code></td>
+<td style="text-align: right;">7</td>
+<td>Write gate, manifest, ownership guard</td>
+</tr>
+<tr class="even">
+<td><code>test_phase2_data.py</code></td>
+<td style="text-align: right;">40</td>
+<td>Synthetic data, history, pandemic overlay</td>
+</tr>
+<tr class="odd">
+<td><code>test_phase3_model.py</code></td>
+<td style="text-align: right;">52</td>
+<td>Dimensions, cubes, rules, process, deployment planning</td>
+</tr>
+<tr class="even">
+<td><code>test_phase4_audit.py</code></td>
+<td style="text-align: right;">3</td>
+<td>Audit logic</td>
+</tr>
+<tr class="odd">
+<td><code>test_phase4_forecasting.py</code></td>
+<td style="text-align: right;">22</td>
+<td>Views, benchmark, metrics</td>
+</tr>
+<tr class="even">
+<td><code>test_phase5_planner.py</code></td>
+<td style="text-align: right;">12</td>
+<td>Order planner, reference simulator</td>
+</tr>
+<tr class="odd">
+<td><code>test_phase6_financials.py</code></td>
+<td style="text-align: right;">18</td>
+<td>Cost formulas, savings, working capital</td>
+</tr>
+<tr class="even">
+<td><code>test_phase7_book.py</code></td>
+<td style="text-align: right;">14</td>
+<td>Book JSON matches the widgets saved by hand</td>
+</tr>
+<tr class="odd">
+<td><code>test_phase7_dashboard.py</code></td>
+<td style="text-align: right;">13</td>
+<td>Views and KPI definitions</td>
+</tr>
+<tr class="even">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>227</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p><code>tests/integration/</code> is empty. The live checks below take its place.</p>
+</section>
+<section id="live-checks-on-pa101-read-only" class="level3">
+<h3 class="anchored" data-anchor-id="live-checks-on-pa101-read-only">Live checks on PA101 (read-only)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Script</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>connect.py</code></td>
+<td>Connected. 13 cubes and 21 dimensions with the <code>CO_</code> prefix</td>
+</tr>
+<tr class="even">
+<td><code>validate_model.py</code></td>
+<td>All checks pass: 13 cubes, rule syntax, non-empty cell counts equal the load (576, 864, 100, 40, 24, 10, 12, 378), <code>Unit Price</code> equals its tier for all 8 supplier and card pairs</td>
+</tr>
+<tr class="odd">
+<td><code>audit_phase4.py</code></td>
+<td><strong>41 pass, 0 fail.</strong> 2,592 native predictions, provenance coordinates equal prediction coordinates</td>
+</tr>
+<tr class="even">
+<td><code>validate_forecasts.py</code></td>
+<td>Ran, report only, nothing written. Horizons complete at 96 of 96 months, no negatives. Interval width prints <code>nan</code> because bounds were never saved (known)</td>
+</tr>
+<tr class="odd">
+<td><code>validate_phase5.py</code></td>
+<td><strong>9 of 9.</strong> Cube equals the Python reference, difference 0</td>
+</tr>
+<tr class="even">
+<td><code>validate_phase6.py</code></td>
+<td><strong>6 of 6.</strong> 8,910 cells equal Python, maximum difference 0.000001</td>
+</tr>
+<tr class="odd">
+<td><code>validate_phase7.py --check-views</code></td>
+<td><strong>57 of 57.</strong> 24 queries, 9 headline KPIs equal Phase 6, 24 server views equal their MDX</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="problems-found-and-fixed-in-this-phase" class="level2">
+<h2 class="anchored" data-anchor-id="problems-found-and-fixed-in-this-phase">3. Problems found and fixed in this phase</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Finding</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td><code>validate_model.py</code> reported 8 failures (“Unit Price at zero volume wrong”)</td>
+<td><strong>Stale check, not a model fault.</strong> It assumed no orders. Since Phase 5 the last month carries a real annual volume. I read both values from the server: all 8 prices equal <code>tier_price(volume)</code></td>
+<td>The check now compares <code>Unit Price</code> with the tier for the volume actually on the server (<code>scripts/validate_model.py</code>)</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td><code>audit_phase4.py</code> exited 1 on “Approved Forecast untouched”</td>
+<td><strong>Stale check.</strong> Phase 5 filled Approved Forecast on purpose (768 cells)</td>
+<td>Now expects 0 or 768 cells (<code>scripts/audit_phase4.py</code>). Any other count still fails</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td><code>ruff</code> reported 3 E501 errors</td>
+<td>Long f-strings in <code>scripts/populate_driver_combined.py</code>, noted in the Phase 6 report as untouched</td>
+<td>Strings split, output unchanged</td>
+</tr>
+</tbody>
+</table>
+<p>None of the three touched the model, the data or any result. Findings 1 and 2 were checks that had not been updated after later phases; both are the kind of thing a future change could repeat, so re-run every validator after a redeploy, not only the latest one.</p>
+</section>
+<section id="what-the-results-mean-and-do-not" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-results-mean-and-do-not">4. What the results mean (and do not)</h2>
+<ul>
+<li>The cubes agree with an independent Python implementation of the same equations to rounding. That shows the rules compute what the documentation says. It does not show that the cost model is right for a real card programme: the supplier, inventory and pricing data are synthetic.</li>
+<li>Savings: Base 41.8 million (3.41%), Upside 38.5 million (2.78%), Downside -8.0 million (-0.76%). Base is a best case. In Base, 87% of the saving is the supplier split, 13% is forecast and safety stock (<code>docs/phase6_report.md</code>).</li>
+<li>No native forecast method clearly beat the seasonal-naive benchmark over 36 holdout months. The multivariate accuracy is largely an identity, because the drivers decompose demand (<code>docs/phase4_final_validation_report.md</code>).</li>
+</ul>
+</section>
+<section id="outstanding-issues-and-assumptions-needing-review" class="level2">
+<h2 class="anchored" data-anchor-id="outstanding-issues-and-assumptions-needing-review">5. Outstanding issues and assumptions needing review</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Item</th>
+<th>Who</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>The seven dashboard pages are a proposal; the brief that names them is not in the repository</td>
+<td>You</td>
+<td><code>docs/dashboard_guide.md</code> section 6</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>How each book tab looks on screen has not been checked by anything. Tables only, no charts</td>
+<td>You</td>
+<td><code>docs/dashboard_guide.md</code> section 2</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Decisions D1 (Multivariate provenance written as code 3) and D2 (PVC uses <code>Univariate Outlier Adjusted</code>, provisional because its backtest was not run)</td>
+<td>You</td>
+<td><code>docs/phase5_report.md</code> section 6</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>The PAW variable-selection hierarchy behaviour behind <code>CO_Driver_Combined</code> has never been described, so the lab guide cannot give exact on-screen steps for it</td>
+<td>You</td>
+<td><code>docs/forecasting_guide.md</code></td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Whether to quote Base without Downside, and whether to add a “smart buyer” benchmark (fixed split with searched shares saves 33.7 million in Base)</td>
+<td>You</td>
+<td><code>docs/phase6_report.md</code> section 9</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Phase 2 profiling findings (probable clipping, weak pandemic dip, outliers) were never signed off</td>
+<td>You</td>
+<td><code>docs/history_profile_findings.md</code></td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>A volume exactly equal to a price threshold reaches that tier. Still to be confirmed</td>
+<td>You</td>
+<td><code>docs/architecture.md</code></td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Forecast interval bounds were never saved, so safety stock cannot use native intervals</td>
+<td>Optional</td>
+<td><code>docs/forecasting_guide.md</code></td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>The repository has no commits yet (<code>git log</code> is empty), so nothing is version-controlled</td>
+<td>You</td>
+<td>Decision 9</td>
+</tr>
+</tbody>
+</table>
+<p>See <code>docs/deployment_guide.md</code> section 6 for the full known-limitations list.</p>
+</section>
+<section id="how-to-repeat-this-validation" class="level2">
+<h2 class="anchored" data-anchor-id="how-to-repeat-this-validation">6. How to repeat this validation</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/ruff</span> check . <span class="kw">&amp;&amp;</span> <span class="ex">.venv/bin/ruff</span> format <span class="at">--check</span> .</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/pytest</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/validate_model.py</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/audit_phase4.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/validate_phase5.py</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/analyze_phase6.py <span class="kw">&amp;&amp;</span> <span class="ex">.venv/bin/python</span> scripts/validate_phase6.py</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/validate_phase7.py <span class="at">--check-views</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>All are read-only against the server. They need a working <code>.env</code>. Each live script takes up to a few minutes because it reads thousands of cells.</p>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

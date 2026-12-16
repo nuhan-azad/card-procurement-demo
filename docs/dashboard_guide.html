@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>dashboard_guide – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#dashboard-guide-phase-7" id="toc-dashboard-guide-phase-7" class="nav-link active" data-scroll-target="#dashboard-guide-phase-7">Dashboard guide (Phase 7)</a>
+  <ul class="collapse">
+  <li><a href="#what-can-be-automated" id="toc-what-can-be-automated" class="nav-link" data-scroll-target="#what-can-be-automated">1. What can be automated</a>
+  <ul class="collapse">
+  <li><a href="#how-the-book-is-built" id="toc-how-the-book-is-built" class="nav-link" data-scroll-target="#how-the-book-is-built">How the book is built</a></li>
+  </ul></li>
+  <li><a href="#check-the-book-in-workspace" id="toc-check-the-book-in-workspace" class="nav-link" data-scroll-target="#check-the-book-in-workspace">2. Check the book in Workspace</a></li>
+  <li><a href="#wording-rules-for-the-whole-book" id="toc-wording-rules-for-the-whole-book" class="nav-link" data-scroll-target="#wording-rules-for-the-whole-book">3. Wording rules for the whole book</a></li>
+  <li><a href="#the-seven-pages" id="toc-the-seven-pages" class="nav-link" data-scroll-target="#the-seven-pages">4. The seven pages</a>
+  <ul class="collapse">
+  <li><a href="#page-1.-executive-summary" id="toc-page-1.-executive-summary" class="nav-link" data-scroll-target="#page-1.-executive-summary">Page 1. Executive summary</a></li>
+  <li><a href="#page-2.-demand-forecast" id="toc-page-2.-demand-forecast" class="nav-link" data-scroll-target="#page-2.-demand-forecast">Page 2. Demand forecast</a></li>
+  <li><a href="#page-3.-forecast-accuracy" id="toc-page-3.-forecast-accuracy" class="nav-link" data-scroll-target="#page-3.-forecast-accuracy">Page 3. Forecast accuracy</a></li>
+  <li><a href="#page-4.-supplier-allocation-and-purchasing" id="toc-page-4.-supplier-allocation-and-purchasing" class="nav-link" data-scroll-target="#page-4.-supplier-allocation-and-purchasing">Page 4. Supplier allocation and purchasing</a></li>
+  <li><a href="#page-5.-inventory" id="toc-page-5.-inventory" class="nav-link" data-scroll-target="#page-5.-inventory">Page 5. Inventory</a></li>
+  <li><a href="#page-6.-cost-and-savings" id="toc-page-6.-cost-and-savings" class="nav-link" data-scroll-target="#page-6.-cost-and-savings">Page 6. Cost and savings</a></li>
+  <li><a href="#page-7.-scenarios-and-risk" id="toc-page-7.-scenarios-and-risk" class="nav-link" data-scroll-target="#page-7.-scenarios-and-risk">Page 7. Scenarios and risk</a></li>
+  </ul></li>
+  <li><a href="#checks-you-can-run" id="toc-checks-you-can-run" class="nav-link" data-scroll-target="#checks-you-can-run">5. Checks you can run</a></li>
+  <li><a href="#adapting-to-the-brief" id="toc-adapting-to-the-brief" class="nav-link" data-scroll-target="#adapting-to-the-brief">6. Adapting to the brief</a></li>
+  <li><a href="#known-limits" id="toc-known-limits" class="nav-link" data-scroll-target="#known-limits">7. Known limits</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="dashboard-guide-phase-7" class="level1">
+<h1>Dashboard guide (Phase 7)</h1>
+<p>This guide covers the seven-page Planning Analytics Workspace (PAW) book for the card optimization model. The views, MDX queries and KPI definitions exist on PA101, and the book is generated from them.</p>
+<blockquote class="blockquote">
+<p><strong>The seven pages are a proposal.</strong> The brief that lists the pages is not in the repository, so the pages below were chosen to follow the Phase 6 story. If your brief names different pages, the views can be re-grouped without changing any definition (see “Adapting to the brief”).</p>
+</blockquote>
+<section id="what-can-be-automated" class="level2">
+<h2 class="anchored" data-anchor-id="what-can-be-automated">1. What can be automated</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Capability</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Create cube views the book reads from</td>
+<td><strong>Done.</strong> 24 <code>CO_Dash_</code> views on PA101</td>
+<td><code>scripts/build_dashboard.py --apply</code>, 24 of 24 views equal their MDX</td>
+</tr>
+<tr class="even">
+<td>List Workspace content</td>
+<td><strong>Verified, read-only</strong></td>
+<td>GET on <code>/api/v1/content/assets(path='shared')/assets</code> returned 200</td>
+</tr>
+<tr class="odd">
+<td>Read a book’s layout</td>
+<td><strong>Verified</strong></td>
+<td>GET <code>/api/v1/content/assets('&lt;id&gt;')/content</code> returns the book JSON</td>
+</tr>
+<tr class="even">
+<td>Write a book’s layout</td>
+<td><strong>Done, on one book only</strong></td>
+<td>PUT to the same <code>/content</code> URL (the <code>Allow</code> header lists PUT). 201, then read back identical</td>
+</tr>
+<tr class="odd">
+<td>Create a new book through the API</td>
+<td><strong>Not attempted</strong></td>
+<td>The book <code>CO Card Optimization</code> was created by you with its seven empty tabs</td>
+</tr>
+<tr class="even">
+<td>Chart widgets</td>
+<td><strong>Not generated</strong></td>
+<td>No chart widget was ever saved by hand, so the format is unknown. Tables only</td>
+</tr>
+</tbody>
+</table>
+<section id="how-the-book-is-built" class="level3">
+<h3 class="anchored" data-anchor-id="how-the-book-is-built">How the book is built</h3>
+<p>The book <code>/shared/CO Card Optimization</code> holds seven tabs. You added one view widget, one more view widget and one text widget by hand on the first tab. Those showed the JSON that Workspace writes. <code>src/co_pa/book.py</code> rebuilds that JSON from the MDX of each <code>CO_Dash_</code> view. A test (<code>tests/unit/test_phase7_book.py</code>) regenerates your two saved view widgets and checks that the query state inside them is identical, so the generator matches what Workspace itself wrote.</p>
+<ul>
+<li><code>scripts/build_book.py</code> reads the book, generates the seven tabs and reports. Nothing is sent.</li>
+<li><code>scripts/build_book.py --apply</code> backs up the current book to <code>dashboards/book/backups/</code>, then sends one PUT, then reads the book back and compares it.</li>
+<li>Guards (<code>src/co_pa/book_writer.py</code>): the approved-database gate must pass; the asset must be at exactly <code>/shared/CO Card Optimization</code> and be a book; tab titles and ids must be unchanged. Nothing is added, renamed or deleted, and no other Workspace asset is touched.</li>
+<li>Re-running replaces the widgets it generated, so it is safe to repeat. Edit the layout in <code>src/co_pa/book_layout.py</code> (positions, text) and re-run.</li>
+</ul>
+<p>Your three sample widgets on Executive Summary were replaced by the generated ones. The book as you saved it is kept in <code>dashboards/book/sample_widgets_book.json</code>.</p>
+</section>
+</section>
+<section id="check-the-book-in-workspace" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-book-in-workspace">2. Check the book in Workspace</h2>
+<ol type="1">
+<li>Open <code>https://&lt;host&gt;/?perspective=dashboard&amp;path=/shared/CO Card Optimization</code>.</li>
+<li>Visit each tab and check that every table loads and the text is readable.</li>
+<li>The tables are cube viewers. To make a chart, select the widget and change its visualization. Suggested types are in section 4. Save the book after any change in Workspace.</li>
+<li>If you edit the book in Workspace, running <code>build_book.py --apply</code> again will replace the generated widgets on every tab. Edit <code>book_layout.py</code> instead, or skip the re-run.</li>
+</ol>
+<p>The MDX for every view is in <code>dashboards/mdx/</code>, the page definition in <code>dashboards/dashboard_spec.json</code>, and the KPI definitions in <code>dashboards/kpis.csv</code>.</p>
+</section>
+<section id="wording-rules-for-the-whole-book" class="level2">
+<h2 class="anchored" data-anchor-id="wording-rules-for-the-whole-book">3. Wording rules for the whole book</h2>
+<p>These come from the Phase 6 report. Keep them on the page, not only in this guide.</p>
+<ol type="1">
+<li><strong>Cost saving is the headline.</strong> Put <strong>working capital released</strong> in its own tile beside it. Never add the two, never label the sum.</li>
+<li><strong>Show Base beside Downside.</strong> Base (3.41%, 41.8M) is a best case. Downside (-0.76%, -8.0M) loses money against Traditional.</li>
+<li><strong>Say where the saving comes from.</strong> In Base, 87% (36.6M of 41.8M) comes from the supplier split and 13% (5.2M) from forecast and safety stock.</li>
+<li><strong>The Seasonal Naive Benchmark is a yardstick</strong>, calculated outside Planning Analytics. It is never a forecast, and no demand after 2024 comes from it.</li>
+<li><strong>Forecast uncertainty is unknown.</strong> The lower and upper bound measures are empty. Do not draw bands and do not show zero.</li>
+<li><strong>Prices and shares are monthly values.</strong> Never sum a unit price or an allocation share over months or years.</li>
+</ol>
+</section>
+<section id="the-seven-pages" class="level2">
+<h2 class="anchored" data-anchor-id="the-seven-pages">4. The seven pages</h2>
+<p>Numbers below are the reference run (Base demand unless stated).</p>
+<section id="page-1.-executive-summary" class="level3">
+<h3 class="anchored" data-anchor-id="page-1.-executive-summary">Page 1. Executive summary</h3>
+<p><em>How much does AI-Informed purchasing save, and how sure are we?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget</th>
+<th>View (cube <code>CO_Scenario_Summary</code>)</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Saving tiles (Base, Upside, Downside)</td>
+<td><code>CO_Dash_01_Headline_Saving</code></td>
+<td>Three KPI tiles</td>
+</tr>
+<tr class="even">
+<td>Working capital tiles</td>
+<td><code>CO_Dash_01_Working_Capital</code></td>
+<td>Three KPI tiles, placed beside the saving tiles</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>KPI</th>
+<th style="text-align: right;">Base</th>
+<th style="text-align: right;">Upside</th>
+<th style="text-align: right;">Downside</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cost saving</td>
+<td style="text-align: right;">41.8M</td>
+<td style="text-align: right;">38.5M</td>
+<td style="text-align: right;">-8.0M</td>
+</tr>
+<tr class="even">
+<td>Cost saving percent</td>
+<td style="text-align: right;">3.41%</td>
+<td style="text-align: right;">2.78%</td>
+<td style="text-align: right;">-0.76%</td>
+</tr>
+<tr class="odd">
+<td>Working capital released</td>
+<td style="text-align: right;">-0.7M</td>
+<td style="text-align: right;">+5.9M</td>
+<td style="text-align: right;">-7.6M</td>
+</tr>
+</tbody>
+</table>
+<p>Add a text widget: “Base is a best case. 87% of the Base saving comes from the supplier split.”</p>
+</section>
+<section id="page-2.-demand-forecast" class="level3">
+<h3 class="anchored" data-anchor-id="page-2.-demand-forecast">Page 2. Demand forecast</h3>
+<p><em>What demand do we plan for, and where does it come from?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget</th>
+<th>View (cube <code>CO_Card_Demand</code>)</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Annual demand by version</td>
+<td><code>CO_Dash_02_Annual_By_Version</code></td>
+<td>Line chart</td>
+</tr>
+<tr class="even">
+<td>History and approved forecast by card</td>
+<td><code>CO_Dash_02_History_And_Approved_By_Card</code></td>
+<td>Line chart or table</td>
+</tr>
+<tr class="odd">
+<td>Provenance check</td>
+<td><code>CO_Dash_02_Provenance_Check</code></td>
+<td>Small table, expect 3 everywhere</td>
+</tr>
+</tbody>
+</table>
+<p>Reference: history 15.44M (2022), 15.85M (2023), 16.18M (2024); Approved Forecast 16.41M (2025). Multivariate runs 46 to 53% above history for 18g Metal and 18g Titanium; say so in a note.</p>
+</section>
+<section id="page-3.-forecast-accuracy" class="level3">
+<h3 class="anchored" data-anchor-id="page-3.-forecast-accuracy">Page 3. Forecast accuracy</h3>
+<p><em>How good are the native forecasts against a simple yardstick?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget</th>
+<th>View (cube <code>CO_Forecast_Validation</code>)</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Metrics per card and method</td>
+<td><code>CO_Dash_03_Backtest_Metrics</code></td>
+<td>Table</td>
+</tr>
+<tr class="even">
+<td>MASE per card and method</td>
+<td><code>CO_Dash_03_MASE_By_Version</code></td>
+<td>Clustered bar</td>
+</tr>
+</tbody>
+</table>
+<p>Over 36 holdout months no native method beats the benchmark, except Univariate on 18g Titanium, which is modestly better. A MASE above 1 means worse than the yardstick.</p>
+</section>
+<section id="page-4.-supplier-allocation-and-purchasing" class="level3">
+<h3 class="anchored" data-anchor-id="page-4.-supplier-allocation-and-purchasing">Page 4. Supplier allocation and purchasing</h3>
+<p><em>How is the volume split between suppliers, and what does it cost?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget</th>
+<th>View</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Allocation share by month (18g Metal)</td>
+<td><code>CO_Dash_04_Share_By_Month</code> (<code>CO_Supplier_Allocation</code>)</td>
+<td>Line chart</td>
+</tr>
+<tr class="even">
+<td>Purchase cost by supplier and year</td>
+<td><code>CO_Dash_04_Purchase_Cost_By_Year</code> (<code>CO_Procurement_Orders</code>)</td>
+<td>Stacked column</td>
+</tr>
+<tr class="odd">
+<td>Order quantity by supplier and year</td>
+<td><code>CO_Dash_04_Order_Quantity_By_Year</code></td>
+<td>Stacked column</td>
+</tr>
+<tr class="even">
+<td>Unit price at each December</td>
+<td><code>CO_Dash_04_Unit_Price_December</code></td>
+<td>Table (a price is a point value)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="page-5.-inventory" class="level3">
+<h3 class="anchored" data-anchor-id="page-5.-inventory">Page 5. Inventory</h3>
+<p><em>How much stock do we hold, and do we still serve demand?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget</th>
+<th>View</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Month-end inventory</td>
+<td><code>CO_Dash_05_Ending_Inventory_Monthly</code> (<code>CO_Inventory_Planning</code>)</td>
+<td>Line chart</td>
+</tr>
+<tr class="even">
+<td>Month-end backorder</td>
+<td><code>CO_Dash_05_Ending_Backorder_Monthly</code></td>
+<td>Line chart (all zero in Base: say “no backorders”)</td>
+</tr>
+<tr class="odd">
+<td>Service level and inventory by strategy</td>
+<td><code>CO_Dash_05_Inventory_KPIs</code> (<code>CO_Scenario_Summary</code>)</td>
+<td>Table</td>
+</tr>
+<tr class="even">
+<td>Per-year view for AI-Informed</td>
+<td><code>CO_Dash_05_Inventory_By_Year</code></td>
+<td>Column chart</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="page-6.-cost-and-savings" class="level3">
+<h3 class="anchored" data-anchor-id="page-6.-cost-and-savings">Page 6. Cost and savings</h3>
+<p><em>Where does the saving come from, and when does it arrive?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget (cube <code>CO_Scenario_Summary</code>)</th>
+<th>View</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Cost by category and strategy</td>
+<td><code>CO_Dash_06_Cost_Breakdown</code></td>
+<td>Stacked bar</td>
+</tr>
+<tr class="even">
+<td>Saving by category</td>
+<td><code>CO_Dash_06_Savings_By_Category</code></td>
+<td>Waterfall or bar</td>
+</tr>
+<tr class="odd">
+<td>Saving by year</td>
+<td><code>CO_Dash_06_Savings_By_Year</code></td>
+<td>Column plus line (cumulative)</td>
+</tr>
+<tr class="even">
+<td>Saving by card</td>
+<td><code>CO_Dash_06_Savings_By_Card</code></td>
+<td>Bar</td>
+</tr>
+<tr class="odd">
+<td>Running saving by month, 3 scenarios</td>
+<td><code>CO_Dash_06_Cumulative_Savings_Monthly</code></td>
+<td>Line chart</td>
+</tr>
+<tr class="even">
+<td>Cash view including inventory change</td>
+<td><code>CO_Dash_06_Cash_View</code></td>
+<td>Table, labelled “cash view, not the headline”</td>
+</tr>
+</tbody>
+</table>
+<p>Purchase savings are positive while holding and obsolescence savings are slightly negative: AI-Informed holds a little more stock. Show that, do not hide it.</p>
+</section>
+<section id="page-7.-scenarios-and-risk" class="level3">
+<h3 class="anchored" data-anchor-id="page-7.-scenarios-and-risk">Page 7. Scenarios and risk</h3>
+<p><em>How does the answer change if demand turns out differently?</em></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Widget (cube <code>CO_Scenario_Summary</code>)</th>
+<th>View</th>
+<th>Suggested visual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Saving percent, strategy by scenario</td>
+<td><code>CO_Dash_07_Saving_Percent_Matrix</code></td>
+<td>Heat-map table</td>
+</tr>
+<tr class="even">
+<td>Saving, strategy by scenario</td>
+<td><code>CO_Dash_07_Saving_Matrix</code></td>
+<td>Table</td>
+</tr>
+<tr class="odd">
+<td>Total cost, strategy by scenario</td>
+<td><code>CO_Dash_07_Total_Cost_Matrix</code></td>
+<td>Table</td>
+</tr>
+</tbody>
+</table>
+<p>Add text widgets for the 87% / 13% split and the sensitivity range. The split and the sensitivity tables are not in a cube; take them from <code>results/phase6/decomposition.csv</code> and <code>results/phase6/sensitivity.csv</code>, or read them from <code>docs/phase6_report.md</code>.</p>
+</section>
+</section>
+<section id="checks-you-can-run" class="level2">
+<h2 class="anchored" data-anchor-id="checks-you-can-run">5. Checks you can run</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/build_dashboard.py              <span class="co"># report only, rewrites local assets</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/validate_phase7.py <span class="at">--check-views</span>  <span class="co"># read-only, 57 checks</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/probe_workspace_api.py          <span class="co"># read-only list of /shared</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/build_book.py                   <span class="co"># generate and check the book, no write</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> scripts/build_book.py <span class="at">--apply</span>           <span class="co"># back up, write, read back</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>validate_phase7.py</code> runs all 24 queries, checks that the nine headline KPIs equal <code>results/phase6/key_numbers.json</code>, and checks each server view returns exactly what its MDX returns. Its report is <code>dashboards/validation.json</code>.</p>
+</section>
+<section id="adapting-to-the-brief" class="level2">
+<h2 class="anchored" data-anchor-id="adapting-to-the-brief">6. Adapting to the brief</h2>
+<p>Each page is a list of views in <code>src/co_pa/dashboard.py</code>. To add or move a view, edit one function there (<code>_page1</code> to <code>_page7</code>), add its position in <code>src/co_pa/book_layout.py</code>, run <code>scripts/build_dashboard.py --apply</code>, then <code>scripts/build_book.py --apply</code>, then re-run the validation. The writer only creates or replaces views whose name starts with <code>CO_Dash_</code>; it never deletes.</p>
+</section>
+<section id="known-limits" class="level2">
+<h2 class="anchored" data-anchor-id="known-limits">7. Known limits</h2>
+<ul>
+<li>Only table and text widgets are generated. Charts are a click in Workspace (section 2).</li>
+<li>Whether each tab looks right on screen has not been checked by code. Please look at it.</li>
+<li>The book itself is created by you, not by code (section 1).</li>
+<li>Page 7’s decomposition and sensitivity are files, not cube data.</li>
+<li>Backorder is zero in the reference plan, so that chart is flat by design.</li>
+<li>The views read the model as deployed. If the model is redeployed with different members, run <code>build_dashboard.py</code>; it checks every view against the model before writing.</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

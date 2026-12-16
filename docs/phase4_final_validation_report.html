@@ -1,0 +1,2873 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>phase4_final_validation_report – Card Optimization on Planning Analytics</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-cb61c712ca1a7fe70a83faed8e4da2d7.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Card Optimization on Planning Analytics</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Overview</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../results.html"> 
+<span class="menu-text">Results</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-method" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Method</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-method">    
+        <li>
+    <a class="dropdown-item" href="../docs/architecture.html">
+ <span class="dropdown-text">Architecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/data_dictionary.html">
+ <span class="dropdown-text">Data dictionary</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/history_profile_findings.html">
+ <span class="dropdown-text">History profile</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/forecasting_guide.html">
+ <span class="dropdown-text">Forecasting guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase4_final_validation_report.html">
+ <span class="dropdown-text">Forecast validation (Phase 4)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase5_report.html">
+ <span class="dropdown-text">Inventory and suppliers (Phase 5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/phase6_report.html">
+ <span class="dropdown-text">Financial analysis (Phase 6)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/dashboard_guide.html">
+ <span class="dropdown-text">Dashboard guide</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-run-it" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Run it</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-run-it">    
+        <li>
+    <a class="dropdown-item" href="../docs/validation_report.html">
+ <span class="dropdown-text">Validation report</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/deployment_guide.html">
+ <span class="dropdown-text">Deployment guide</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/demo_script.html">
+ <span class="dropdown-text">Demo script</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../docs/techzone_lab.html">
+ <span class="dropdown-text">TechZone lab</span></a>
+  </li>  
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#phase-4-final-validation-and-phase-5-readiness-report" id="toc-phase-4-final-validation-and-phase-5-readiness-report" class="nav-link active" data-scroll-target="#phase-4-final-validation-and-phase-5-readiness-report">Phase 4 Final Validation and Phase 5 Readiness Report</a>
+  <ul class="collapse">
+  <li><a href="#executive-summary" id="toc-executive-summary" class="nav-link" data-scroll-target="#executive-summary">Executive summary</a></li>
+  <li><a href="#final-data-integrity-audit" id="toc-final-data-integrity-audit" class="nav-link" data-scroll-target="#final-data-integrity-audit">1. Final data integrity audit</a>
+  <ul class="collapse">
+  <li><a href="#inventory" id="toc-inventory" class="nav-link" data-scroll-target="#inventory">1.1 Inventory</a></li>
+  <li><a href="#the-twelve-requested-checks" id="toc-the-twelve-requested-checks" class="nav-link" data-scroll-target="#the-twelve-requested-checks">1.2 The twelve requested checks</a></li>
+  <li><a href="#leakage" id="toc-leakage" class="nav-link" data-scroll-target="#leakage">1.3 Leakage</a></li>
+  <li><a href="#missing-confidence-bounds" id="toc-missing-confidence-bounds" class="nav-link" data-scroll-target="#missing-confidence-bounds">1.4 Missing confidence bounds</a></li>
+  </ul></li>
+  <li><a href="#regression-test-results" id="toc-regression-test-results" class="nav-link" data-scroll-target="#regression-test-results">2. Regression test results</a></li>
+  <li><a href="#comparative-forecast-performance" id="toc-comparative-forecast-performance" class="nav-link" data-scroll-target="#comparative-forecast-performance">3. Comparative forecast performance</a>
+  <ul class="collapse">
+  <li><a href="#pooled-summary-36-months" id="toc-pooled-summary-36-months" class="nav-link" data-scroll-target="#pooled-summary-36-months">3.1 Pooled summary (36 months)</a></li>
+  <li><a href="#every-origin-every-method" id="toc-every-origin-every-method" class="nav-link" data-scroll-target="#every-origin-every-method">3.2 Every origin, every method</a></li>
+  <li><a href="#caveats-on-these-results" id="toc-caveats-on-these-results" class="nav-link" data-scroll-target="#caveats-on-these-results">3.3 Caveats on these results</a></li>
+  <li><a href="#paw-preview-metrics-are-not-comparable-to-these" id="toc-paw-preview-metrics-are-not-comparable-to-these" class="nav-link" data-scroll-target="#paw-preview-metrics-are-not-comparable-to-these">3.4 PAW preview metrics are not comparable to these</a></li>
+  </ul></li>
+  <li><a href="#forecast-horizon-profiles" id="toc-forecast-horizon-profiles" class="nav-link" data-scroll-target="#forecast-horizon-profiles">4. Forecast horizon profiles</a>
+  <ul class="collapse">
+  <li><a href="#findings" id="toc-findings" class="nav-link" data-scroll-target="#findings">Findings</a></li>
+  <li><a href="#why-the-multivariate-result-cannot-be-treated-as-evidence" id="toc-why-the-multivariate-result-cannot-be-treated-as-evidence" class="nav-link" data-scroll-target="#why-the-multivariate-result-cannot-be-treated-as-evidence">4.1 Why the multivariate result cannot be treated as evidence</a></li>
+  </ul></li>
+  <li><a href="#recommended-forecast-methodology-by-card" id="toc-recommended-forecast-methodology-by-card" class="nav-link" data-scroll-target="#recommended-forecast-methodology-by-card">5. Recommended forecast methodology by card</a>
+  <ul class="collapse">
+  <li><a href="#do-we-need-more-testing" id="toc-do-we-need-more-testing" class="nav-link" data-scroll-target="#do-we-need-more-testing">Do we need more testing?</a></li>
+  </ul></li>
+  <li><a href="#remaining-forecasting-limitations" id="toc-remaining-forecasting-limitations" class="nav-link" data-scroll-target="#remaining-forecasting-limitations">6. Remaining forecasting limitations</a></li>
+  <li><a href="#proposed-approved-forecast-population-plan" id="toc-proposed-approved-forecast-population-plan" class="nav-link" data-scroll-target="#proposed-approved-forecast-population-plan">7. Proposed Approved Forecast population plan</a></li>
+  <li><a href="#phase-5-readiness-assessment" id="toc-phase-5-readiness-assessment" class="nav-link" data-scroll-target="#phase-5-readiness-assessment">8. Phase 5 readiness assessment</a>
+  <ul class="collapse">
+  <li><a href="#verdict" id="toc-verdict" class="nav-link" data-scroll-target="#verdict">8.1 Verdict</a></li>
+  <li><a href="#requirement-by-requirement" id="toc-requirement-by-requirement" class="nav-link" data-scroll-target="#requirement-by-requirement">8.2 Requirement by requirement</a></li>
+  <li><a href="#live-summary-cube-today" id="toc-live-summary-cube-today" class="nav-link" data-scroll-target="#live-summary-cube-today">8.3 Live Summary cube today</a></li>
+  <li><a href="#blockers-and-issues" id="toc-blockers-and-issues" class="nav-link" data-scroll-target="#blockers-and-issues">8.4 Blockers and issues</a></li>
+  <li><a href="#phase-5-implementation-plan" id="toc-phase-5-implementation-plan" class="nav-link" data-scroll-target="#phase-5-implementation-plan">8.5 Phase 5 implementation plan</a></li>
+  </ul></li>
+  <li><a href="#decisions-and-approvals-needed-from-you" id="toc-decisions-and-approvals-needed-from-you" class="nav-link" data-scroll-target="#decisions-and-approvals-needed-from-you">9. Decisions and approvals needed from you</a></li>
+  <li><a href="#appendix-a.-method-notes" id="toc-appendix-a.-method-notes" class="nav-link" data-scroll-target="#appendix-a.-method-notes">Appendix A. Method notes</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<section id="phase-4-final-validation-and-phase-5-readiness-report" class="level1">
+<h1>Phase 4 Final Validation and Phase 5 Readiness Report</h1>
+<p>Status: <strong>read-only audit complete. Nothing was written to PA101 and nothing was deployed.</strong> Approved Forecast is still empty and stays empty until you approve the selection in section 7.</p>
+<p>Evidence files (all reproducible with <code>.venv/bin/python scripts/audit_phase4.py</code>, which only reads):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../results/phase4_audit/audit_phase4_output.txt"><code>results/phase4_audit/audit_phase4_output.txt</code></a></td>
+<td>Console output of the integrity audit and comparative report</td>
+</tr>
+<tr class="even">
+<td><a href="../results/phase4_audit/integrity_audit.json"><code>results/phase4_audit/integrity_audit.json</code></a></td>
+<td>Every check, inventory counts, and SHA-256 fingerprint per version and measure</td>
+</tr>
+<tr class="odd">
+<td><a href="../results/phase4_audit/comparative_backtest.csv"><code>results/phase4_audit/comparative_backtest.csv</code></a></td>
+<td>All metrics, every origin and pooled</td>
+</tr>
+<tr class="even">
+<td><a href="../results/phase4_audit/horizon_profiles.csv"><code>results/phase4_audit/horizon_profiles.csv</code></a></td>
+<td>Horizon profiles</td>
+</tr>
+<tr class="odd">
+<td><code>results/phase4_audit/CO_Card_Demand_snapshot.csv</code>, <code>CO_Demand_Drivers_snapshot.csv</code></td>
+<td>Full read of both forecast cubes, so every number below can be re-derived offline</td>
+</tr>
+<tr class="even">
+<td><code>results/phase4_audit/validate_forecasts_output.txt</code>, <code>validate_model_output.txt</code></td>
+<td>Output of the existing validators</td>
+</tr>
+</tbody>
+</table>
+<section id="executive-summary" class="level2">
+<h2 class="anchored" data-anchor-id="executive-summary">Executive summary</h2>
+<ol type="1">
+<li><strong>One audit failure, and it is a real one.</strong> <code>Multivariate Forecast</code> holds all 384 predictions but <strong>0 of 384 provenance codes</strong>. Every other expected item passes. Total predictions are 2,592 as expected. Total provenance is 1,056, not 1,440; the whole 384 gap is this version. Nothing mislabels a missing prediction. Fixing it is a gated write of 384 cells with the value 3, and I have not done it. See decision D1.</li>
+<li><strong>No native methodology clearly beats the seasonal naive benchmark.</strong> Over the pooled 36 holdout months, the only win is <strong>Univariate on 18g Titanium</strong> (MASE 1.36 vs 1.53, sMAPE 9.53% vs 10.90%, modest and from three origins). For 13g Metal and PVC Plastic both native methods are clearly worse. For 18g Metal both are worse, Univariate narrowly (RMSE +6%).</li>
+<li><strong>The multivariate forecast adds no independent information.</strong> The three drivers are a decomposition of the target (they sum to 94 to 97% of demand in every one of the 288 card-months, level R-squared 0.99). The ARIMAX output equals about 1.04 to 1.06 times the sum of the three driver forecasts in every month. The 99%+ preview accuracy is therefore an accounting identity, not predictive evidence. The same driver forecasts exceed the univariate demand forecast itself in 91 of 96 months for 18g Metal and 96 of 96 for 18g Titanium. The multivariate path inherits that, and reaches 46% (18g Metal) and 53% (18g Titanium) above the historical maximum.</li>
+<li><strong>Recommended candidate, pending your approval:</strong> Univariate Forecast for 13g Metal, 18g Metal and 18g Titanium. For PVC Plastic, Univariate Outlier Adjusted, conditional on a three-run PVC-only backtest. Multivariate is not recommended for any card.</li>
+<li><strong>Phase 5 is not ready to run yet.</strong> The structure is sound and rules compile. I found three blockers and seven further issues (section 8), the most important blocker being that <strong>Approved Forecast would be used both to plan and as “realized” demand</strong>, which hands the AI-Informed strategy perfect foresight. Separately, a closing-balance roll-up is not working on the server (quarter, year and total values for Ending Inventory are sums of months).</li>
+</ol>
+<hr>
+</section>
+<section id="final-data-integrity-audit" class="level2">
+<h2 class="anchored" data-anchor-id="final-data-integrity-audit">1. Final data integrity audit</h2>
+<section id="inventory" class="level3">
+<h3 class="anchored" data-anchor-id="inventory">1.1 Inventory</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 13%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 18%">
+<col style="width: 13%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Cube / Version</th>
+<th style="text-align: right;">Predictions</th>
+<th style="text-align: right;">Expected</th>
+<th style="text-align: right;">Provenance</th>
+<th style="text-align: right;">Expected</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>CO_Card_Demand / Univariate Forecast</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>CO_Card_Demand / Univariate Outlier Adjusted</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>CO_Card_Demand / <strong>Multivariate Forecast</strong></td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;">384</td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;">384</td>
+<td><strong>Fail (provenance)</strong></td>
+</tr>
+<tr class="even">
+<td>CO_Card_Demand / Backtest Univariate</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td>CO_Card_Demand / Backtest Multivariate</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td style="text-align: right;">144</td>
+<td>Pass</td>
+</tr>
+<tr class="even">
+<td>CO_Demand_Drivers / Univariate Forecast</td>
+<td style="text-align: right;">1,152</td>
+<td style="text-align: right;">1,152</td>
+<td style="text-align: right;">n/a</td>
+<td style="text-align: right;">n/a</td>
+<td>Pass</td>
+</tr>
+<tr class="odd">
+<td><strong>Total</strong></td>
+<td style="text-align: right;"><strong>2,592</strong></td>
+<td style="text-align: right;">2,592</td>
+<td style="text-align: right;"><strong>1,056</strong></td>
+<td style="text-align: right;">1,440</td>
+<td>Provenance short by 384</td>
+</tr>
+</tbody>
+</table>
+<p><code>CO_Driver_Combined</code> holds 2,016 copied values (864 history + 1,152 forecast) and is not counted as new predictions.</p>
+<p>Other populated versions, all as designed: Historical Actual 288 demand and 288 provenance (256 code 1, 32 code 2); Seasonal Naive Benchmark 144 and 144 (code 6); <code>CO_Forecast_Validation</code> 28 metric cells.</p>
+</section>
+<section id="the-twelve-requested-checks" class="level3">
+<h3 class="anchored" data-anchor-id="the-twelve-requested-checks">1.2 The twelve requested checks</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>#</th>
+<th>Check</th>
+<th>Result</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Full forecast and provenance completeness</td>
+<td><strong>Fail for Multivariate provenance only</strong></td>
+<td>Table above. All 12 horizon series have 96 of 96 months.</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Provenance codes equal 3</td>
+<td>Pass where present</td>
+<td>Univariate, Outlier Adjusted, both backtests: only code 3. Multivariate: none present.</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>No code labels a missing prediction</td>
+<td>Pass</td>
+<td>For all four versions that have codes, provenance coordinates equal demand coordinates exactly (0 orphan labels).</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>No negative or missing predictions</td>
+<td>Pass</td>
+<td>All 1,056 demand cells and all 1,152 driver cells are above zero; 96 of 96 months per series.</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Flat forecasts, unrealistic growth</td>
+<td><strong>Findings, section 4</strong></td>
+<td>PVC univariate repeats the identical 12-month pattern for all eight years. Multivariate 18g Metal and 18g Titanium exceed history by 46 to 53%. VAR backtests are nearly flat.</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Historical Actual preserved exactly</td>
+<td>Pass</td>
+<td>288 of 288 demand values equal <code>history_normalised.csv</code>, max difference 0.0. 864 of 864 driver values equal <code>driver_history_normalised.csv</code>, max difference 0.0.</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Previously validated forecast versions preserved</td>
+<td><strong>Cannot be proven bit-for-bit</strong></td>
+<td>No fingerprint of the earlier validated state was saved and the repo has no commits. Evidence available: counts match, <code>CO_Driver_Combined</code> equals history + Univariate driver forecast to 5.8e-11 over 2,016 of 2,016 cells, and the live read was identical on two reads. <strong>I saved SHA-256 fingerprints for every version and measure today as the baseline</strong> (in <code>integrity_audit.json</code>).</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Approved Forecast untouched</td>
+<td>Pass</td>
+<td>No cell in <code>Approved Forecast</code>, <code>Manual Plan</code> or <code>Test Fixture Forecast</code> in <code>CO_Card_Demand</code>.</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td><code>CO_Driver_Combined</code> consistent with source</td>
+<td>Pass</td>
+<td>2,016 of 2,016 cells; max difference 5.82e-11 (floating point).</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>No writes outside intended versions and periods</td>
+<td>Pass</td>
+<td>Cells exist only in expected versions. Horizon versions only in 2025-01 to 2032-12. Backtest and benchmark versions only in 2022-01 to 2024-12. No <code>Forecast Lower Bound</code> or <code>Forecast Upper Bound</code> cells anywhere. Stored cells in Phase 5 cubes: Orders 378 (scheduled receipts only), Allocation 0, Inventory 0, Cost 0, Summary 0.</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>No rule compilation or structure regression</td>
+<td>Pass</td>
+<td><code>CheckRules</code> returns no errors for all 5 rule cubes. Server rule text equals the local <code>.rux</code> files for all 5. 13 cubes, 21 dimensions, 1 process on the server. <code>validate_model.py</code> passes (all loaded counts match).</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Leakage</td>
+<td>Pass, with one note</td>
+<td>See 1.3.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="leakage" class="level3">
+<h3 class="anchored" data-anchor-id="leakage">1.3 Leakage</h3>
+<ul>
+<li><code>Backtest Univariate</code>: 0 of 144 forecasts within 0.5 cards of the realized value.</li>
+<li><code>Backtest Multivariate</code>: 1 of 144, <strong>18g Titanium 2022-05</strong> (difference 0.009 cards on a value near 1,100). Every other Titanium month differs by far more. With forecast errors of about 150 cards, one chance near-match in 144 cells is the expected rate (about 0.4), so this is not leakage. The project’s own <code>detect_leakage</code> test (all points equal) is clean.</li>
+<li>Limit of this check: the training window is a PAW setting and is not stored in the cube. I can show the results are inconsistent with leakage; I cannot read the window back.</li>
+</ul>
+</section>
+<section id="missing-confidence-bounds" class="level3">
+<h3 class="anchored" data-anchor-id="missing-confidence-bounds">1.4 Missing confidence bounds</h3>
+<p>No bound measure is populated for any forecast version. <code>validate_forecasts.py</code> shows interval width as NaN. This means <strong>uncertainty is unknown, not zero</strong>. Section 6 shows how Phase 5 can still size safety stock from backtest errors.</p>
+<hr>
+</section>
+</section>
+<section id="regression-test-results" class="level2">
+<h2 class="anchored" data-anchor-id="regression-test-results">2. Regression test results</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Check</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>pytest</code></td>
+<td><strong>170 passed</strong> (167 existing, 3 new for the audit metrics)</td>
+</tr>
+<tr class="even">
+<td><code>ruff check</code> on the files I added or changed</td>
+<td>Clean</td>
+</tr>
+<tr class="odd">
+<td><code>ruff check</code> on the whole repo</td>
+<td>3 E501 errors in <code>scripts/populate_driver_combined.py</code>, and <code>ruff format --check</code> would reformat the same file. <strong>Pre-existing, not changed by me.</strong></td>
+</tr>
+<tr class="even">
+<td><code>scripts/validate_model.py</code></td>
+<td>Exit 0. 13 cubes, dimension order, <code>CheckRules</code>, loaded counts (CO_Card_Demand 576, CO_Demand_Drivers 864, Pricing 100, Supply 40, Inventory Parameters 24, Strategy 10, Scenario 12, Orders 378) and Tier 1 unit price all pass.</td>
+</tr>
+<tr class="odd">
+<td><code>scripts/validate_forecasts.py</code> (report only)</td>
+<td>Exit 0. Shows <code>Provenance Code []</code> for all four Multivariate series, which confirms the audit finding. It would write 84 metric cells with <code>--apply</code>; I did not.</td>
+</tr>
+<tr class="even">
+<td><code>scripts/audit_phase4.py</code></td>
+<td>37 checks pass, 3 fail. All 3 failures are the same Multivariate provenance gap.</td>
+</tr>
+</tbody>
+</table>
+<p>The control-cube read of <code>}StatsByCube</code> is not available on this tenant (returns not found), so cell counts were taken from MDX reads instead.</p>
+<hr>
+</section>
+<section id="comparative-forecast-performance" class="level2">
+<h2 class="anchored" data-anchor-id="comparative-forecast-performance">3. Comparative forecast performance</h2>
+<p>Definitions (identical for every method, and tested against the project’s <code>forecasting.metrics</code>):</p>
+<ul>
+<li>Error = forecast minus actual. <strong>Signed bias is positive when the forecast is too high.</strong></li>
+<li>MAPE = mean of |error| / actual. sMAPE = mean of 2|error| / (|actual| + |forecast|). Both in percent.</li>
+<li>MASE scales each origin by the mean absolute seasonal (12-month) difference <strong>of that origin’s training months only</strong> (36, 48, 60 months). I checked one scale independently by hand (Titanium origin 1: 70.96).</li>
+<li>All three methods are scored on the same 36 months (2022-01 to 2024-12). The seasonal naive forecast is recomputed from the same training windows.</li>
+<li>“vs naive” is the percentage change against the benchmark on the same origin. <strong>Positive means worse.</strong></li>
+<li>Not covered: Univariate Outlier Adjusted and production ARIMAX have no rolling backtest. They are not scored here.</li>
+</ul>
+<section id="pooled-summary-36-months" class="level3">
+<h3 class="anchored" data-anchor-id="pooled-summary-36-months">3.1 Pooled summary (36 months)</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 7%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Card</th>
+<th>Method</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">MAPE %</th>
+<th style="text-align: right;">sMAPE %</th>
+<th style="text-align: right;">MASE</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">Bias %</th>
+<th style="text-align: right;">MASE vs naive</th>
+<th>Beats naive?</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13g Metal</td>
+<td>Seasonal Naive</td>
+<td style="text-align: right;">22,705</td>
+<td style="text-align: right;">28,317</td>
+<td style="text-align: right;">6.30</td>
+<td style="text-align: right;">6.41</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">-10,059</td>
+<td style="text-align: right;">-2.8</td>
+<td style="text-align: right;">n/a</td>
+<td>benchmark</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Univariate (Extended Auto)</td>
+<td style="text-align: right;">40,109</td>
+<td style="text-align: right;">50,855</td>
+<td style="text-align: right;">11.47</td>
+<td style="text-align: right;">11.10</td>
+<td style="text-align: right;">1.18</td>
+<td style="text-align: right;">+8,408</td>
+<td style="text-align: right;">+2.4</td>
+<td style="text-align: right;">+72.4%</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Multivariate (VAR)</td>
+<td style="text-align: right;">29,654</td>
+<td style="text-align: right;">38,709</td>
+<td style="text-align: right;">8.03</td>
+<td style="text-align: right;">8.44</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">-15,610</td>
+<td style="text-align: right;">-4.4</td>
+<td style="text-align: right;">+28.2%</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>18g Metal</td>
+<td>Seasonal Naive</td>
+<td style="text-align: right;">32,520</td>
+<td style="text-align: right;">44,822</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">6.48</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">-21,034</td>
+<td style="text-align: right;">-3.9</td>
+<td style="text-align: right;">n/a</td>
+<td>benchmark</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Univariate (Extended Auto)</td>
+<td style="text-align: right;">38,798</td>
+<td style="text-align: right;">47,630</td>
+<td style="text-align: right;">7.61</td>
+<td style="text-align: right;">7.68</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">-9,666</td>
+<td style="text-align: right;">-1.8</td>
+<td style="text-align: right;">+12.2%</td>
+<td>No (RMSE +6.3%)</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Multivariate (VAR)</td>
+<td style="text-align: right;">45,257</td>
+<td style="text-align: right;">59,020</td>
+<td style="text-align: right;">8.34</td>
+<td style="text-align: right;">8.64</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">-24,128</td>
+<td style="text-align: right;">-4.5</td>
+<td style="text-align: right;">+33.3%</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>18g Titanium</td>
+<td>Seasonal Naive</td>
+<td style="text-align: right;">118.9</td>
+<td style="text-align: right;">163.3</td>
+<td style="text-align: right;">10.74</td>
+<td style="text-align: right;">10.90</td>
+<td style="text-align: right;">1.53</td>
+<td style="text-align: right;">-63.0</td>
+<td style="text-align: right;">-5.5</td>
+<td style="text-align: right;">n/a</td>
+<td>benchmark</td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Univariate (Extended Auto)</strong></td>
+<td style="text-align: right;"><strong>105.9</strong></td>
+<td style="text-align: right;"><strong>156.0</strong></td>
+<td style="text-align: right;"><strong>9.67</strong></td>
+<td style="text-align: right;"><strong>9.53</strong></td>
+<td style="text-align: right;"><strong>1.36</strong></td>
+<td style="text-align: right;"><strong>-18.6</strong></td>
+<td style="text-align: right;"><strong>-1.6</strong></td>
+<td style="text-align: right;"><strong>-11.2%</strong></td>
+<td><strong>Yes (modest)</strong></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Multivariate (VAR)</td>
+<td style="text-align: right;">161.2</td>
+<td style="text-align: right;">200.2</td>
+<td style="text-align: right;">13.59</td>
+<td style="text-align: right;">14.84</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">-135.7</td>
+<td style="text-align: right;">-11.8</td>
+<td style="text-align: right;">+35.0%</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>PVC Plastic</td>
+<td>Seasonal Naive</td>
+<td style="text-align: right;">25,116</td>
+<td style="text-align: right;">28,842</td>
+<td style="text-align: right;">6.08</td>
+<td style="text-align: right;">5.91</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">+14,045</td>
+<td style="text-align: right;">+3.3</td>
+<td style="text-align: right;">n/a</td>
+<td>benchmark</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Univariate (Extended Auto)</td>
+<td style="text-align: right;">49,534</td>
+<td style="text-align: right;">64,482</td>
+<td style="text-align: right;">11.89</td>
+<td style="text-align: right;">10.98</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">+31,609</td>
+<td style="text-align: right;">+7.5</td>
+<td style="text-align: right;">+94.9%</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Multivariate (VAR)</td>
+<td style="text-align: right;">42,258</td>
+<td style="text-align: right;">50,185</td>
+<td style="text-align: right;">10.59</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">+36,916</td>
+<td style="text-align: right;">+8.8</td>
+<td style="text-align: right;">+72.3%</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Reading the table:</p>
+<ul>
+<li><strong>Titanium Univariate</strong> is the only pooled win: better MAE (-10.9%), RMSE (-4.5%), sMAPE (-12.6%), MASE (-11.2%) and bias (-1.6% vs -5.5%). It wins on origins 2022 (-24%) and 2024 (-12%) and loses 2023 (+3.6%). It has the smaller absolute error in 23 of 36 months. Three origins is thin evidence, and the naive benchmark itself is weak on this noisy card (MASE above 1).</li>
+<li><strong>18g Metal Univariate</strong> is close to the benchmark (MASE +12%, RMSE +6%) and wins origin 2023 (-33%), but loses 2022 and 2024.</li>
+<li><strong>13g Metal and PVC</strong>: both native methods are clearly worse than repeating last year. Univariate over-forecasts PVC by 7.5% on average and by 21% in 2023.</li>
+<li><strong>VAR vs Univariate</strong> (both native): VAR beats Univariate on 13g Metal and PVC and loses on 18g Metal and Titanium. This is a comparison of two historical configurations, not evidence about production ARIMAX.</li>
+<li><strong>Bias direction matters for Phase 5.</strong> The naive and VAR methods under-forecast three of four cards. Univariate over-forecasts PVC and 13g Metal, which means overstock risk there.</li>
+</ul>
+</section>
+<section id="every-origin-every-method" class="level3">
+<h3 class="anchored" data-anchor-id="every-origin-every-method">3.2 Every origin, every method</h3>
+<p>Bias is forecast minus actual (positive = over-forecast). ‘vs naive’ is the percentage change relative to the seasonal naive benchmark on the same origin: positive = worse.</p>
+<section id="g-metal" class="level4">
+<h4 class="anchored" data-anchor-id="g-metal">13g Metal</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Origin</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">MAPE %</th>
+<th style="text-align: right;">sMAPE %</th>
+<th style="text-align: right;">MASE</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">Bias %</th>
+<th style="text-align: right;">MAE vs naive</th>
+<th style="text-align: right;">RMSE vs naive</th>
+<th style="text-align: right;">sMAPE vs naive</th>
+<th style="text-align: right;">MASE vs naive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">25,731</td>
+<td style="text-align: right;">32,465</td>
+<td style="text-align: right;">7.37</td>
+<td style="text-align: right;">7.28</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">-2,426</td>
+<td style="text-align: right;">-0.7</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">15,789</td>
+<td style="text-align: right;">20,183</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">4.40</td>
+<td style="text-align: right;">0.47</td>
+<td style="text-align: right;">-2,512</td>
+<td style="text-align: right;">-0.7</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">26,596</td>
+<td style="text-align: right;">30,727</td>
+<td style="text-align: right;">7.17</td>
+<td style="text-align: right;">7.54</td>
+<td style="text-align: right;">0.90</td>
+<td style="text-align: right;">-25,239</td>
+<td style="text-align: right;">-6.7</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">22,705</td>
+<td style="text-align: right;">28,317</td>
+<td style="text-align: right;">6.30</td>
+<td style="text-align: right;">6.41</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">-10,059</td>
+<td style="text-align: right;">-2.8</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">34,721</td>
+<td style="text-align: right;">40,643</td>
+<td style="text-align: right;">10.21</td>
+<td style="text-align: right;">9.78</td>
+<td style="text-align: right;">0.91</td>
+<td style="text-align: right;">14,139</td>
+<td style="text-align: right;">+4.1</td>
+<td style="text-align: right;">+34.9%</td>
+<td style="text-align: right;">+25.2%</td>
+<td style="text-align: right;">+34.4%</td>
+<td style="text-align: right;">+34.9%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">65,094</td>
+<td style="text-align: right;">74,430</td>
+<td style="text-align: right;">18.62</td>
+<td style="text-align: right;">17.74</td>
+<td style="text-align: right;">1.92</td>
+<td style="text-align: right;">27,199</td>
+<td style="text-align: right;">+7.8</td>
+<td style="text-align: right;">+312.3%</td>
+<td style="text-align: right;">+268.8%</td>
+<td style="text-align: right;">+302.9%</td>
+<td style="text-align: right;">+312.3%</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">20,514</td>
+<td style="text-align: right;">23,809</td>
+<td style="text-align: right;">5.56</td>
+<td style="text-align: right;">5.76</td>
+<td style="text-align: right;">0.70</td>
+<td style="text-align: right;">-16,115</td>
+<td style="text-align: right;">-4.3</td>
+<td style="text-align: right;">-22.9%</td>
+<td style="text-align: right;">-22.5%</td>
+<td style="text-align: right;">-23.6%</td>
+<td style="text-align: right;">-22.9%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">40,109</td>
+<td style="text-align: right;">50,855</td>
+<td style="text-align: right;">11.47</td>
+<td style="text-align: right;">11.10</td>
+<td style="text-align: right;">1.18</td>
+<td style="text-align: right;">8,408</td>
+<td style="text-align: right;">+2.4</td>
+<td style="text-align: right;">+76.7%</td>
+<td style="text-align: right;">+79.6%</td>
+<td style="text-align: right;">+73.2%</td>
+<td style="text-align: right;">+72.4%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">32,706</td>
+<td style="text-align: right;">45,517</td>
+<td style="text-align: right;">8.82</td>
+<td style="text-align: right;">9.43</td>
+<td style="text-align: right;">0.86</td>
+<td style="text-align: right;">-15,786</td>
+<td style="text-align: right;">-4.6</td>
+<td style="text-align: right;">+27.1%</td>
+<td style="text-align: right;">+40.2%</td>
+<td style="text-align: right;">+29.6%</td>
+<td style="text-align: right;">+27.1%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">32,782</td>
+<td style="text-align: right;">36,972</td>
+<td style="text-align: right;">9.17</td>
+<td style="text-align: right;">9.42</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">-7,572</td>
+<td style="text-align: right;">-2.2</td>
+<td style="text-align: right;">+107.6%</td>
+<td style="text-align: right;">+83.2%</td>
+<td style="text-align: right;">+114.0%</td>
+<td style="text-align: right;">+107.6%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">23,473</td>
+<td style="text-align: right;">32,502</td>
+<td style="text-align: right;">6.10</td>
+<td style="text-align: right;">6.46</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">-23,473</td>
+<td style="text-align: right;">-6.3</td>
+<td style="text-align: right;">-11.7%</td>
+<td style="text-align: right;">+5.8%</td>
+<td style="text-align: right;">-14.2%</td>
+<td style="text-align: right;">-11.7%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">29,654</td>
+<td style="text-align: right;">38,709</td>
+<td style="text-align: right;">8.03</td>
+<td style="text-align: right;">8.44</td>
+<td style="text-align: right;">0.88</td>
+<td style="text-align: right;">-15,610</td>
+<td style="text-align: right;">-4.4</td>
+<td style="text-align: right;">+30.6%</td>
+<td style="text-align: right;">+36.7%</td>
+<td style="text-align: right;">+31.8%</td>
+<td style="text-align: right;">+28.2%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="g-metal-1" class="level4">
+<h4 class="anchored" data-anchor-id="g-metal-1">18g Metal</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Origin</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">MAPE %</th>
+<th style="text-align: right;">sMAPE %</th>
+<th style="text-align: right;">MASE</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">Bias %</th>
+<th style="text-align: right;">MAE vs naive</th>
+<th style="text-align: right;">RMSE vs naive</th>
+<th style="text-align: right;">sMAPE vs naive</th>
+<th style="text-align: right;">MASE vs naive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">22,983</td>
+<td style="text-align: right;">30,999</td>
+<td style="text-align: right;">5.00</td>
+<td style="text-align: right;">4.85</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">4,497</td>
+<td style="text-align: right;">+0.9</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">60,884</td>
+<td style="text-align: right;">69,523</td>
+<td style="text-align: right;">11.20</td>
+<td style="text-align: right;">12.15</td>
+<td style="text-align: right;">1.18</td>
+<td style="text-align: right;">-60,884</td>
+<td style="text-align: right;">-10.9</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">13,692</td>
+<td style="text-align: right;">15,251</td>
+<td style="text-align: right;">2.43</td>
+<td style="text-align: right;">2.45</td>
+<td style="text-align: right;">0.25</td>
+<td style="text-align: right;">-6,716</td>
+<td style="text-align: right;">-1.2</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">32,520</td>
+<td style="text-align: right;">44,822</td>
+<td style="text-align: right;">6.21</td>
+<td style="text-align: right;">6.48</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">-21,034</td>
+<td style="text-align: right;">-3.9</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">57,209</td>
+<td style="text-align: right;">61,397</td>
+<td style="text-align: right;">12.05</td>
+<td style="text-align: right;">11.80</td>
+<td style="text-align: right;">0.87</td>
+<td style="text-align: right;">1,193</td>
+<td style="text-align: right;">+0.2</td>
+<td style="text-align: right;">+148.9%</td>
+<td style="text-align: right;">+98.1%</td>
+<td style="text-align: right;">+143.3%</td>
+<td style="text-align: right;">+148.9%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">40,597</td>
+<td style="text-align: right;">50,336</td>
+<td style="text-align: right;">7.51</td>
+<td style="text-align: right;">8.01</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">-39,712</td>
+<td style="text-align: right;">-7.1</td>
+<td style="text-align: right;">-33.3%</td>
+<td style="text-align: right;">-27.6%</td>
+<td style="text-align: right;">-34.1%</td>
+<td style="text-align: right;">-33.3%</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">18,589</td>
+<td style="text-align: right;">22,419</td>
+<td style="text-align: right;">3.27</td>
+<td style="text-align: right;">3.23</td>
+<td style="text-align: right;">0.35</td>
+<td style="text-align: right;">9,522</td>
+<td style="text-align: right;">+1.7</td>
+<td style="text-align: right;">+35.8%</td>
+<td style="text-align: right;">+47.0%</td>
+<td style="text-align: right;">+31.9%</td>
+<td style="text-align: right;">+35.8%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">38,798</td>
+<td style="text-align: right;">47,630</td>
+<td style="text-align: right;">7.61</td>
+<td style="text-align: right;">7.68</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">-9,666</td>
+<td style="text-align: right;">-1.8</td>
+<td style="text-align: right;">+19.3%</td>
+<td style="text-align: right;">+6.3%</td>
+<td style="text-align: right;">+18.5%</td>
+<td style="text-align: right;">+12.2%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">52,288</td>
+<td style="text-align: right;">70,600</td>
+<td style="text-align: right;">10.57</td>
+<td style="text-align: right;">10.85</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">-26,406</td>
+<td style="text-align: right;">-5.3</td>
+<td style="text-align: right;">+127.5%</td>
+<td style="text-align: right;">+127.7%</td>
+<td style="text-align: right;">+123.7%</td>
+<td style="text-align: right;">+127.5%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">40,653</td>
+<td style="text-align: right;">47,216</td>
+<td style="text-align: right;">7.17</td>
+<td style="text-align: right;">7.34</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">-9,223</td>
+<td style="text-align: right;">-1.7</td>
+<td style="text-align: right;">-33.2%</td>
+<td style="text-align: right;">-32.1%</td>
+<td style="text-align: right;">-39.6%</td>
+<td style="text-align: right;">-33.2%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">42,829</td>
+<td style="text-align: right;">56,890</td>
+<td style="text-align: right;">7.27</td>
+<td style="text-align: right;">7.74</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">-36,754</td>
+<td style="text-align: right;">-6.5</td>
+<td style="text-align: right;">+212.8%</td>
+<td style="text-align: right;">+273.0%</td>
+<td style="text-align: right;">+216.7%</td>
+<td style="text-align: right;">+212.8%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">45,257</td>
+<td style="text-align: right;">59,020</td>
+<td style="text-align: right;">8.34</td>
+<td style="text-align: right;">8.64</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">-24,128</td>
+<td style="text-align: right;">-4.5</td>
+<td style="text-align: right;">+39.2%</td>
+<td style="text-align: right;">+31.7%</td>
+<td style="text-align: right;">+33.3%</td>
+<td style="text-align: right;">+33.3%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="g-titanium" class="level4">
+<h4 class="anchored" data-anchor-id="g-titanium">18g Titanium</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Origin</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">MAPE %</th>
+<th style="text-align: right;">sMAPE %</th>
+<th style="text-align: right;">MASE</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">Bias %</th>
+<th style="text-align: right;">MAE vs naive</th>
+<th style="text-align: right;">RMSE vs naive</th>
+<th style="text-align: right;">sMAPE vs naive</th>
+<th style="text-align: right;">MASE vs naive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">91.9</td>
+<td style="text-align: right;">103.2</td>
+<td style="text-align: right;">8.40</td>
+<td style="text-align: right;">8.69</td>
+<td style="text-align: right;">1.30</td>
+<td style="text-align: right;">-61.2</td>
+<td style="text-align: right;">-5.5</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">92.8</td>
+<td style="text-align: right;">161.5</td>
+<td style="text-align: right;">10.07</td>
+<td style="text-align: right;">8.69</td>
+<td style="text-align: right;">1.19</td>
+<td style="text-align: right;">44.2</td>
+<td style="text-align: right;">+4.1</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">171.8</td>
+<td style="text-align: right;">208.1</td>
+<td style="text-align: right;">13.74</td>
+<td style="text-align: right;">15.32</td>
+<td style="text-align: right;">2.10</td>
+<td style="text-align: right;">-171.8</td>
+<td style="text-align: right;">-13.8</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">118.9</td>
+<td style="text-align: right;">163.3</td>
+<td style="text-align: right;">10.74</td>
+<td style="text-align: right;">10.90</td>
+<td style="text-align: right;">1.53</td>
+<td style="text-align: right;">-63.0</td>
+<td style="text-align: right;">-5.5</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">70.0</td>
+<td style="text-align: right;">85.7</td>
+<td style="text-align: right;">6.32</td>
+<td style="text-align: right;">6.31</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">13.0</td>
+<td style="text-align: right;">+1.2</td>
+<td style="text-align: right;">-23.8%</td>
+<td style="text-align: right;">-17.0%</td>
+<td style="text-align: right;">-27.4%</td>
+<td style="text-align: right;">-23.8%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">96.2</td>
+<td style="text-align: right;">171.3</td>
+<td style="text-align: right;">10.58</td>
+<td style="text-align: right;">8.87</td>
+<td style="text-align: right;">1.23</td>
+<td style="text-align: right;">81.4</td>
+<td style="text-align: right;">+7.6</td>
+<td style="text-align: right;">+3.6%</td>
+<td style="text-align: right;">+6.1%</td>
+<td style="text-align: right;">+2.1%</td>
+<td style="text-align: right;">+3.6%</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">151.4</td>
+<td style="text-align: right;">190.6</td>
+<td style="text-align: right;">12.10</td>
+<td style="text-align: right;">13.41</td>
+<td style="text-align: right;">1.85</td>
+<td style="text-align: right;">-150.2</td>
+<td style="text-align: right;">-12.0</td>
+<td style="text-align: right;">-11.9%</td>
+<td style="text-align: right;">-8.4%</td>
+<td style="text-align: right;">-12.4%</td>
+<td style="text-align: right;">-11.9%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">105.9</td>
+<td style="text-align: right;">156.0</td>
+<td style="text-align: right;">9.67</td>
+<td style="text-align: right;">9.53</td>
+<td style="text-align: right;">1.36</td>
+<td style="text-align: right;">-18.6</td>
+<td style="text-align: right;">-1.6</td>
+<td style="text-align: right;">-10.9%</td>
+<td style="text-align: right;">-4.5%</td>
+<td style="text-align: right;">-12.6%</td>
+<td style="text-align: right;">-11.2%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">121.8</td>
+<td style="text-align: right;">147.0</td>
+<td style="text-align: right;">10.47</td>
+<td style="text-align: right;">11.28</td>
+<td style="text-align: right;">1.72</td>
+<td style="text-align: right;">-113.9</td>
+<td style="text-align: right;">-10.2</td>
+<td style="text-align: right;">+32.5%</td>
+<td style="text-align: right;">+42.4%</td>
+<td style="text-align: right;">+29.9%</td>
+<td style="text-align: right;">+32.5%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">83.4</td>
+<td style="text-align: right;">119.3</td>
+<td style="text-align: right;">8.13</td>
+<td style="text-align: right;">8.04</td>
+<td style="text-align: right;">1.07</td>
+<td style="text-align: right;">-14.8</td>
+<td style="text-align: right;">-1.4</td>
+<td style="text-align: right;">-10.2%</td>
+<td style="text-align: right;">-26.1%</td>
+<td style="text-align: right;">-7.5%</td>
+<td style="text-align: right;">-10.2%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">278.5</td>
+<td style="text-align: right;">290.5</td>
+<td style="text-align: right;">22.16</td>
+<td style="text-align: right;">25.18</td>
+<td style="text-align: right;">3.41</td>
+<td style="text-align: right;">-278.5</td>
+<td style="text-align: right;">-22.3</td>
+<td style="text-align: right;">+62.1%</td>
+<td style="text-align: right;">+39.6%</td>
+<td style="text-align: right;">+64.4%</td>
+<td style="text-align: right;">+62.1%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">161.2</td>
+<td style="text-align: right;">200.2</td>
+<td style="text-align: right;">13.59</td>
+<td style="text-align: right;">14.84</td>
+<td style="text-align: right;">2.07</td>
+<td style="text-align: right;">-135.7</td>
+<td style="text-align: right;">-11.8</td>
+<td style="text-align: right;">+35.6%</td>
+<td style="text-align: right;">+22.6%</td>
+<td style="text-align: right;">+36.1%</td>
+<td style="text-align: right;">+35.0%</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="pvc-plastic" class="level4">
+<h4 class="anchored" data-anchor-id="pvc-plastic">PVC Plastic</h4>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 6%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+<col style="width: 8%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Method</th>
+<th>Origin</th>
+<th style="text-align: right;">MAE</th>
+<th style="text-align: right;">RMSE</th>
+<th style="text-align: right;">MAPE %</th>
+<th style="text-align: right;">sMAPE %</th>
+<th style="text-align: right;">MASE</th>
+<th style="text-align: right;">Bias</th>
+<th style="text-align: right;">Bias %</th>
+<th style="text-align: right;">MAE vs naive</th>
+<th style="text-align: right;">RMSE vs naive</th>
+<th style="text-align: right;">sMAPE vs naive</th>
+<th style="text-align: right;">MASE vs naive</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">24,062</td>
+<td style="text-align: right;">26,146</td>
+<td style="text-align: right;">5.50</td>
+<td style="text-align: right;">5.44</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">8,414</td>
+<td style="text-align: right;">+1.9</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">33,958</td>
+<td style="text-align: right;">36,378</td>
+<td style="text-align: right;">8.37</td>
+<td style="text-align: right;">8.02</td>
+<td style="text-align: right;">0.65</td>
+<td style="text-align: right;">29,236</td>
+<td style="text-align: right;">+7.1</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Seasonal Naive</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">17,329</td>
+<td style="text-align: right;">22,103</td>
+<td style="text-align: right;">4.37</td>
+<td style="text-align: right;">4.27</td>
+<td style="text-align: right;">0.36</td>
+<td style="text-align: right;">4,484</td>
+<td style="text-align: right;">+1.1</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="even">
+<td>Seasonal Naive</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">25,116</td>
+<td style="text-align: right;">28,842</td>
+<td style="text-align: right;">6.08</td>
+<td style="text-align: right;">5.91</td>
+<td style="text-align: right;">0.46</td>
+<td style="text-align: right;">14,045</td>
+<td style="text-align: right;">+3.3</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+<td style="text-align: right;">-</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">45,701</td>
+<td style="text-align: right;">53,080</td>
+<td style="text-align: right;">10.49</td>
+<td style="text-align: right;">10.24</td>
+<td style="text-align: right;">0.68</td>
+<td style="text-align: right;">9,067</td>
+<td style="text-align: right;">+2.1</td>
+<td style="text-align: right;">+89.9%</td>
+<td style="text-align: right;">+103.0%</td>
+<td style="text-align: right;">+88.2%</td>
+<td style="text-align: right;">+89.9%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">89,794</td>
+<td style="text-align: right;">96,954</td>
+<td style="text-align: right;">21.88</td>
+<td style="text-align: right;">19.44</td>
+<td style="text-align: right;">1.71</td>
+<td style="text-align: right;">86,401</td>
+<td style="text-align: right;">+21.0</td>
+<td style="text-align: right;">+164.4%</td>
+<td style="text-align: right;">+166.5%</td>
+<td style="text-align: right;">+142.3%</td>
+<td style="text-align: right;">+164.4%</td>
+</tr>
+<tr class="odd">
+<td>Univariate (Extended Auto)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">13,106</td>
+<td style="text-align: right;">16,015</td>
+<td style="text-align: right;">3.29</td>
+<td style="text-align: right;">3.26</td>
+<td style="text-align: right;">0.27</td>
+<td style="text-align: right;">-641.5</td>
+<td style="text-align: right;">-0.2</td>
+<td style="text-align: right;">-24.4%</td>
+<td style="text-align: right;">-27.5%</td>
+<td style="text-align: right;">-23.6%</td>
+<td style="text-align: right;">-24.4%</td>
+</tr>
+<tr class="even">
+<td>Univariate (Extended Auto)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">49,534</td>
+<td style="text-align: right;">64,482</td>
+<td style="text-align: right;">11.89</td>
+<td style="text-align: right;">10.98</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">31,609</td>
+<td style="text-align: right;">+7.5</td>
+<td style="text-align: right;">+97.2%</td>
+<td style="text-align: right;">+123.6%</td>
+<td style="text-align: right;">+85.8%</td>
+<td style="text-align: right;">+94.9%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>1 (2022)</td>
+<td style="text-align: right;">32,878</td>
+<td style="text-align: right;">39,262</td>
+<td style="text-align: right;">7.73</td>
+<td style="text-align: right;">7.38</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">22,595</td>
+<td style="text-align: right;">+5.1</td>
+<td style="text-align: right;">+36.6%</td>
+<td style="text-align: right;">+50.2%</td>
+<td style="text-align: right;">+35.7%</td>
+<td style="text-align: right;">+36.6%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td>2 (2023)</td>
+<td style="text-align: right;">51,159</td>
+<td style="text-align: right;">58,212</td>
+<td style="text-align: right;">12.93</td>
+<td style="text-align: right;">11.90</td>
+<td style="text-align: right;">0.97</td>
+<td style="text-align: right;">50,437</td>
+<td style="text-align: right;">+12.2</td>
+<td style="text-align: right;">+50.7%</td>
+<td style="text-align: right;">+60.0%</td>
+<td style="text-align: right;">+48.4%</td>
+<td style="text-align: right;">+50.7%</td>
+</tr>
+<tr class="odd">
+<td>Multivariate (VAR)</td>
+<td>3 (2024)</td>
+<td style="text-align: right;">42,736</td>
+<td style="text-align: right;">51,239</td>
+<td style="text-align: right;">11.12</td>
+<td style="text-align: right;">10.29</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">37,717</td>
+<td style="text-align: right;">+9.2</td>
+<td style="text-align: right;">+146.6%</td>
+<td style="text-align: right;">+131.8%</td>
+<td style="text-align: right;">+141.2%</td>
+<td style="text-align: right;">+146.6%</td>
+</tr>
+<tr class="even">
+<td>Multivariate (VAR)</td>
+<td><strong>Pooled</strong></td>
+<td style="text-align: right;">42,258</td>
+<td style="text-align: right;">50,185</td>
+<td style="text-align: right;">10.59</td>
+<td style="text-align: right;">9.86</td>
+<td style="text-align: right;">0.79</td>
+<td style="text-align: right;">36,916</td>
+<td style="text-align: right;">+8.8</td>
+<td style="text-align: right;">+68.2%</td>
+<td style="text-align: right;">+74.0%</td>
+<td style="text-align: right;">+66.8%</td>
+<td style="text-align: right;">+72.3%</td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="caveats-on-these-results" class="level3">
+<h3 class="anchored" data-anchor-id="caveats-on-these-results">3.3 Caveats on these results</h3>
+<ul>
+<li>The backtest horizon is <strong>12 months</strong>. Production forecasts run <strong>96 months</strong>. These scores say nothing about 2027 to 2032 accuracy.</li>
+<li>Only three origins, 36 months pooled. Differences of 10% are within what one bad year can produce.</li>
+<li>Production Univariate Forecast settings (engine and model) are not recorded in the repo. I have assumed they match the Extended Auto backtest. <strong>Please confirm (decision D6).</strong></li>
+</ul>
+</section>
+<section id="paw-preview-metrics-are-not-comparable-to-these" class="level3">
+<h3 class="anchored" data-anchor-id="paw-preview-metrics-are-not-comparable-to-these">3.4 PAW preview metrics are not comparable to these</h3>
+<p>The reported PAW MASE values for two VAR backtests do not reproduce on any basis I tried:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Series</th>
+<th style="text-align: right;">PAW preview MASE</th>
+<th style="text-align: right;">My MASE (12-month seasonal scale)</th>
+<th style="text-align: right;">My MASE (1-month scale)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>18g Metal, 2022 holdout</td>
+<td style="text-align: right;">2.04</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">1.99</td>
+</tr>
+<tr class="even">
+<td>PVC Plastic, 2024 holdout</td>
+<td style="text-align: right;">2.03</td>
+<td style="text-align: right;">0.89</td>
+<td style="text-align: right;">1.72</td>
+</tr>
+</tbody>
+</table>
+<p>PAW’s MASE is clearly on a different scaling basis from the project benchmark (which uses 12-month seasonal differences). <strong>Do not compare PAW MASE against the benchmark MASE table (0.46 to 1.53).</strong> The sMAPE for 18g Metal that looked inconsistent was not used anywhere in this report.</p>
+<hr>
+</section>
+</section>
+<section id="forecast-horizon-profiles" class="level2">
+<h2 class="anchored" data-anchor-id="forecast-horizon-profiles">4. Forecast horizon profiles</h2>
+<p>Source: saved forecasts. Historical maximum month in brackets. “Above history max” counts months out of 96.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 7%">
+<col style="width: 7%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+<col style="width: 9%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Card</th>
+<th>Version</th>
+<th style="text-align: right;">2024 actual</th>
+<th style="text-align: right;">2025</th>
+<th style="text-align: right;">2028</th>
+<th style="text-align: right;">2032</th>
+<th style="text-align: right;">CAGR 2025-32</th>
+<th style="text-align: right;">Dec-2032</th>
+<th style="text-align: right;">Peak vs hist max</th>
+<th style="text-align: right;">Months above</th>
+<th style="text-align: right;">Seasonal amplitude</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>13g Metal (max 414,895)</td>
+<td>Univariate</td>
+<td style="text-align: right;">4,489,243</td>
+<td style="text-align: right;">4,637,407</td>
+<td style="text-align: right;">5,081,898</td>
+<td style="text-align: right;">5,674,553</td>
+<td style="text-align: right;">+2.9%</td>
+<td style="text-align: right;">500,666</td>
+<td style="text-align: right;">+20.7%</td>
+<td style="text-align: right;">62</td>
+<td style="text-align: right;">12.6%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Outlier Adjusted</td>
+<td style="text-align: right;">identical to Univariate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Multivariate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4,629,237</td>
+<td style="text-align: right;">5,008,431</td>
+<td style="text-align: right;">5,591,896</td>
+<td style="text-align: right;">+2.7%</td>
+<td style="text-align: right;">500,144</td>
+<td style="text-align: right;">+20.5%</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">15.3%</td>
+</tr>
+<tr class="even">
+<td>18g Metal (max 613,359)</td>
+<td>Univariate</td>
+<td style="text-align: right;">6,778,447</td>
+<td style="text-align: right;">6,782,166</td>
+<td style="text-align: right;">7,170,337</td>
+<td style="text-align: right;">8,513,342</td>
+<td style="text-align: right;">+3.3%</td>
+<td style="text-align: right;">768,613</td>
+<td style="text-align: right;">+26.1%</td>
+<td style="text-align: right;">59</td>
+<td style="text-align: right;">19.0%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Outlier Adjusted</td>
+<td style="text-align: right;">identical to Univariate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><strong>Multivariate</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">7,205,398</td>
+<td style="text-align: right;">8,470,789</td>
+<td style="text-align: right;">10,157,977</td>
+<td style="text-align: right;"><strong>+5.0%</strong></td>
+<td style="text-align: right;"><strong>898,844</strong></td>
+<td style="text-align: right;"><strong>+46.5%</strong></td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">14.6%</td>
+</tr>
+<tr class="odd">
+<td>18g Titanium (max 1,321)</td>
+<td>Univariate</td>
+<td style="text-align: right;">14,970</td>
+<td style="text-align: right;">15,590</td>
+<td style="text-align: right;">17,452</td>
+<td style="text-align: right;">19,933</td>
+<td style="text-align: right;">+3.6%</td>
+<td style="text-align: right;">1,710</td>
+<td style="text-align: right;">+31.3%</td>
+<td style="text-align: right;">85</td>
+<td style="text-align: right;">12.1%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Outlier Adjusted</td>
+<td style="text-align: right;">identical to Univariate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;"></td>
+</tr>
+<tr class="odd">
+<td></td>
+<td><strong>Multivariate</strong></td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">16,735</td>
+<td style="text-align: right;">19,349</td>
+<td style="text-align: right;">22,776</td>
+<td style="text-align: right;"><strong>+4.5%</strong></td>
+<td style="text-align: right;"><strong>2,026</strong></td>
+<td style="text-align: right;"><strong>+53.4%</strong></td>
+<td style="text-align: right;">93</td>
+<td style="text-align: right;">14.5%</td>
+</tr>
+<tr class="even">
+<td>PVC Plastic (max 531,490)</td>
+<td>Univariate</td>
+<td style="text-align: right;">4,894,572</td>
+<td style="text-align: right;">4,886,081</td>
+<td style="text-align: right;">4,886,081</td>
+<td style="text-align: right;">4,886,081</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">463,376</td>
+<td style="text-align: right;">-12.8%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">34.0%</td>
+</tr>
+<tr class="odd">
+<td></td>
+<td>Outlier Adjusted</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">4,979,526</td>
+<td style="text-align: right;">4,979,526</td>
+<td style="text-align: right;">4,979,526</td>
+<td style="text-align: right;">0.0%</td>
+<td style="text-align: right;">463,922</td>
+<td style="text-align: right;">-12.7%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">24.6%</td>
+</tr>
+<tr class="even">
+<td></td>
+<td>Multivariate</td>
+<td style="text-align: right;"></td>
+<td style="text-align: right;">5,008,891</td>
+<td style="text-align: right;">4,918,848</td>
+<td style="text-align: right;">4,798,791</td>
+<td style="text-align: right;">-0.6%</td>
+<td style="text-align: right;">447,601</td>
+<td style="text-align: right;">-12.5%</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">25.0%</td>
+</tr>
+</tbody>
+</table>
+<p>Historical context: 2019 to 2024 CAGR is 13g Metal +3.7%, 18g Metal +7.2%, Titanium +4.8%, PVC -3.5%. Historical seasonal amplitude (2023 to 2024) is 16.7%, 18.9%, 25.7% and 24.4% respectively.</p>
+<p>Exact values for the preview observations you listed: 13g Metal reaches 500,144 per month (Dec 2032), 18g Metal 898,844, Titanium 2,026, PVC 447,601. They match your approximations.</p>
+<section id="findings" class="level3">
+<h3 class="anchored" data-anchor-id="findings">Findings</h3>
+<ol type="1">
+<li><strong>Outlier Adjusted equals Univariate to full precision for 13g Metal, 18g Metal and Titanium</strong> (maximum difference 0.0). Only PVC differs (up to 27,922 cards a month). So for three cards the outlier run produced no information. I cannot tell from the cubes whether PAW flagged nothing, or flagged points it did not use. This needs your preview notes (decision D7).</li>
+<li><strong>PVC Univariate repeats one 12-month pattern for all eight years</strong> (every annual total is 4,886,081; Outlier Adjusted 4,979,526). That is a zero-trend seasonal model. It does not continue the historical decline of about -1% a year (2024) to -3.5% a year (five years). The unadjusted PVC seasonal amplitude (34.0%) is well above history (24.4%), consistent with the synthetic 2020 dip distorting the seasonal shape. The Outlier Adjusted amplitude (24.6%) matches history. This is an observation, not a validated result.</li>
+<li><strong>Both univariate forecasts damp the seasonality</strong> for Titanium (12.1% against 25.7% historically) and 13g Metal (12.6% against 16.7%). Monthly peaks will be understated, which matters for safety stock.</li>
+<li><strong>Multivariate growth is driven by the driver forecasts</strong>, not by an independent signal. See 4.1.</li>
+<li><strong>Titanium feasibility.</strong> Multivariate Titanium peaks at 2,026 cards a month against supplier capacity of 2,550 (A) and 2,200 (B): 79% of A alone, 92% of B alone, 43% of both combined. It is feasible only with both suppliers. Univariate peaks at 1,735 (68% of A, 79% of B). Capacity is not binding in aggregate for any card or version (highest combined utilisation 43%), but single-sourcing Titanium or 18g Metal under the multivariate path would be.</li>
+</ol>
+</section>
+<section id="why-the-multivariate-result-cannot-be-treated-as-evidence" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-multivariate-result-cannot-be-treated-as-evidence">4.1 Why the multivariate result cannot be treated as evidence</h3>
+<p>Investigated as you asked, using the stored data:</p>
+<ul>
+<li>The drivers are the issuance-reason decomposition of demand (<a href="../docs/history_profile_findings.html"><code>history_profile_findings.md</code></a> section 4 already noted this target-leakage risk). The three drivers equal 93 to 97% of demand in every card-month, with the remaining 3 to 7% being the unmodelled “Other” residual. Level correlation of the driver sum with demand is 0.995 to 0.997. Correlation of month-on-month changes is 0.965 to 0.988.</li>
+<li>Their mix is nearly constant (New Account about 40%, Renewal about 35%, Replacement about 20%, each with a standard deviation of about 1 point), and they are strongly correlated with each other (0.81 to 0.97). So the near-equal contributions (about 33% each) are what you would expect from nearly collinear parts. <strong>They carry no causal or robustness meaning.</strong></li>
+<li>ARIMAX output divided by the sum of the three future driver forecasts is 1.034 to 1.077 in every month (history implies about 1.05). The multivariate forecast is effectively “forecast the components, add them up, add the usual 5%”. That is a bottom-up forecast, not a demonstration that drivers help.</li>
+<li>The driver forecasts themselves disagree with the univariate demand forecast. Their sum exceeds Univariate demand in 91 of 96 months for 18g Metal and 96 of 96 for Titanium, although in history they never exceed 97% of demand. Titanium New Account is forecast to reach 995 against a historical maximum of 542.</li>
+<li>The VAR backtests used only history and no future drivers, so they cannot test any of this.</li>
+</ul>
+<p>Conclusion: the 99% preview accuracy and the variable contributions are best described as “how closely a decomposition of demand tracks demand”. They should not be shown to the client as proof of predictive power.</p>
+<hr>
+</section>
+</section>
+<section id="recommended-forecast-methodology-by-card" class="level2">
+<h2 class="anchored" data-anchor-id="recommended-forecast-methodology-by-card">5. Recommended forecast methodology by card</h2>
+<p>This is a <strong>candidate recommendation for your approval</strong>. Nothing is populated.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Card</th>
+<th>Recommended candidate</th>
+<th>Confidence</th>
+<th>Why</th>
+<th>Main risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PVC Plastic</td>
+<td><strong>Univariate Outlier Adjusted</strong>, conditional on a PVC-only outlier-adjusted backtest (3 runs). If that backtest is worse than the unadjusted one, use Univariate Forecast.</td>
+<td>Low</td>
+<td>Seasonal shape matches history (24.6% against 24.4%); total is flat, close to 2024.</td>
+<td>Both univariate variants over-forecast PVC in backtest (+7.5% bias). No decline is projected although history declines. Overstock and obsolescence exposure (PVC has the highest obsolescence rate, 0.3% a month).</td>
+</tr>
+<tr class="even">
+<td>13g Metal</td>
+<td><strong>Univariate Forecast</strong></td>
+<td>Low</td>
+<td>Growth 2.9% a year is below the 3.7% historical rate. Multivariate is within 1.7% of it in every year, so the choice barely changes planning.</td>
+<td>Loses to the benchmark in backtest (MASE 1.18 against 0.68), worst in 2023 (+312%). 62 of 96 months exceed the historical maximum.</td>
+</tr>
+<tr class="odd">
+<td>18g Metal</td>
+<td><strong>Univariate Forecast</strong></td>
+<td>Low to medium</td>
+<td>Closest to the benchmark of any card (RMSE +6%). Growth 3.3% a year is half the historical 7.2%.</td>
+<td>Still behind the benchmark. Multivariate rejected: +46.5% above the historical peak and +50% by 2032, built on driver forecasts that run ahead of demand.</td>
+</tr>
+<tr class="even">
+<td>18g Titanium</td>
+<td><strong>Univariate Forecast</strong></td>
+<td>Medium (the best-supported choice)</td>
+<td>The only method that beats the benchmark, with the lowest bias.</td>
+<td>Damped seasonality (12% against 26%). Small volumes, so absolute errors are in the hundreds. Multivariate rejected: +53% above the historical peak with a driver forecast nearly double its history.</td>
+</tr>
+</tbody>
+</table>
+<p>Cross-cutting points:</p>
+<ul>
+<li><strong>Naive is the performance floor, not a candidate.</strong> It repeats last year, so it cannot represent an eight-year horizon. If the demo is asked “is the AI forecast better than last year’s pattern”, the honest answer from this evidence is “not clearly, except for Titanium”.</li>
+<li><strong>Use Upside and Downside (±15%) as the stress band.</strong> Backtest RMSE is 7 to 17% of the mean monthly demand at a 12-month horizon, and it will be larger further out, so ±15% is a floor on uncertainty, not a ceiling.</li>
+<li><strong>Uncertainty source for Phase 5.</strong> Since PAW bounds were not saved, derive a safety-stock sigma from the pooled backtest RMSE per card (section 3). It is native-derived, leakage-free and documented. It is a 12-month figure.</li>
+</ul>
+<section id="do-we-need-more-testing" class="level3">
+<h3 class="anchored" data-anchor-id="do-we-need-more-testing">Do we need more testing?</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Option</th>
+<th>Recommendation</th>
+<th>Reason and cost</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dedicated outlier-adjusted univariate backtests</td>
+<td><strong>Yes, for PVC only (3 manual runs).</strong></td>
+<td>Outlier Adjusted differs from Univariate only for PVC, so one card decides it. Not needed for the other three, whose outlier-adjusted outputs are identical to the already-tested univariate (assuming identical settings, decision D7).</td>
+</tr>
+<tr class="even">
+<td>Limited ARIMAX holdout with at least 64 observations</td>
+<td><strong>Optional, and only if multivariate is going to be presented as a candidate.</strong></td>
+<td>Design: train 2019-01 to 2024-04 (64 months), hold out 2024-05 to 2024-12 (8 months), drivers forecast natively at the origin (12 runs) then 4 ARIMAX runs, 16 manual runs in all. Using actual future drivers would leak. Eight months per card is weak evidence, and per section 4.1 it would test the driver pipeline, not independent information. I recommend not blocking Phase 5 on it.</td>
+</tr>
+<tr class="odd">
+<td>Other native experiments</td>
+<td><strong>None required to unblock Phase 5.</strong></td>
+<td>Optional extras if you want a stronger story: a bottom-up comparison (sum of the three driver forecasts) as an explicit alternative.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="remaining-forecasting-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="remaining-forecasting-limitations">6. Remaining forecasting limitations</h2>
+<ol type="1">
+<li>No native method clearly beats the seasonal benchmark. Titanium is the only exception.</li>
+<li>Backtests cover 12 months. Nothing validates years 2 to 8.</li>
+<li>No confidence bounds are stored, so there is no forecast uncertainty in the model. Safety stock must use backtest errors.</li>
+<li>Production ARIMAX (Standard engine, 72 points, forecast drivers) and backtest VAR (36, 48, 60 points, no future drivers) are different algorithms and inputs. VAR results do not validate ARIMAX. Preview accuracy is in-sample.</li>
+<li>Drivers are a decomposition of demand, so multivariate “accuracy” is largely an identity.</li>
+<li>Driver forecasts are univariate, are mutually inconsistent with demand for 18g Metal and Titanium, and extrapolate beyond history.</li>
+<li>History has a synthetic 2020 dip (32 card-months, labelled code 2). It affects every seasonal estimate.</li>
+<li>PAW’s preview MASE is on a different basis from the project’s.</li>
+<li>Three of four outlier-adjusted forecasts equal the unadjusted ones, so the outlier method is untested for them.</li>
+<li>18g Metal and Titanium forecasts exceed the historical maximum by 26 to 53% for most of the horizon, which is extrapolation.</li>
+<li>The earlier validated forecast states could not be compared bit-for-bit (fingerprints now saved).</li>
+</ol>
+<hr>
+</section>
+<section id="proposed-approved-forecast-population-plan" class="level2">
+<h2 class="anchored" data-anchor-id="proposed-approved-forecast-population-plan">7. Proposed Approved Forecast population plan</h2>
+<p><strong>Not executed. Needs your approval of the selection and of the gated write.</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Action</th>
+<th>Gate</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>0</td>
+<td>You approve a source version per card (table in section 5).</td>
+<td>Decision D2</td>
+</tr>
+<tr class="even">
+<td>1</td>
+<td>Fix Multivariate provenance (384 cells, value 3) if you want that version kept as a documented comparison.</td>
+<td>Decision D1</td>
+</tr>
+<tr class="odd">
+<td>2</td>
+<td>Add <code>scripts/populate_approved_forecast.py</code>, modelled on <code>populate_driver_combined.py</code>: dry-run by default, <code>--apply</code> plus <code>PA_APPROVED_TARGET_DATABASE</code> required.</td>
+<td>New script, no server change</td>
+</tr>
+<tr class="even">
+<td>3</td>
+<td>Pre-flight (read only): Approved Forecast has zero cells; source versions complete at 96 of 96 per card; no negatives; Historical Actual fingerprint unchanged.</td>
+<td>Automatic</td>
+</tr>
+<tr class="odd">
+<td>4</td>
+<td>Dry-run report: 384 <code>Demand Volume</code> plus 384 <code>Provenance Code</code> cells, with source version per card.</td>
+<td>You review</td>
+</tr>
+<tr class="even">
+<td>5</td>
+<td>Apply. Copy values only for 2025-01 to 2032-12, only two measures, no bounds. Provenance stays <strong>3</strong> (the value is a copy of a native forecast); the source mapping is recorded in the manifest and in the docs rather than in the cell.</td>
+<td>You approve the report</td>
+</tr>
+<tr class="odd">
+<td>6</td>
+<td>Read-back: 768 of 768 equal to source, all other versions’ fingerprints unchanged, <code>CheckRules</code> clean, <code>validate_model.py</code> and <code>audit_phase4.py</code> pass.</td>
+<td>Automatic</td>
+</tr>
+<tr class="even">
+<td>7</td>
+<td>Rollback if needed: Approved Forecast started empty, so rollback is clearing those 768 cells. Needs its own approval at the time.</td>
+<td>You approve</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="phase-5-readiness-assessment" class="level2">
+<h2 class="anchored" data-anchor-id="phase-5-readiness-assessment">8. Phase 5 readiness assessment</h2>
+<p>Method: read the five rule files and compared them with the live server (identical text, <code>CheckRules</code> clean). Read the live Summary cube. Ran the supply, MOQ and capacity arithmetic on the saved forecasts in Python (not stored anywhere). <strong>No Phase 5 model change was made.</strong></p>
+<section id="verdict" class="level3">
+<h3 class="anchored" data-anchor-id="verdict">8.1 Verdict</h3>
+<p><strong>Structurally sound, not ready to optimise.</strong> The equations are coherent and the inputs are loaded. Do not start live Phase 5 work until the items marked <strong>Blocker</strong> are decided.</p>
+</section>
+<section id="requirement-by-requirement" class="level3">
+<h3 class="anchored" data-anchor-id="requirement-by-requirement">8.2 Requirement by requirement</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Requirement</th>
+<th>State</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Monthly demand planning</td>
+<td>Ready once Approved Forecast is populated</td>
+<td><code>Realized Demand</code> reads <code>Approved Forecast</code> times scenario multiplier. Currently empty, so zero.</td>
+</tr>
+<tr class="even">
+<td>Supplier volume-tier pricing</td>
+<td>Ready</td>
+<td>All-units tiers by calendar-year ordered volume; verified at zero volume against Tier 1. The price depends on the whole year’s orders, so a planner must evaluate full-year volume (look-ahead by design).</td>
+</tr>
+<tr class="odd">
+<td>Supplier capacity</td>
+<td>Rule is a diagnostic only</td>
+<td><code>Capacity Breach Flag</code> flags but does not prevent. The planner must enforce it. Capacity is ample in aggregate (maximum 43% combined).</td>
+</tr>
+<tr class="even">
+<td>Minimum order quantity</td>
+<td>Diagnostic only</td>
+<td><code>MOQ Breach Flag</code> flags orders between 0 and MOQ. Dual sourcing is feasible every month (lowest monthly demand 345,681 PVC against combined MOQ 305,900). At PVC trough the feasible Supplier A share is narrow (59 to 71%).</td>
+</tr>
+<tr class="odd">
+<td>Lead times</td>
+<td>Ready</td>
+<td><code>Lag 1</code> to <code>Lag 6</code> attributes, lead times 1 to 3 months.</td>
+</tr>
+<tr class="even">
+<td>Beginning and ending inventory</td>
+<td>Monthly ready; <strong>time roll-ups wrong</strong></td>
+<td>See Blocker B1.</td>
+</tr>
+<tr class="odd">
+<td>Safety stock</td>
+<td><strong>Gap</strong></td>
+<td>No safety-stock measure exists. Strategies carry a <code>Safety Buffer Months</code> value (1.0) and a method label, but nothing in the cubes uses them.</td>
+</tr>
+<tr class="even">
+<td>Holding cost</td>
+<td>Ready (capital cost only)</td>
+<td>Stock valued at <code>Reference Unit Value</code> (provisional, Phase 6).</td>
+</tr>
+<tr class="odd">
+<td>Storage cost</td>
+<td><strong>Gap</strong></td>
+<td>Your requirement list has it. The model has capital cost only (<code>architecture.md</code> decision 8). <code>PROJECT_STATUS.md</code> mentions a storage cost that does not exist in the measures.</td>
+</tr>
+<tr class="even">
+<td>Obsolescence</td>
+<td>Ready</td>
+<td>Monthly rate on idle stock times reference value.</td>
+</tr>
+<tr class="odd">
+<td>Shortages and backorders</td>
+<td>Ready</td>
+<td>Backorders carried, penalty per card-month.</td>
+</tr>
+<tr class="even">
+<td>Feasible allocation</td>
+<td><strong>Gap</strong></td>
+<td><code>Allocation Share</code> and <code>Order Quantity</code> are not linked by any rule. Nothing checks that orders follow the share.</td>
+</tr>
+<tr class="odd">
+<td>Traditional and Lowest Unit Price strategies</td>
+<td><strong>Blocker B2</strong></td>
+<td>No logic produces <code>Order Quantity</code>; it is an input. Parameters describe the policy in words only.</td>
+</tr>
+<tr class="even">
+<td>AI-Informed strategy</td>
+<td><strong>Blocker B2 and B3</strong></td>
+<td>Optimizer is planned but not written; see below.</td>
+</tr>
+<tr class="odd">
+<td>Total relevant cost and savings</td>
+<td>Rules ready; <strong>values currently meaningless</strong></td>
+<td>See 8.3.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="live-summary-cube-today" class="level3">
+<h3 class="anchored" data-anchor-id="live-summary-cube-today">8.3 Live Summary cube today</h3>
+<p>The three strategies currently all show an identical Total Relevant Cost of <strong>21,305,689</strong> (Holding 18,884,139, Obsolescence 2,421,550) in the All Cards, All Periods Base cell. This is an artefact: with no demand and no orders, only the starting inventory and scheduled receipts exist, and they are held for 96 months. <strong>It is not a result and must not be quoted.</strong></p>
+</section>
+<section id="blockers-and-issues" class="level3">
+<h3 class="anchored" data-anchor-id="blockers-and-issues">8.4 Blockers and issues</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Issue</th>
+<th>Detail</th>
+<th>Proposed handling</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>B1</strong></td>
+<td>Closing balances do not roll up over time</td>
+<td>For PVC under AI-Informed Base, Q4-2032 Ending Inventory is 2,024,524, which is exactly the sum of the three month-end values (676,870 + 674,839 + 672,815), not December’s 672,815. Year 2032 shows 8,208,744, and All Periods 74,756,833, against a monthly level near 673,000. The <code>C:</code> closing-balance rule that should return the last month is not taking effect, although the server rule text equals the local file and <code>CheckRules</code> is clean. <code>Beginning Inventory</code> is affected the same way. Flow measures and Average Inventory are correct.</td>
+<td><strong>Root cause not yet known.</strong> I have not changed any rule. Proposal: a read-only diagnostic first, then a rules-only fix with a test, under your approval. Costs are flows and are not affected; <code>Ending Inventory</code> in the Summary cube is.</td>
+</tr>
+<tr class="even">
+<td><strong>B2</strong></td>
+<td>No order generation for any strategy</td>
+<td>Orders are inputs. A planner is needed that writes <code>Order Quantity</code> per strategy, card, supplier and month under the same constraints (capacity, MOQ, lead time, share bounds, annual tier price).</td>
+<td>Python writes decision inputs, as already planned for Phase 5. This is not a forecast, so it respects the “no Python forecasts” rule. Needs your approval to write.</td>
+</tr>
+<tr class="odd">
+<td><strong>B3</strong></td>
+<td>Perfect foresight for the AI strategy</td>
+<td><code>Realized Demand</code> is the Approved Forecast, and the AI-Informed strategy plans from the same Approved Forecast. It therefore never faces forecast error, while Traditional plans from a trailing average. Savings measured this way partly measure “knowing the future”. This is exactly the “manufactured savings through inconsistent assumptions” you warned about.</td>
+<td>Report Base as an explicitly labelled <strong>best-case</strong> figure. Measure the real result by planning on Base and <strong>realizing under Upside and Downside</strong> (plans copied into those scenario slices, which the cube supports), and by realizing a deliberately different path. Use backtest error for AI safety stock. Decision D4.</td>
+</tr>
+<tr class="even">
+<td>I1</td>
+<td>Storage cost missing</td>
+<td>See table above.</td>
+<td>Add a measure and parameter (model change, synthetic assumption), or document the exclusion. Decision D5.</td>
+</tr>
+<tr class="odd">
+<td>I2</td>
+<td>Safety stock not represented</td>
+<td>Policy values exist but no measure.</td>
+<td>Optionally add a reporting measure. Decision D5.</td>
+</tr>
+<tr class="even">
+<td>I3</td>
+<td>Allocation and orders unlinked</td>
+<td>See table above.</td>
+<td>Planner derives orders from shares; add a check in validation.</td>
+</tr>
+<tr class="odd">
+<td>I4</td>
+<td>Min share (10%) and MOQ interact</td>
+<td>At trough demand, a 10% share is below the Supplier B MOQ for every card (for example PVC 10% of 345,681 is 34,568 against MOQ 101,950).</td>
+<td>Define share bounds as applying to months with orders. Decision D5.</td>
+</tr>
+<tr class="even">
+<td>I5</td>
+<td>Start-up lead-time constraint</td>
+<td>With no new orders, PVC runs short in month 2 and the other cards in month 3. Titanium Supplier A has a 3-month lead time, so a month-1 order from A does not arrive until month 4. Month-3 Titanium cover can only come from a month-1 order with Supplier B (lead time 2), which a fixed 70/30 split may under-serve. Not yet tested.</td>
+<td>Planner must handle months 1 to 3 explicitly and every strategy gets the same constraint.</td>
+</tr>
+<tr class="odd">
+<td>I6</td>
+<td>End-of-horizon effect</td>
+<td>A strategy that runs stock down at 2032-12 would look cheaper.</td>
+<td>Equalise terminal inventory (for example one month of coverage) across strategies, or value terminal stock identically. Decision D5.</td>
+</tr>
+<tr class="even">
+<td>I7</td>
+<td>Comparable assumptions</td>
+<td>Traditional and Lowest Unit Price are specified as “trailing 12-month average” demand basis, AI as the forecast.</td>
+<td>That is the intended difference, but all three must share realized demand, initial inventory, scheduled receipts, supplier parameters, service target (95%) and shortage penalty. Verified in the data: those inputs are common.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="phase-5-implementation-plan" class="level3">
+<h3 class="anchored" data-anchor-id="phase-5-implementation-plan">8.5 Phase 5 implementation plan</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Step</th>
+<th>Work</th>
+<th>Needs approval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>5.0</td>
+<td>Approve forecast selection (D2), fix provenance (D1)</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>5.1</td>
+<td>Populate Approved Forecast (section 7)</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>5.2</td>
+<td>Diagnose and fix B1 (read-only diagnostic, then a rules-only change with tests)</td>
+<td>Yes for the rule change</td>
+</tr>
+<tr class="even">
+<td>5.3</td>
+<td>Decide assumptions D4 and D5; update <code>architecture.md</code> and, if needed, the model (storage cost, safety-stock measure)</td>
+<td>Yes</td>
+</tr>
+<tr class="odd">
+<td>5.4</td>
+<td>Extend <code>src/co_pa/reference.py</code> into a planner: Traditional, Lowest Unit Price, then AI-Informed (enumeration over allocation shares and order timing, feasibility-first, ranked and explainable)</td>
+<td>No (local)</td>
+</tr>
+<tr class="even">
+<td>5.5</td>
+<td>Dry-run: write nothing, print orders and cost per strategy, compare with the Python reference</td>
+<td>You review</td>
+</tr>
+<tr class="odd">
+<td>5.6</td>
+<td>Gated write of <code>Order Quantity</code> and Custom allocation shares, using <code>CO_Clear_Order_Slice</code> to reset (never run so far)</td>
+<td>Yes</td>
+</tr>
+<tr class="even">
+<td>5.7</td>
+<td>Validate against the reference: balance identity, no capacity or MOQ breach, same service level across strategies, Upside and Downside stress</td>
+<td>Automatic</td>
+</tr>
+<tr class="odd">
+<td>5.8</td>
+<td>Read the Summary cube and report savings with the best-case and stress figures side by side</td>
+<td>You review</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+</section>
+<section id="decisions-and-approvals-needed-from-you" class="level2">
+<h2 class="anchored" data-anchor-id="decisions-and-approvals-needed-from-you">9. Decisions and approvals needed from you</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>ID</th>
+<th>Decision</th>
+<th>My recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>D1</strong></td>
+<td>Write 384 <code>Provenance Code = 3</code> cells for <code>Multivariate Forecast</code>? (Gated script, dry-run first. Or enter them in PAW yourself.)</td>
+<td>Yes, so the audit passes and the version is traceable.</td>
+</tr>
+<tr class="even">
+<td><strong>D2</strong></td>
+<td>Approve the per-card source version in section 5.</td>
+<td>Univariate for 13g Metal, 18g Metal and Titanium. PVC Outlier Adjusted if the PVC backtest supports it, otherwise Univariate. Multivariate for none.</td>
+</tr>
+<tr class="odd">
+<td><strong>D3</strong></td>
+<td>Run the 3 PVC outlier-adjusted backtests in PAW (Extended Auto, same three origins, into <code>Backtest Univariate Outlier Adjusted</code> or a new version)?</td>
+<td>Yes. Saving them needs a new version member (a model change) or reusing an existing empty one, so tell me which you prefer.</td>
+</tr>
+<tr class="even">
+<td><strong>D4</strong></td>
+<td>How to avoid perfect foresight (B3): plan on Base and realize under Upside and Downside, and report Base as best case.</td>
+<td>Yes.</td>
+</tr>
+<tr class="odd">
+<td><strong>D5</strong></td>
+<td>Storage cost, safety-stock measure, terminal inventory rule, and the share-bound definition (I1, I2, I4, I6).</td>
+<td>Add storage cost and terminal-inventory equalisation; document the rest.</td>
+</tr>
+<tr class="even">
+<td><strong>D6</strong></td>
+<td>Confirm the engine and model of the production <strong>Univariate Forecast</strong> run (stage 2), and Outlier Adjusted (stage 3). The repo does not record them.</td>
+<td>Please paste the PAW preview details.</td>
+</tr>
+<tr class="odd">
+<td><strong>D7</strong></td>
+<td>Did the PAW preview flag outliers for 13g Metal, 18g Metal and Titanium? Their outlier-adjusted output is identical to the unadjusted one.</td>
+<td>Please confirm.</td>
+</tr>
+<tr class="even">
+<td><strong>D8</strong></td>
+<td>Whether to run the optional 64-observation ARIMAX holdout (16 manual runs).</td>
+<td>Skip unless multivariate will be presented.</td>
+</tr>
+<tr class="odd">
+<td><strong>D9</strong></td>
+<td>PAW variable-selection hierarchy behaviour. I have no description of what you encountered, so section 9 of the docs records only the workaround (the combined version).</td>
+<td>Please send what happened so the TechZone lab notes are exact.</td>
+</tr>
+<tr class="even">
+<td><strong>D10</strong></td>
+<td>Commit the repo (it has no commits yet) so future audits have a real baseline.</td>
+<td>Yes.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="appendix-a.-method-notes" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-a.-method-notes">Appendix A. Method notes</h2>
+<ul>
+<li>The audit reads leaf cells of <code>CO_Card_Demand</code> and <code>CO_Demand_Drivers</code> with MDX (<code>execute_mdx</code>, reads only), writes CSV snapshots, and does everything else offline. Re-run with <code>--offline</code> to reuse the snapshot.</li>
+<li>The seasonal naive benchmark is the same Python yardstick used since Phase 4 (provenance 6). No replacement forecast was generated.</li>
+<li>The live snapshot was read twice during the session and was byte-identical both times.</li>
+<li>Phase 5 observations come from reads of <code>CO_Scenario_Summary</code>, <code>CO_Inventory_Planning</code> and the rule text. The supply and MOQ arithmetic is local Python on the saved forecasts.</li>
+<li>IBM documentation confirms the existence of the Standard and Extended engines and that available models depend on the engine (<a href="https://www.ibm.com/docs/en/planning-analytics/3.1.0?topic=views-forecasting">Forecasting, Planning Analytics 3.1.0</a>). The documentation I could reach does not state which algorithms each engine uses, so the engine-to-algorithm mapping in this project rests on what your PAW previews showed (ARIMAX and VAR under Standard, Extended Auto for the univariate backtests).</li>
+</ul>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/nuhan-azad\.github\.io\/card-procurement-demo\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>Proof of concept on synthetic data. Made with IBM Bob.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
